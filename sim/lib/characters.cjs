@@ -6,7 +6,8 @@
 //
 // The AI attaches each character before deployment and keeps it there: the rules let characters join or leave in the
 // Move Sub-Phase and any number join one unit (CONFIRMED), but the AI keeps one per unit (so transports aren't
-// overfilled) and never moves them between units. On the table the character is one more model of its unit: it moves
+// overfilled), except that a character with no other unit to join may join a Retinue that already has one (stacks),
+// and never moves them between units. On the table the character is one more model of its unit: it moves
 // with it at the slowest model's pace, lends its Leadership, can be singled out by Precision hits and can fight
 // challenges. For scoring it stays its own unit: when it falls its Kill Points, Slay the Warlord and First Strike
 // count as for any destroyed unit.
@@ -21,7 +22,7 @@ const isCharacter = (u) => u.models.length === 1 && !u.vehicle && /Command|Speci
 const ALL_OR_NOTHING = ['Deep Strike', 'Outflank', 'Infiltrate'];
 
 function canJoin(c, h) {
-  if (h === c || h.side !== c.side || h.vehicle || h.joined?.length || h.models.length < 2) return false;
+  if (h === c || h.side !== c.side || h.vehicle || h.models.length < 2) return false;
   const cm = c.models[0], hm = h.models;
   if (hm.some((m) => /Flyer|Fortification/.test(m.unitType) || m.vehicle)) return false;
   // a character joins units of its own army list (ASSUMPTION: the rulebook allows mixed Factions at a penalty the
@@ -48,7 +49,8 @@ function canJoin(c, h) {
 function hostValue(state, c, h, foes) {
   const cm = c.models[0];
   let v = 0;
-  if (/Retinue/.test(h.role)) v += 60;
+  // a Retinue is bought to escort characters; one already escorting someone is worth less to the next
+  if (/Retinue/.test(h.role)) v += h.joined?.length ? 20 : 60;
   // Neural Collars only work in a unit made entirely of collared models
   if (alive(h).every((m) => has(m.rules, 'Neural Collars')) && !has(cm.rules, 'Neural Collars')) v -= 1000;
   // a fighter goes with fighters, and adds to their charge
@@ -76,19 +78,38 @@ function joinCharacters(state) {
     const foes = state.units.filter((u) => u.side !== side);
     const chars = mine.filter(isCharacter).sort((a, b) => b.pts - a.pts);
     for (const c of chars) {
-      let best = null;
-      for (const h of mine) {
-        if (isCharacter(h) || !canJoin(c, h)) continue;
-        const v = hostValue(state, c, h, foes);
-        // a join that costs the unit its Tactica must be worth it on its own; otherwise the character stands alone
-        if (v > (stripsTactica(c, h) ? 0 : -100) && (!best || v > best.v)) best = { h, v };
-      }
+      // one character to a unit; a character with nowhere else to go may join a Retinue that already has one
+      const pick = (stacking) => {
+        let best = null;
+        for (const h of mine) {
+          if (isCharacter(h) || !canJoin(c, h) || (h.joined?.length ? !stacking || !stacks(state, c, h) : stacking)) continue;
+          const v = hostValue(state, c, h, foes);
+          // a join that costs the unit its Tactica must be worth it on its own; otherwise the character stands alone
+          if (v > (stripsTactica(c, h) ? 0 : -100) && (!best || v > best.v)) best = { h, v };
+        }
+        return best;
+      };
+      const best = pick(false) || pick(true);
       if (!best) continue;
       attach(state, c, best.h);
       joins.push({ character: c.name, unit: best.h.name });
     }
   }
   return joins;
+}
+
+/**
+ * May character c join host h, which already has a character? The rules let any number join (CONFIRMED); the AI adds
+ * one only to a Retinue, only for a character that would otherwise stand alone, and only while the unit still fits a
+ * transport it could ride without c.
+ */
+function stacks(state, c, h) {
+  if (!/Retinue/.test(h.role)) return false;
+  const { canCarry } = require('./move.cjs');
+  const rides = state.units.filter((t) => t.side === h.side && t.capacity && canCarry(t, h));
+  if (!rides.length) return true;
+  const bigger = Object.assign({}, h, { models: [...h.models, c.models[0]] });
+  return rides.some((t) => canCarry(t, bigger));
 }
 
 /** Make character c one more model of host h; c stops being a unit on the table but is remembered for scoring. */

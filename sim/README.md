@@ -143,27 +143,35 @@ games.
 Salamanders strength list's units (Firedrakes, Pyroclasts, lascannon Heavy Support, four Predators) and swap its
 Crusade Primary Detachment for a Rogue Trader Detachment: a Psyker Primus and three Psyker Scions with Salamanders
 Warrants, an Entourage with a Mystic, and two Tactical Squads on foot. Each list played the strength lists and the
-Iron Wall, 12 battles a pairing:
+Iron Wall, 12 battles a pairing (228 games). Three ways of fielding the court:
 
-| List | Score | VP margin |
-|---|---|---|
-| Salamanders strength list, no Rogue Traders (216 games) | 72% | +13.3 |
-| Court, all Telekinesis | 52% | +0.9 |
-| Court, mixed (Biomancy Primus; Telekinesis, Telepathy, Divination Scions; Pyromancy Mystic) | 51% | -0.9 |
-| Court, all Telepathy | 48% | +0.4 |
-| Court, all Thaumaturgy | 47% | -2.9 |
-| Court, all Pyromancy | 46% | -1.2 |
-| Court, all Biomancy | 46% | -3.0 |
-| Court, all Divination | 42% | -3.3 |
-| The strength list with the mixed court joining it (its Pyroclasts and ten Tactical Marines out) | 44% | -4.2 |
-| The same, all Biomancy | 39% | -4.7 |
-| Eight Psykers: three more Entourages with Mystics (a Combat Retinue) in place of the Firedrakes | 21% | -19.8 |
+| List | Scions alone | Stacked in the Entourage | Stacked, one power per Psyker |
+|---|---|---|---|
+| Court, all Telekinesis | 52% | 43% | 43% |
+| Court, mixed (Biomancy Primus; Telekinesis, Telepathy, Divination Scions; Pyromancy Mystic) | 51% | 41% | 43% |
+| Court, all Telepathy | 48% | 42% | 44% |
+| Court, all Thaumaturgy | 47% | 39% | 40% |
+| Court, all Pyromancy | 46% | 40% | |
+| Court, all Biomancy | 46% | 40% | |
+| Court, all Divination | 42% | 34% | |
+| The strength list with the mixed court joining it (its Pyroclasts and ten Tactical Marines out) | 44% | 43% | |
+| The same, all Biomancy | 39% | 38% | |
 
-The courts each played 228 games, so the Disciplines are within the noise of each other. The Rogue Traders are
-the cost. A Scion standing alone destroys 3 points a battle and loses 71 of its 80, a court's five Psykers manifest
-about five powers a battle between them and suffer one and a half Perils, and every Rogue Trader is one more Kill
-Point. In a Salamanders squad they'd be safer, but they'd switch off its Promethean Endurance and Selfless Burden;
-before the AI weighed that (`characters.cjs`), the mixed court scored 32%.
+The Salamanders strength list itself scored 72% (216 games), and an eight-Psyker list (three more Entourages with
+Mystics, a Combat Retinue, in place of the Firedrakes) 21%. "Scions alone" is how the AI played the courts before
+characters could stack: the Primus joined the Entourage and the Scions stood on their own. Now a character with
+nowhere else to go stacks into a Retinue, so all four Rogue Traders go into the Entourage, and that's the AI's
+default. The last column adds `SIM_POWERS=model`.
+
+The Disciplines are within the noise of each other in every column (about 3 points either way). The Rogue Traders
+are the cost. A Scion standing alone destroys 3 points a battle and loses 71 of its 80, a court's five Psykers
+manifest about five powers a battle between them and suffer one and a half Perils, and every Rogue Trader is one
+more Kill Point. Stacking them doesn't help: the Scions live longer (26% survive, against 12% alone), but a
+nineteen-model Entourage holding nearly 700 points of Rogue Traders draws fire, the Primus survives 14% of battles
+instead of 36%, and Slay the Warlord comes with it. One power per Psyker gives the stack about six powers a battle
+in place of four and a half, worth a point or two. In a Salamanders squad the Rogue Traders would be safer still,
+but they'd switch off its Promethean Endurance and Selfless Burden; before the AI weighed that (`characters.cjs`),
+the mixed court scored 32%.
 
 From code:
 
@@ -284,7 +292,9 @@ Squad that needs its Leadership), a scoring unit, and not one the character woul
 never joins a collared unit, since Neural Collars only work in a unit of collared models. A character without the
 unit's Legion Trait (a Rogue Trader) would switch off its Legion Tactica and Advanced Reaction, which need every
 model to have the Trait, so that join counts a quarter of the unit's points against it and has to be worth it even
-so; otherwise the character stands alone.
+so. The AI keeps one character to a unit, though the rules allow any number; a character left with no unit to join
+may join a Retinue that already has one, as long as the Retinue still fits any transport it could ride before, and
+otherwise stands alone. So a Rogue Trader army's Scions stack into the Entourage with the Primus.
 
 On the table the character is one more model of the unit: it moves with it at the pace of the slowest model,
 lends it its Leadership, embarks with it, can be picked out by Precision hits and fights its challenges. For
@@ -436,7 +446,8 @@ shot at gets a 3+ Shrouded test against the attack), Foresight's Blessing (Preci
 18"), Every Strike Foreseen, Mind-burst (strips a unit's statuses, makes it Fall Back and Routs it on a failed
 unmodified Leadership Check), Resurrection (a Reaction: one casualty back on a 4+) and Tranquillity (-2 Willpower to
 manifest, -1 Strength to Psychic Weapons until the caster's next turn). Each unit uses one power in its own turn and
-one psychic Reaction in the enemy's.
+one psychic Reaction in the enemy's (ASSUMPTION: the repo has no rule text for the limit; `SIM_POWERS=model` reads it
+as one power per Psyker instead, so a unit with several Psykers joined to it manifests one for each).
 
 `lib/psychic.cjs` keeps a registry of every psychic power the army data and the rulebook name, and every power goes
 through one Manifestation step (a Willpower Check, Perils on a double, a count for the battle report). Listed

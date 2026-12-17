@@ -69,6 +69,20 @@ function setup(state) {
   watchCasualties(state);
 }
 const hasDiscipline = (m, d) => (m.disciplines || []).includes(d);
+// One Psychic Power per unit in each Player Turn (ASSUMPTION). SIM_POWERS=model reads it as one per Psyker instead,
+// so a unit with several Psykers joined to it manifests one for each.
+const perModel = () => process.env.SIM_POWERS === 'model';
+const castKey = (state) => `${state.round}:${state.active}`;
+/** The model of unit f that may manifest a power now (pred: it has the Discipline), or null. */
+function freeCaster(state, f, pred) {
+  if (perModel()) return alive(f).find((x) => pred(x) && x.cast !== castKey(state)) || null;
+  return (!f.turn?.power && alive(f).find(pred)) || null;
+}
+/** f's power for this Player Turn is spent (m's, with SIM_POWERS=model). */
+function spend(state, f, m) {
+  if (perModel()) m.cast = castKey(state);
+  else f.turn.power = true;
+}
 const hasDisciplineIn = (u, d) => u.models.some((m) => hasDiscipline(m, d));
 /** Psychic Powers a unit can manifest, from its models' Traits, rules and Psychic Weapons. */
 function powersOf(u) {
@@ -193,14 +207,14 @@ function biomanticRage(state, u, t) {
   if (u.vehicle || u.turn.rage) return false;
   const ai = require('./ai.cjs');
   for (const f of state.units) {
-    if (f.side !== u.side || f.destroyed || !f.arrived || f.embarkedIn || f.turn.power || f.statuses.has('Stunned')) continue;
+    if (f.side !== u.side || f.destroyed || !f.arrived || f.embarkedIn || f.statuses.has('Stunned')) continue;
     if (f !== u && !(gap(f, u) <= 18 && lineOfSight(state.table, f, u))) continue;
-    const m = alive(f).find((x) => (x.disciplines || []).includes('Biomancy'));
+    const m = freeCaster(state, f, (x) => (x.disciplines || []).includes('Biomancy'));
     if (!m) continue;
     const volley = ai.evAt(ai.shootTable(state, u, t), gap(u, t)) * 0.25;
     const gain = ai.meleeEV(state, u, t) * 0.3 + ai.meleeEV(state, t, u) * 0.25;
     if (gain <= volley + 3) return false;
-    u.turn.rage = true; f.turn.power = true;
+    u.turn.rage = true; spend(state, f, m);
     const r = manifest(state, f, m, 'Biomantic Rage');
     if (!r.pass) return false;
     require('./reactions.cjs').addBuff(u, { str: 2, tough: 2 }, 'phase');
@@ -369,8 +383,8 @@ function foresightsBlessing(state, u, t) {
   if (!ta.some((m) => !m.vehicle && (m.sergeant || /Command|Paragon/.test(m.unitType))) && Math.max(...wounds) === Math.min(...wounds)) return null;
   let focus = null;
   for (const f of state.units) {
-    if (f.side !== u.side || f.destroyed || !f.arrived || f.embarkedIn || f.turn?.power) continue;
-    const m = alive(f).find((x) => hasDiscipline(x, 'Divination'));
+    if (f.side !== u.side || f.destroyed || !f.arrived || f.embarkedIn) continue;
+    const m = freeCaster(state, f, (x) => hasDiscipline(x, 'Divination'));
     if (m && (f === u || (gap(f, u) <= 18 && lineOfSight(state.table, f, u)))) { focus = { f, m }; break; }
   }
   if (!focus) return null;
@@ -387,7 +401,7 @@ function foresightsBlessing(state, u, t) {
   // a Precision hit is worth about four tenths of a wound more, on the model the attacker picks (ASSUMPTION: the AI's
   // rule of thumb)
   if (manifestChance(state, focus.f, focus.m) * precise * 0.4 * valuePerWound(t) < perilsCost(focus.f) + 3) return null;
-  focus.f.turn.power = true;
+  spend(state, focus.f, focus.m);
   if (!manifest(state, focus.f, focus.m, "Foresight's Blessing").pass) return null;
   state.log(`    Foresight's Blessing: ${u.name} has Precision (5+) for the attack`);
   const saved = u.models.map((m) => m.ranged);
@@ -422,27 +436,30 @@ function plainCheck(state, unit, key, why) {
 function movementPhase(state, side) {
   let ai = null;
   for (const u of state.units) {
-    if (u.side !== side || u.destroyed || !u.arrived || u.embarkedIn || u.turn.power || u.turn.moved || u.turn.rushed || u.turn.disembarked || u.turn.fromReserves) continue;
-    const m = alive(u).find((x) => hasDiscipline(x, 'Telepathy'));
-    if (!m) continue;
-    ai = ai || require('./ai.cjs');
-    const mine = state.units.filter((x) => x.side === side && !x.destroyed && x.arrived && !x.embarkedIn);
-    let best = null;
-    for (const e of state.units) {
-      if (e.side === side || e.destroyed || !e.arrived || e.embarkedIn || e.lockedWith.size || !alive(e).length || alive(e).some((x) => x.vehicle) || immune(e)) continue;
-      if (gap(u, e) > 18 || !lineOfSight(state.table, u, e)) continue;
-      const v = mindBurstValue(state, ai, e, mine);
-      if (!best || v > best.v) best = { e, v };
+    // a Mind-burst for each Telepath in the unit with a power left (one for the unit, unless SIM_POWERS=model)
+    for (;;) {
+      if (u.side !== side || u.destroyed || !u.arrived || u.embarkedIn || u.turn.moved || u.turn.rushed || u.turn.disembarked || u.turn.fromReserves) break;
+      const m = freeCaster(state, u, (x) => hasDiscipline(x, 'Telepathy'));
+      if (!m) break;
+      ai = ai || require('./ai.cjs');
+      const mine = state.units.filter((x) => x.side === side && !x.destroyed && x.arrived && !x.embarkedIn);
+      let best = null;
+      for (const e of state.units) {
+        if (e.side === side || e.destroyed || !e.arrived || e.embarkedIn || e.lockedWith.size || !alive(e).length || alive(e).some((x) => x.vehicle) || immune(e)) continue;
+        if (gap(u, e) > 18 || !lineOfSight(state.table, u, e)) continue;
+        const v = mindBurstValue(state, ai, e, mine);
+        if (!best || v > best.v) best = { e, v };
+      }
+      if (!best || manifestChance(state, u, m) * best.v - perilsCost(u) < 5) break;
+      const e = best.e;
+      spend(state, u, m);
+      state.log(`  ${m.name} turns Mind-burst on ${e.name}`);
+      if (!manifest(state, u, m, 'Mind-burst').pass || e.destroyed) continue;
+      e.statuses.clear();
+      for (const x of e.models) x.disgraced = false;
+      require('./move.cjs').fallBack(state, e);
+      if (!e.destroyed && !plainCheck(state, e, 'LD', 'Mind-burst')) addStatus(state, e, 'Routed', 'Mind-burst');
     }
-    if (!best || manifestChance(state, u, m) * best.v - perilsCost(u) < 5) continue;
-    const e = best.e;
-    u.turn.power = true;
-    state.log(`  ${m.name} turns Mind-burst on ${e.name}`);
-    if (!manifest(state, u, m, 'Mind-burst').pass || e.destroyed) continue;
-    e.statuses.clear();
-    for (const x of e.models) x.disgraced = false;
-    require('./move.cjs').fallBack(state, e);
-    if (!e.destroyed && !plainCheck(state, e, 'LD', 'Mind-burst')) addStatus(state, e, 'Routed', 'Mind-burst');
   }
 }
 /** What Mind-burst at e is worth to the AI, in points. */
@@ -500,24 +517,27 @@ function psychicWorth(e) {
 function startPhase(state, side) {
   for (const u of state.units) if (u.tranquil && u.tranquil.by === side) calm(state, u, null);
   for (const f of state.units) {
-    if (f.side !== side || f.destroyed || !f.arrived || f.embarkedIn || f.turn.power) continue;
-    const m = alive(f).find((x) => hasDiscipline(x, 'Thaumaturgy'));
-    if (!m) continue;
-    let best = null;
-    for (const e of state.units) {
-      if (e.side === side || e.destroyed || !e.arrived || e.embarkedIn || e.tranquil || !e.psyker || !alive(e).length || immune(e)) continue;
-      if (gap(f, e) > 18 || !lineOfSight(state.table, e, f)) continue;
-      const v = psychicWorth(e);
-      if (!best || v > best.v) best = { e, v };
+    // a Tranquillity for each Thaumaturge in the unit with a power left (one for the unit, unless SIM_POWERS=model)
+    for (;;) {
+      if (f.side !== side || f.destroyed || !f.arrived || f.embarkedIn) break;
+      const m = freeCaster(state, f, (x) => hasDiscipline(x, 'Thaumaturgy'));
+      if (!m) break;
+      let best = null;
+      for (const e of state.units) {
+        if (e.side === side || e.destroyed || !e.arrived || e.embarkedIn || e.tranquil || !e.psyker || !alive(e).length || immune(e)) continue;
+        if (gap(f, e) > 18 || !lineOfSight(state.table, e, f)) continue;
+        const v = psychicWorth(e);
+        if (!best || v > best.v) best = { e, v };
+      }
+      if (!best || manifestChance(state, f, m) * best.v < perilsCost(f) + 5) break;
+      spend(state, f, m);
+      state.log(`  ${m.name} calls Tranquillity on ${best.e.name}`);
+      if (!manifest(state, f, m, 'Tranquillity').pass || best.e.destroyed) continue;
+      calm(state, best.e, side, m);
+      state.log(`    ${best.e.name}: -2 Willpower to manifest, Psychic Weapons at -1 Strength (Tranquillity)`);
     }
-    if (!best || manifestChance(state, f, m) * best.v < perilsCost(f) + 5) continue;
-    f.turn.power = true;
-    state.log(`  ${m.name} calls Tranquillity on ${best.e.name}`);
-    if (!manifest(state, f, m, 'Tranquillity').pass || best.e.destroyed) continue;
-    calm(state, best.e, side, m);
-    state.log(`    ${best.e.name}: -2 Willpower to manifest, Psychic Weapons at -1 Strength (Tranquillity)`);
   }
 }
 
-module.exports = { POWERS, setup, powersOf, manifest, manifestChance, willpowerCheck, perils, forceCheck, blockedPsychic, afterWounds, onChargeStep4, immune, rollDice, rollExpr, foresightsBlessing, movementPhase, startPhase, resurrection, explode, calm, plainCheck, hasDiscipline };
+module.exports = { POWERS, setup, powersOf, freeCaster, spend, manifest, manifestChance, willpowerCheck, perils, forceCheck, blockedPsychic, afterWounds, onChargeStep4, immune, rollDice, rollExpr, foresightsBlessing, movementPhase, startPhase, resurrection, explode, calm, plainCheck, hasDiscipline };
 

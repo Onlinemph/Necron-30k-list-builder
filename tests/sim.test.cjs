@@ -2021,5 +2021,40 @@ test('a Rogue Trader list with Warrant units plays, and its Rogue Traders keep o
   assert.ok(r.units[0].some((u) => u.name === 'Firedrake Terminator Squad'));
   // a Rogue Trader in a Salamanders squad would switch off Promethean Endurance and Selfless Burden for all of it
   const joins = r.log.filter((l) => /^Rogue Trader \w+ joins/.test(l));
-  assert.ok(joins.length && joins.every((l) => /joins Rogue Trader Entourage/.test(l)), joins.join('; '));
+  assert.ok(joins.length === 4 && joins.every((l) => /joins Rogue Trader Entourage/.test(l)), joins.join('; '));
+});
+
+test('a character with nowhere else to go stacks into a Retinue; nobody else doubles up', () => {
+  const { joinCharacters } = require('../sim/lib/characters.cjs');
+  const { buildArmy } = require('../sim/lib/army.cjs');
+  const a = buildArmy(path.join(LISTS, 'rogue-traders', 'court-mixed.json'), 0);
+  const b = buildArmy(path.join(LISTS, 'grauwacht.json'), 1);
+  const st = { units: [...a.units, ...b.units], armies: [a, b], cache: { shoot: new Map(), melee: new Map() }, log: () => {}, table: { objectives: [] } };
+  joinCharacters(st);
+  const ent = st.units.find((u) => u.name === 'Rogue Trader Entourage');
+  assert.deepEqual(ent.joined.map((c) => c.name).sort(), ['Rogue Trader Primus', 'Rogue Trader Scion', 'Rogue Trader Scion', 'Rogue Trader Scion']);
+  // the Grauwacht officers each find a unit of their own
+  assert.ok(st.units.filter((u) => u.side === 1).every((u) => (u.joined || []).length <= 1));
+});
+
+test('psychic powers: one per unit a turn, or one per Psyker with SIM_POWERS=model', () => {
+  const div = () => ({ wounds: 1, disciplines: ['Divination'] });
+  const u = { turn: {}, models: [div(), div()] };
+  const st = { round: 2, active: 0 };
+  const pred = (x) => psychic.hasDiscipline(x, 'Divination');
+  const m = psychic.freeCaster(st, u, pred);
+  psychic.spend(st, u, m);
+  assert.equal(psychic.freeCaster(st, u, pred), null, 'the unit has used its power');
+  const was = process.env.SIM_POWERS;
+  process.env.SIM_POWERS = 'model';
+  try {
+    const v = { turn: {}, models: [div(), div()] };
+    const a = psychic.freeCaster(st, v, pred);
+    psychic.spend(st, v, a);
+    const b = psychic.freeCaster(st, v, pred);
+    assert.ok(b && b !== a, 'the second Psyker still may');
+    psychic.spend(st, v, b);
+    assert.equal(psychic.freeCaster(st, v, pred), null);
+    assert.ok(psychic.freeCaster(Object.assign({}, st, { round: 3 }), v, pred), 'a new turn');
+  } finally { if (was === undefined) delete process.env.SIM_POWERS; else process.env.SIM_POWERS = was; }
 });
