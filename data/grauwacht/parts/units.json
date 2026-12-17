@@ -1,0 +1,2267 @@
+{
+ "units": [
+  {
+   "page": null,
+   "limit": "0-1",
+   "unique": false,
+   "traits": [
+    "Grauwacht",
+    "Hardsuit"
+   ],
+   "specialRules": [
+    "Sealed Plate",
+    "Eternal Warrior (1)",
+    "Bulky (5)",
+    "Officer of the Line (2)"
+   ],
+   "unitRules": [
+    {
+     "name": "The Watch Commands",
+     "text": "The Lord-Warden speaks for all nineteen Holds, and every Watch-officer on the field knows the voice.\n\nWhile the Lord-Warden is on the battlefield, friendly Units with the Grauwacht Trait within 12\" of it may use its Leadership Characteristic for any Leadership Check or Cool Check they are required to make."
+    }
+   ],
+   "cryptoArkana": false,
+   "fixedArkana": null,
+   "factionChoice": true,
+   "fixedChoice": null,
+   "options": [
+    {
+     "id": "guns",
+     "text": "The Lord-Warden may exchange its Twin rotary mag-cannon for a Twin rail cannon for +15 points.",
+     "kind": "one",
+     "model": "Lord-Warden",
+     "replaces": [
+      "Twin rotary mag-cannon"
+     ],
+     "choices": [
+      {
+       "name": "Twin rail cannon",
+       "points": 15
+      }
+     ],
+     "max": null,
+     "requires": null
+    }
+   ],
+   "note": "The commander of a Grauwacht host fights from a command frame: a hardsuit built around a throne, with the vox and auspex of a whole army in its spine.",
+   "id": "lord-warden",
+   "name": "Lord-Warden of the Holds",
+   "role": "Warlord",
+   "basePoints": 300,
+   "composition": "1 Lord-Warden",
+   "models": [
+    {
+     "name": "Lord-Warden",
+     "min": 1,
+     "max": 1,
+     "costPerExtra": 0,
+     "profile": {
+      "M": 6,
+      "WS": 6,
+      "BS": 6,
+      "S": 6,
+      "T": 6,
+      "W": 8,
+      "I": 4,
+      "A": 5,
+      "LD": 12,
+      "CL": 11,
+      "WP": 9,
+      "IN": 9,
+      "SAV": "2+",
+      "INV": "4+"
+     },
+     "wargear": [
+      "Warden's great claw",
+      "Twin rotary mag-cannon",
+      "Shoulder missile pod",
+      "Hold-ward"
+     ],
+     "unitType": "Paragon (Command)",
+     "specialRules": []
+    }
+   ]
+  },
+  {
+   "page": null,
+   "limit": null,
+   "unique": false,
+   "traits": [
+    "Grauwacht"
+   ],
+   "specialRules": [
+    "Sealed Plate",
+    "Volley Drill",
+    "Officer of the Line (2)"
+   ],
+   "unitRules": [],
+   "cryptoArkana": false,
+   "fixedArkana": null,
+   "factionChoice": true,
+   "fixedChoice": null,
+   "options": [
+    {
+     "id": "ranged",
+     "text": "The Hold-Marshal may exchange its Mag-pistol for one of the following:",
+     "kind": "one",
+     "model": "Hold-Marshal",
+     "replaces": [
+      "Mag-pistol"
+     ],
+     "choices": [
+      {
+       "name": "Mag-carbine",
+       "points": 0
+      },
+      {
+       "name": "Plasma pistol",
+       "points": 5
+      },
+      {
+       "name": "Mag-lance",
+       "points": 10
+      }
+     ],
+     "max": null,
+     "requires": null
+    },
+    {
+     "id": "melee",
+     "text": "The Hold-Marshal may exchange its Warden's blade for one of the following:",
+     "kind": "one",
+     "model": "Hold-Marshal",
+     "replaces": [
+      "Warden's blade"
+     ],
+     "choices": [
+      {
+       "name": "Oath-halberd",
+       "points": 5
+      },
+      {
+       "name": "Power fist",
+       "points": 10
+      }
+     ],
+     "max": null,
+     "requires": null
+    },
+    {
+     "id": "melta",
+     "text": "The Hold-Marshal may take Melta bombs for +5 points.",
+     "kind": "upgrade",
+     "model": "Hold-Marshal",
+     "replaces": [],
+     "choices": [
+      {
+       "name": "Melta bombs",
+       "points": 5
+      }
+     ],
+     "max": null,
+     "requires": null
+    }
+   ],
+   "note": null,
+   "id": "hold-marshal",
+   "name": "Hold-Marshal",
+   "role": "High Command",
+   "basePoints": 130,
+   "composition": "1 Hold-Marshal",
+   "models": [
+    {
+     "name": "Hold-Marshal",
+     "min": 1,
+     "max": 1,
+     "costPerExtra": 0,
+     "profile": {
+      "M": 6,
+      "WS": 5,
+      "BS": 5,
+      "S": 3,
+      "T": 3,
+      "W": 4,
+      "I": 4,
+      "A": 4,
+      "LD": 10,
+      "CL": 10,
+      "WP": 8,
+      "IN": 8,
+      "SAV": "2+",
+      "INV": "4+"
+     },
+     "wargear": [
+      "Mag-pistol",
+      "Warden's blade",
+      "Hold-ward",
+      "Frag grenades",
+      "Krak grenades"
+     ],
+     "unitType": "Infantry (Command)",
+     "specialRules": []
+    }
+   ]
+  },
+  {
+   "page": null,
+   "limit": null,
+   "unique": true,
+   "traits": [
+    "Grauwacht"
+   ],
+   "specialRules": [
+    "Sealed Plate",
+    "Volley Drill",
+    "Officer of the Line (2)",
+    "Every Name Answered"
+   ],
+   "unitRules": [
+    {
+     "name": "Every Name Answered",
+     "text": "Vantorr has buried two husbands and three Holds' worth of soldiers, and she reads the names in every collar before a battle. Her lines advance and fire as if they had never moved.\n\nFriendly Units with the Grauwacht Trait and the Volley Drill Special Rule that have any Model within 12\" of Ilse Vantorr count as having remained Stationary for the purposes of the Volley Drill Special Rule, unless they Rushed in the preceding Movement Phase."
+    }
+   ],
+   "cryptoArkana": false,
+   "fixedArkana": null,
+   "factionChoice": false,
+   "fixedChoice": "Aschfeld",
+   "options": [],
+   "note": "Marshal of Aschfeld, the first Hold. She always serves Aschfeld.",
+   "id": "ilse-vantorr",
+   "name": "Ilse Vantorr, the Grey Widow",
+   "role": "High Command",
+   "basePoints": 165,
+   "composition": "1 Ilse Vantorr",
+   "models": [
+    {
+     "name": "Ilse Vantorr",
+     "min": 1,
+     "max": 1,
+     "costPerExtra": 0,
+     "profile": {
+      "M": 6,
+      "WS": 5,
+      "BS": 6,
+      "S": 3,
+      "T": 3,
+      "W": 4,
+      "I": 5,
+      "A": 4,
+      "LD": 10,
+      "CL": 10,
+      "WP": 9,
+      "IN": 9,
+      "SAV": "2+",
+      "INV": "4+"
+     },
+     "wargear": [
+      "Long mag-lance",
+      "Mag-pistol",
+      "Warden's blade",
+      "Hold-ward",
+      "Frag grenades",
+      "Krak grenades"
+     ],
+     "unitType": "Infantry (Command, Unique)",
+     "specialRules": []
+    }
+   ]
+  },
+  {
+   "page": null,
+   "limit": null,
+   "unique": false,
+   "traits": [
+    "Grauwacht"
+   ],
+   "specialRules": [
+    "Sealed Plate",
+    "Volley Drill"
+   ],
+   "unitRules": [],
+   "cryptoArkana": false,
+   "fixedArkana": null,
+   "factionChoice": true,
+   "fixedChoice": null,
+   "options": [
+    {
+     "id": "ranged",
+     "text": "The Line Captain may exchange its Mag-pistol for one of the following:",
+     "kind": "one",
+     "model": "Line Captain",
+     "replaces": [
+      "Mag-pistol"
+     ],
+     "choices": [
+      {
+       "name": "Mag-carbine",
+       "points": 0
+      },
+      {
+       "name": "Plasma pistol",
+       "points": 5
+      },
+      {
+       "name": "Mag-lance",
+       "points": 10
+      }
+     ],
+     "max": null,
+     "requires": null
+    },
+    {
+     "id": "melee",
+     "text": "The Line Captain may exchange its Warden's blade for one of the following:",
+     "kind": "one",
+     "model": "Line Captain",
+     "replaces": [
+      "Warden's blade"
+     ],
+     "choices": [
+      {
+       "name": "Oath-halberd",
+       "points": 5
+      },
+      {
+       "name": "Power fist",
+       "points": 10
+      }
+     ],
+     "max": null,
+     "requires": null
+    },
+    {
+     "id": "melta",
+     "text": "The Line Captain may take Melta bombs for +5 points.",
+     "kind": "upgrade",
+     "model": "Line Captain",
+     "replaces": [],
+     "choices": [
+      {
+       "name": "Melta bombs",
+       "points": 5
+      }
+     ],
+     "max": null,
+     "requires": null
+    }
+   ],
+   "note": null,
+   "id": "line-captain",
+   "name": "Line Captain",
+   "role": "Command",
+   "basePoints": 65,
+   "composition": "1 Line Captain",
+   "models": [
+    {
+     "name": "Line Captain",
+     "min": 1,
+     "max": 1,
+     "costPerExtra": 0,
+     "profile": {
+      "M": 6,
+      "WS": 4,
+      "BS": 4,
+      "S": 3,
+      "T": 3,
+      "W": 3,
+      "I": 4,
+      "A": 3,
+      "LD": 9,
+      "CL": 9,
+      "WP": 8,
+      "IN": 8,
+      "SAV": "3+",
+      "INV": "5+"
+     },
+     "wargear": [
+      "Mag-pistol",
+      "Warden's blade",
+      "Seal-ward",
+      "Frag grenades",
+      "Krak grenades"
+     ],
+     "unitType": "Infantry (Command)",
+     "specialRules": []
+    }
+   ]
+  },
+  {
+   "page": null,
+   "limit": null,
+   "unique": false,
+   "traits": [
+    "Grauwacht"
+   ],
+   "specialRules": [
+    "Sealed Plate",
+    "Volley Drill",
+    "Battlesmith (5+)",
+    "Medic (5+)"
+   ],
+   "unitRules": [],
+   "cryptoArkana": false,
+   "fixedArkana": null,
+   "factionChoice": true,
+   "fixedChoice": null,
+   "options": [
+    {
+     "id": "ranged",
+     "text": "The Sealwright may exchange its Mag-pistol for a Plasma pistol for +5 points.",
+     "kind": "one",
+     "model": "Sealwright",
+     "replaces": [
+      "Mag-pistol"
+     ],
+     "choices": [
+      {
+       "name": "Plasma pistol",
+       "points": 5
+      }
+     ],
+     "max": null,
+     "requires": null
+    }
+   ],
+   "note": "The armour-smiths of the Holds. A breached seal on a dead world is a death sentence, so every line has one.",
+   "id": "sealwright",
+   "name": "Sealwright",
+   "role": "Command",
+   "basePoints": 60,
+   "composition": "1 Sealwright",
+   "models": [
+    {
+     "name": "Sealwright",
+     "min": 1,
+     "max": 1,
+     "costPerExtra": 0,
+     "profile": {
+      "M": 6,
+      "WS": 3,
+      "BS": 4,
+      "S": 3,
+      "T": 3,
+      "W": 3,
+      "I": 3,
+      "A": 2,
+      "LD": 9,
+      "CL": 8,
+      "WP": 8,
+      "IN": 9,
+      "SAV": "3+",
+      "INV": "5+"
+     },
+     "wargear": [
+      "Mag-pistol",
+      "Seal-torch",
+      "Seal-ward",
+      "Frag grenades",
+      "Krak grenades"
+     ],
+     "unitType": "Infantry (Command)",
+     "specialRules": []
+    }
+   ]
+  },
+  {
+   "page": null,
+   "limit": null,
+   "unique": false,
+   "traits": [
+    "Grauwacht"
+   ],
+   "specialRules": [
+    "Sealed Plate",
+    "Volley Drill",
+    "The Names Within"
+   ],
+   "unitRules": [
+    {
+     "name": "The Names Within",
+     "text": "Before every battle the Keeper reads aloud the names cut into each collar ring of the squad he marches with. Nobody wants to be the wearer who lets the plate fall.\n\nWhile a Model with this Special Rule is part of a Unit, every Model in that Unit has the Feel No Pain (6+) Special Rule. If a Model already has a Feel No Pain (X) Special Rule, it uses whichever is better."
+    }
+   ],
+   "cryptoArkana": false,
+   "fixedArkana": null,
+   "factionChoice": true,
+   "fixedChoice": null,
+   "options": [],
+   "note": null,
+   "id": "keeper-of-names",
+   "name": "Keeper of Names",
+   "role": "Command",
+   "basePoints": 65,
+   "composition": "1 Keeper of Names",
+   "models": [
+    {
+     "name": "Keeper of Names",
+     "min": 1,
+     "max": 1,
+     "costPerExtra": 0,
+     "profile": {
+      "M": 6,
+      "WS": 4,
+      "BS": 4,
+      "S": 3,
+      "T": 3,
+      "W": 3,
+      "I": 4,
+      "A": 3,
+      "LD": 10,
+      "CL": 10,
+      "WP": 9,
+      "IN": 8,
+      "SAV": "3+",
+      "INV": "5+"
+     },
+     "wargear": [
+      "Mag-pistol",
+      "Power maul",
+      "Seal-ward",
+      "Frag grenades",
+      "Krak grenades"
+     ],
+     "unitType": "Infantry (Command)",
+     "specialRules": []
+    }
+   ]
+  },
+  {
+   "page": null,
+   "limit": null,
+   "unique": false,
+   "traits": [
+    "Grauwacht"
+   ],
+   "specialRules": [
+    "Sealed Plate",
+    "Volley Drill",
+    "Bulky (2)"
+   ],
+   "unitRules": [],
+   "cryptoArkana": false,
+   "fixedArkana": null,
+   "factionChoice": true,
+   "fixedChoice": null,
+   "options": [
+    {
+     "id": "melee",
+     "text": "Any Model may exchange its Oath-halberd for a Warden's blade.",
+     "kind": "perModel",
+     "model": null,
+     "replaces": [
+      "Oath-halberd"
+     ],
+     "choices": [
+      {
+       "name": "Warden's blade",
+       "points": 0
+      }
+     ],
+     "max": null,
+     "requires": null
+    },
+    {
+     "id": "pistol",
+     "text": "Any Model may exchange its Mag-pistol for a Plasma pistol for +5 points.",
+     "kind": "perModel",
+     "model": null,
+     "replaces": [
+      "Mag-pistol"
+     ],
+     "choices": [
+      {
+       "name": "Plasma pistol",
+       "points": 5
+      }
+     ],
+     "max": null,
+     "requires": null
+    }
+   ],
+   "note": null,
+   "id": "oathplate-honour-guard",
+   "name": "Oathplate Honour Guard",
+   "role": "Retinue",
+   "basePoints": 125,
+   "composition": "4 Honour Guard, 1 Honour-Knight",
+   "models": [
+    {
+     "name": "Honour Guard",
+     "min": 4,
+     "max": 9,
+     "costPerExtra": 25,
+     "profile": {
+      "M": 6,
+      "WS": 5,
+      "BS": 4,
+      "S": 3,
+      "T": 3,
+      "W": 2,
+      "I": 4,
+      "A": 2,
+      "LD": 10,
+      "CL": 10,
+      "WP": 8,
+      "IN": 7,
+      "SAV": "2+",
+      "INV": "4+"
+     },
+     "wargear": [
+      "Oath-halberd",
+      "Mag-pistol",
+      "Hold-ward",
+      "Frag grenades",
+      "Krak grenades"
+     ],
+     "unitType": "Infantry",
+     "specialRules": []
+    },
+    {
+     "name": "Honour-Knight",
+     "min": 1,
+     "max": 1,
+     "costPerExtra": 0,
+     "profile": {
+      "M": 6,
+      "WS": 5,
+      "BS": 4,
+      "S": 3,
+      "T": 3,
+      "W": 2,
+      "I": 4,
+      "A": 3,
+      "LD": 10,
+      "CL": 10,
+      "WP": 8,
+      "IN": 7,
+      "SAV": "2+",
+      "INV": "4+"
+     },
+     "wargear": [
+      "Oath-halberd",
+      "Mag-pistol",
+      "Hold-ward",
+      "Frag grenades",
+      "Krak grenades"
+     ],
+     "unitType": "Infantry (Sergeant)",
+     "specialRules": []
+    }
+   ]
+  },
+  {
+   "page": null,
+   "limit": null,
+   "unique": false,
+   "traits": [
+    "Grauwacht"
+   ],
+   "specialRules": [
+    "Sealed Plate",
+    "Volley Drill",
+    "Line (1)"
+   ],
+   "unitRules": [],
+   "cryptoArkana": false,
+   "fixedArkana": null,
+   "factionChoice": true,
+   "fixedChoice": null,
+   "options": [
+    {
+     "id": "special",
+     "text": "For every five Models in the Unit, one Grenadier may exchange its Mag-rifle for an item from the Grauwacht Special Weapons list.",
+     "kind": "perModel",
+     "model": "Grenadier",
+     "replaces": [
+      "Mag-rifle"
+     ],
+     "choices": [
+      {
+       "list": "grauwacht-special-weapons"
+      }
+     ],
+     "max": {
+      "per": 5,
+      "count": 1
+     },
+     "requires": null
+    },
+    {
+     "id": "rott-ranged",
+     "text": "The Rottmeister may exchange its Mag-rifle for one of the following:",
+     "kind": "one",
+     "model": "Rottmeister",
+     "replaces": [
+      "Mag-rifle"
+     ],
+     "choices": [
+      {
+       "name": "Mag-carbine",
+       "points": 0
+      },
+      {
+       "name": "Mag-pistol",
+       "points": 0
+      },
+      {
+       "name": "Plasma pistol",
+       "points": 5
+      }
+     ],
+     "max": null,
+     "requires": null
+    },
+    {
+     "id": "rott-melee",
+     "text": "The Rottmeister may exchange its Bayonet for one of the following:",
+     "kind": "one",
+     "model": "Rottmeister",
+     "replaces": [
+      "Bayonet"
+     ],
+     "choices": [
+      {
+       "name": "Warden's blade",
+       "points": 5
+      },
+      {
+       "name": "Power fist",
+       "points": 10
+      }
+     ],
+     "max": null,
+     "requires": null
+    },
+    {
+     "id": "rott-melta",
+     "text": "The Rottmeister may take Melta bombs for +5 points.",
+     "kind": "upgrade",
+     "model": "Rottmeister",
+     "replaces": [],
+     "choices": [
+      {
+       "name": "Melta bombs",
+       "points": 5
+      }
+     ],
+     "max": null,
+     "requires": null
+    },
+    {
+     "id": "colours",
+     "text": "The Unit may carry Hold colours for +10 points.",
+     "kind": "upgrade",
+     "model": null,
+     "replaces": [],
+     "choices": [
+      {
+       "name": "Hold colours",
+       "points": 10
+      }
+     ],
+     "max": null,
+     "requires": null
+    }
+   ],
+   "note": "The line of every Grauwacht army: ten to twenty soldiers in sealed grey plate who stand still and fire by the drill.",
+   "id": "grenadier-squad",
+   "name": "Grenadier Squad",
+   "role": "Troops",
+   "basePoints": 90,
+   "composition": "9 Grenadiers, 1 Rottmeister",
+   "models": [
+    {
+     "name": "Grenadier",
+     "min": 9,
+     "max": 19,
+     "costPerExtra": 8,
+     "profile": {
+      "M": 6,
+      "WS": 3,
+      "BS": 3,
+      "S": 3,
+      "T": 3,
+      "W": 1,
+      "I": 3,
+      "A": 1,
+      "LD": 7,
+      "CL": 7,
+      "WP": 6,
+      "IN": 6,
+      "SAV": "4+",
+      "INV": "–"
+     },
+     "wargear": [
+      "Mag-rifle",
+      "Bayonet",
+      "Frag grenades",
+      "Krak grenades"
+     ],
+     "unitType": "Infantry",
+     "specialRules": []
+    },
+    {
+     "name": "Rottmeister",
+     "min": 1,
+     "max": 1,
+     "costPerExtra": 0,
+     "profile": {
+      "M": 6,
+      "WS": 4,
+      "BS": 4,
+      "S": 3,
+      "T": 3,
+      "W": 1,
+      "I": 3,
+      "A": 2,
+      "LD": 8,
+      "CL": 8,
+      "WP": 7,
+      "IN": 7,
+      "SAV": "4+",
+      "INV": "–"
+     },
+     "wargear": [
+      "Mag-rifle",
+      "Bayonet",
+      "Frag grenades",
+      "Krak grenades"
+     ],
+     "unitType": "Infantry (Sergeant)",
+     "specialRules": []
+    }
+   ]
+  },
+  {
+   "page": null,
+   "limit": null,
+   "unique": false,
+   "traits": [
+    "Grauwacht"
+   ],
+   "specialRules": [
+    "Sealed Plate",
+    "Line (1)",
+    "Expendable (1)"
+   ],
+   "unitRules": [],
+   "cryptoArkana": false,
+   "fixedArkana": null,
+   "factionChoice": true,
+   "fixedChoice": null,
+   "options": [
+    {
+     "id": "heavy",
+     "text": "For every ten Models in the Unit, one Levy may exchange its Lasrifle for one of the following:",
+     "kind": "perModel",
+     "model": "Levy",
+     "replaces": [
+      "Lasrifle"
+     ],
+     "choices": [
+      {
+       "name": "Heavy stubber",
+       "points": 5
+      },
+      {
+       "name": "Flamer",
+       "points": 5
+      }
+     ],
+     "max": {
+      "per": 10,
+      "count": 1
+     },
+     "requires": null
+    }
+   ],
+   "note": "Conscripts in the old work-suits of the ash mines. The suits are sealed; nothing else about them is good.",
+   "id": "ash-levy",
+   "name": "Ash Levy",
+   "role": "Troops",
+   "basePoints": 45,
+   "composition": "9 Levies, 1 Levy Warden",
+   "models": [
+    {
+     "name": "Levy",
+     "min": 9,
+     "max": 29,
+     "costPerExtra": 4,
+     "profile": {
+      "M": 6,
+      "WS": 3,
+      "BS": 3,
+      "S": 3,
+      "T": 3,
+      "W": 1,
+      "I": 3,
+      "A": 1,
+      "LD": 6,
+      "CL": 6,
+      "WP": 6,
+      "IN": 6,
+      "SAV": "5+",
+      "INV": "–"
+     },
+     "wargear": [
+      "Lasrifle",
+      "Frag grenades"
+     ],
+     "unitType": "Infantry",
+     "specialRules": []
+    },
+    {
+     "name": "Levy Warden",
+     "min": 1,
+     "max": 1,
+     "costPerExtra": 0,
+     "profile": {
+      "M": 6,
+      "WS": 3,
+      "BS": 3,
+      "S": 3,
+      "T": 3,
+      "W": 1,
+      "I": 3,
+      "A": 2,
+      "LD": 7,
+      "CL": 7,
+      "WP": 6,
+      "IN": 6,
+      "SAV": "5+",
+      "INV": "–"
+     },
+     "wargear": [
+      "Lasrifle",
+      "Frag grenades"
+     ],
+     "unitType": "Infantry (Sergeant)",
+     "specialRules": []
+    }
+   ]
+  },
+  {
+   "page": null,
+   "limit": null,
+   "unique": false,
+   "traits": [
+    "Grauwacht"
+   ],
+   "specialRules": [
+    "Sealed Plate",
+    "Volley Drill",
+    "Vanguard (1)"
+   ],
+   "unitRules": [],
+   "cryptoArkana": false,
+   "fixedArkana": null,
+   "factionChoice": true,
+   "fixedChoice": null,
+   "options": [
+    {
+     "id": "special",
+     "text": "For every five Models in the Unit, two Stormgrenadiers may exchange their Mag-carbines for one of the following:",
+     "kind": "perModel",
+     "model": "Stormgrenadier",
+     "replaces": [
+      "Mag-carbine"
+     ],
+     "choices": [
+      {
+       "name": "Flamer",
+       "points": 5
+      },
+      {
+       "name": "Meltagun",
+       "points": 10
+      },
+      {
+       "name": "Plasma gun",
+       "points": 10
+      },
+      {
+       "name": "Heavy flamer",
+       "points": 10
+      }
+     ],
+     "max": {
+      "per": 5,
+      "count": 2
+     },
+     "requires": null
+    },
+    {
+     "id": "rott-melee",
+     "text": "The Sturm-Rottmeister may exchange its Bayonet for one of the following:",
+     "kind": "one",
+     "model": "Sturm-Rottmeister",
+     "replaces": [
+      "Bayonet"
+     ],
+     "choices": [
+      {
+       "name": "Warden's blade",
+       "points": 5
+      },
+      {
+       "name": "Power fist",
+       "points": 10
+      }
+     ],
+     "max": null,
+     "requires": null
+    },
+    {
+     "id": "melta",
+     "text": "The Unit may take Melta bombs for +10 points.",
+     "kind": "upgrade",
+     "model": null,
+     "replaces": [],
+     "choices": [
+      {
+       "name": "Melta bombs",
+       "points": 10
+      }
+     ],
+     "max": null,
+     "requires": null
+    }
+   ],
+   "note": "Veterans in heavier plate who go in first through a breach.",
+   "id": "stormgrenadiers",
+   "name": "Stormgrenadiers",
+   "role": "Elites",
+   "basePoints": 70,
+   "composition": "4 Stormgrenadiers, 1 Sturm-Rottmeister",
+   "models": [
+    {
+     "name": "Stormgrenadier",
+     "min": 4,
+     "max": 9,
+     "costPerExtra": 14,
+     "profile": {
+      "M": 6,
+      "WS": 4,
+      "BS": 4,
+      "S": 3,
+      "T": 3,
+      "W": 1,
+      "I": 4,
+      "A": 2,
+      "LD": 8,
+      "CL": 8,
+      "WP": 7,
+      "IN": 7,
+      "SAV": "3+",
+      "INV": "–"
+     },
+     "wargear": [
+      "Mag-carbine",
+      "Bayonet",
+      "Frag grenades",
+      "Krak grenades"
+     ],
+     "unitType": "Infantry",
+     "specialRules": []
+    },
+    {
+     "name": "Sturm-Rottmeister",
+     "min": 1,
+     "max": 1,
+     "costPerExtra": 0,
+     "profile": {
+      "M": 6,
+      "WS": 4,
+      "BS": 4,
+      "S": 3,
+      "T": 3,
+      "W": 1,
+      "I": 4,
+      "A": 3,
+      "LD": 9,
+      "CL": 9,
+      "WP": 7,
+      "IN": 7,
+      "SAV": "3+",
+      "INV": "–"
+     },
+     "wargear": [
+      "Mag-carbine",
+      "Bayonet",
+      "Frag grenades",
+      "Krak grenades"
+     ],
+     "unitType": "Infantry (Sergeant)",
+     "specialRules": []
+    }
+   ]
+  },
+  {
+   "page": null,
+   "limit": null,
+   "unique": false,
+   "traits": [
+    "Grauwacht"
+   ],
+   "specialRules": [
+    "Sealed Plate",
+    "Volley Drill",
+    "Bulky (2)",
+    "Feel No Pain (6+)"
+   ],
+   "unitRules": [],
+   "cryptoArkana": false,
+   "fixedArkana": null,
+   "factionChoice": true,
+   "fixedChoice": null,
+   "options": [
+    {
+     "id": "heavy",
+     "text": "For every five Models in the Unit, one Warden may exchange its Mag-carbine for one of the following:",
+     "kind": "perModel",
+     "model": "Warden",
+     "replaces": [
+      "Mag-carbine"
+     ],
+     "choices": [
+      {
+       "name": "Mag-repeater",
+       "points": 0
+      },
+      {
+       "name": "Plasma gun",
+       "points": 5
+      },
+      {
+       "name": "Heavy flamer",
+       "points": 5
+      },
+      {
+       "name": "Rail rifle",
+       "points": 5
+      }
+     ],
+     "max": {
+      "per": 5,
+      "count": 1
+     },
+     "requires": null
+    },
+    {
+     "id": "knight-melee",
+     "text": "The Warden-Knight may exchange its Warden's blade for one of the following:",
+     "kind": "one",
+     "model": "Warden-Knight",
+     "replaces": [
+      "Warden's blade"
+     ],
+     "choices": [
+      {
+       "name": "Oath-halberd",
+       "points": 0
+      },
+      {
+       "name": "Power fist",
+       "points": 5
+      }
+     ],
+     "max": null,
+     "requires": null
+    }
+   ],
+   "note": "Heirloom plate, forty names deep, worn by the oldest families of the Holds. They wear ash-grey tabards over it and carry long blades.",
+   "id": "oathplate-wardens",
+   "name": "Oathplate Wardens",
+   "role": "Elites",
+   "basePoints": 100,
+   "composition": "4 Wardens, 1 Warden-Knight",
+   "models": [
+    {
+     "name": "Warden",
+     "min": 4,
+     "max": 9,
+     "costPerExtra": 20,
+     "profile": {
+      "M": 6,
+      "WS": 4,
+      "BS": 4,
+      "S": 3,
+      "T": 3,
+      "W": 2,
+      "I": 3,
+      "A": 2,
+      "LD": 9,
+      "CL": 9,
+      "WP": 7,
+      "IN": 7,
+      "SAV": "3+",
+      "INV": "5+"
+     },
+     "wargear": [
+      "Warden's blade",
+      "Mag-carbine",
+      "Seal-ward",
+      "Frag grenades",
+      "Krak grenades"
+     ],
+     "unitType": "Infantry",
+     "specialRules": []
+    },
+    {
+     "name": "Warden-Knight",
+     "min": 1,
+     "max": 1,
+     "costPerExtra": 0,
+     "profile": {
+      "M": 6,
+      "WS": 5,
+      "BS": 4,
+      "S": 3,
+      "T": 3,
+      "W": 2,
+      "I": 3,
+      "A": 3,
+      "LD": 10,
+      "CL": 10,
+      "WP": 7,
+      "IN": 7,
+      "SAV": "3+",
+      "INV": "5+"
+     },
+     "wargear": [
+      "Warden's blade",
+      "Mag-carbine",
+      "Seal-ward",
+      "Frag grenades",
+      "Krak grenades"
+     ],
+     "unitType": "Infantry (Sergeant)",
+     "specialRules": []
+    }
+   ]
+  },
+  {
+   "page": null,
+   "limit": null,
+   "unique": false,
+   "traits": [
+    "Grauwacht"
+   ],
+   "specialRules": [
+    "Sealed Plate",
+    "Infiltrate (12)",
+    "Shrouded (5+)"
+   ],
+   "unitRules": [],
+   "cryptoArkana": false,
+   "fixedArkana": null,
+   "factionChoice": true,
+   "fixedChoice": null,
+   "options": [
+    {
+     "id": "lead",
+     "text": "The Lead Pathfinder may exchange its Mag-lance for a Mag-carbine.",
+     "kind": "one",
+     "model": "Lead Pathfinder",
+     "replaces": [
+      "Mag-lance"
+     ],
+     "choices": [
+      {
+       "name": "Mag-carbine",
+       "points": 0
+      }
+     ],
+     "max": null,
+     "requires": null
+    }
+   ],
+   "note": "Scouts in ash-cloaks who walk the dead worlds alone for weeks.",
+   "id": "ash-pathfinders",
+   "name": "Ash Pathfinders",
+   "role": "Recon",
+   "basePoints": 70,
+   "composition": "4 Pathfinders, 1 Lead Pathfinder",
+   "models": [
+    {
+     "name": "Pathfinder",
+     "min": 4,
+     "max": 9,
+     "costPerExtra": 14,
+     "profile": {
+      "M": 7,
+      "WS": 3,
+      "BS": 4,
+      "S": 3,
+      "T": 3,
+      "W": 1,
+      "I": 4,
+      "A": 1,
+      "LD": 8,
+      "CL": 8,
+      "WP": 7,
+      "IN": 7,
+      "SAV": "4+",
+      "INV": "–"
+     },
+     "wargear": [
+      "Mag-lance",
+      "Close combat weapon",
+      "Frag grenades"
+     ],
+     "unitType": "Infantry",
+     "specialRules": []
+    },
+    {
+     "name": "Lead Pathfinder",
+     "min": 1,
+     "max": 1,
+     "costPerExtra": 0,
+     "profile": {
+      "M": 7,
+      "WS": 3,
+      "BS": 4,
+      "S": 3,
+      "T": 3,
+      "W": 1,
+      "I": 4,
+      "A": 2,
+      "LD": 9,
+      "CL": 9,
+      "WP": 7,
+      "IN": 7,
+      "SAV": "4+",
+      "INV": "–"
+     },
+     "wargear": [
+      "Mag-lance",
+      "Close combat weapon",
+      "Frag grenades"
+     ],
+     "unitType": "Infantry (Sergeant)",
+     "specialRules": []
+    }
+   ]
+  },
+  {
+   "page": null,
+   "limit": null,
+   "unique": false,
+   "traits": [
+    "Grauwacht"
+   ],
+   "specialRules": [
+    "Sealed Plate",
+    "Volley Drill"
+   ],
+   "unitRules": [],
+   "cryptoArkana": false,
+   "fixedArkana": null,
+   "factionChoice": true,
+   "fixedChoice": null,
+   "options": [
+    {
+     "id": "heavy",
+     "text": "Any Grenadier may exchange its Mag-repeater for an item from the Grauwacht Heavy Weapons list.",
+     "kind": "perModel",
+     "model": "Grenadier",
+     "replaces": [
+      "Mag-repeater"
+     ],
+     "choices": [
+      {
+       "list": "grauwacht-heavy-weapons"
+      }
+     ],
+     "max": null,
+     "requires": null
+    }
+   ],
+   "note": null,
+   "id": "heavy-weapons-section",
+   "name": "Heavy Weapons Section",
+   "role": "Support",
+   "basePoints": 75,
+   "composition": "4 Grenadiers, 1 Rottmeister",
+   "models": [
+    {
+     "name": "Grenadier",
+     "min": 4,
+     "max": 9,
+     "costPerExtra": 13,
+     "profile": {
+      "M": 6,
+      "WS": 3,
+      "BS": 3,
+      "S": 3,
+      "T": 3,
+      "W": 1,
+      "I": 3,
+      "A": 1,
+      "LD": 7,
+      "CL": 7,
+      "WP": 6,
+      "IN": 6,
+      "SAV": "4+",
+      "INV": "–"
+     },
+     "wargear": [
+      "Mag-repeater",
+      "Bayonet",
+      "Frag grenades",
+      "Krak grenades"
+     ],
+     "unitType": "Infantry",
+     "specialRules": []
+    },
+    {
+     "name": "Rottmeister",
+     "min": 1,
+     "max": 1,
+     "costPerExtra": 0,
+     "profile": {
+      "M": 6,
+      "WS": 4,
+      "BS": 4,
+      "S": 3,
+      "T": 3,
+      "W": 1,
+      "I": 3,
+      "A": 2,
+      "LD": 8,
+      "CL": 8,
+      "WP": 7,
+      "IN": 7,
+      "SAV": "4+",
+      "INV": "–"
+     },
+     "wargear": [
+      "Mag-rifle",
+      "Bayonet",
+      "Frag grenades",
+      "Krak grenades"
+     ],
+     "unitType": "Infantry (Sergeant)",
+     "specialRules": []
+    }
+   ]
+  },
+  {
+   "page": null,
+   "limit": null,
+   "unique": false,
+   "traits": [
+    "Grauwacht",
+    "Hardsuit"
+   ],
+   "specialRules": [
+    "Sealed Plate",
+    "Bulky (3)",
+    "Implacable Advance",
+    "Vanguard (2)"
+   ],
+   "unitRules": [],
+   "cryptoArkana": false,
+   "fixedArkana": null,
+   "factionChoice": true,
+   "fixedChoice": null,
+   "options": [
+    {
+     "id": "pilot",
+     "text": "One Hardsuit may be upgraded to a Lance-Pilot for +10 points.",
+     "kind": "swapModel",
+     "model": "Hardsuit",
+     "replaces": [],
+     "choices": [
+      {
+       "name": "Lance-Pilot",
+       "points": 10
+      }
+     ],
+     "max": {
+      "fixed": 1
+     },
+     "requires": null
+    },
+    {
+     "id": "arm",
+     "text": "Any Model may exchange its Hydraulic claw for one of the following:",
+     "kind": "perModel",
+     "model": null,
+     "replaces": [
+      "Hydraulic claw"
+     ],
+     "choices": [
+      {
+       "name": "Rotary mag-cannon",
+       "points": 5
+      },
+      {
+       "name": "Heavy flamer",
+       "points": 5
+      },
+      {
+       "name": "Rail rifle",
+       "points": 10
+      }
+     ],
+     "max": null,
+     "requires": null
+    }
+   ],
+   "note": "Mining exosuits from the ash-pits, refitted for war: a hydraulic claw that can open a tank and a missile pod on the shoulder.",
+   "id": "hardsuit-lance",
+   "name": "Hardsuit Lance",
+   "role": "Heavy Assault",
+   "basePoints": 150,
+   "composition": "3 Hardsuits",
+   "models": [
+    {
+     "name": "Hardsuit",
+     "min": 3,
+     "max": 9,
+     "costPerExtra": 50,
+     "profile": {
+      "M": 6,
+      "WS": 4,
+      "BS": 4,
+      "S": 5,
+      "T": 5,
+      "W": 3,
+      "I": 3,
+      "A": 3,
+      "LD": 8,
+      "CL": 9,
+      "WP": 7,
+      "IN": 6,
+      "SAV": "2+",
+      "INV": "–"
+     },
+     "wargear": [
+      "Hydraulic claw",
+      "Shoulder missile pod"
+     ],
+     "unitType": "Infantry (Heavy)",
+     "specialRules": []
+    },
+    {
+     "name": "Lance-Pilot",
+     "min": 0,
+     "max": 1,
+     "costPerExtra": 0,
+     "profile": {
+      "M": 6,
+      "WS": 4,
+      "BS": 4,
+      "S": 5,
+      "T": 5,
+      "W": 3,
+      "I": 3,
+      "A": 4,
+      "LD": 9,
+      "CL": 9,
+      "WP": 7,
+      "IN": 6,
+      "SAV": "2+",
+      "INV": "–"
+     },
+     "wargear": [
+      "Hydraulic claw",
+      "Shoulder missile pod"
+     ],
+     "unitType": "Infantry (Sergeant, Heavy)",
+     "specialRules": []
+    }
+   ]
+  },
+  {
+   "page": null,
+   "limit": null,
+   "unique": false,
+   "traits": [
+    "Grauwacht",
+    "Hardsuit"
+   ],
+   "specialRules": [
+    "Sealed Plate",
+    "Bulky (3)",
+    "Implacable Advance"
+   ],
+   "unitRules": [],
+   "cryptoArkana": false,
+   "fixedArkana": null,
+   "factionChoice": true,
+   "fixedChoice": null,
+   "options": [
+    {
+     "id": "pilot",
+     "text": "One Hardsuit may be upgraded to a Lance-Pilot for +10 points.",
+     "kind": "swapModel",
+     "model": "Hardsuit",
+     "replaces": [],
+     "choices": [
+      {
+       "name": "Lance-Pilot",
+       "points": 10
+      }
+     ],
+     "max": {
+      "fixed": 1
+     },
+     "requires": null
+    },
+    {
+     "id": "arm",
+     "text": "Any Model may exchange its Rotary mag-cannon for one of the following:",
+     "kind": "perModel",
+     "model": null,
+     "replaces": [
+      "Rotary mag-cannon"
+     ],
+     "choices": [
+      {
+       "name": "Heavy flamer",
+       "points": 0
+      },
+      {
+       "name": "Rail rifle",
+       "points": 5
+      },
+      {
+       "name": "Rail cannon",
+       "points": 15
+      }
+     ],
+     "max": null,
+     "requires": null
+    }
+   ],
+   "note": null,
+   "id": "fire-lance",
+   "name": "Fire Lance",
+   "role": "Support",
+   "basePoints": 150,
+   "composition": "3 Hardsuits",
+   "models": [
+    {
+     "name": "Hardsuit",
+     "min": 3,
+     "max": 9,
+     "costPerExtra": 50,
+     "profile": {
+      "M": 6,
+      "WS": 4,
+      "BS": 4,
+      "S": 5,
+      "T": 5,
+      "W": 3,
+      "I": 3,
+      "A": 3,
+      "LD": 8,
+      "CL": 9,
+      "WP": 7,
+      "IN": 6,
+      "SAV": "2+",
+      "INV": "–"
+     },
+     "wargear": [
+      "Rotary mag-cannon",
+      "Shoulder missile pod",
+      "Close combat weapon"
+     ],
+     "unitType": "Infantry (Heavy)",
+     "specialRules": []
+    },
+    {
+     "name": "Lance-Pilot",
+     "min": 0,
+     "max": 1,
+     "costPerExtra": 0,
+     "profile": {
+      "M": 6,
+      "WS": 4,
+      "BS": 4,
+      "S": 5,
+      "T": 5,
+      "W": 3,
+      "I": 3,
+      "A": 4,
+      "LD": 9,
+      "CL": 9,
+      "WP": 7,
+      "IN": 6,
+      "SAV": "2+",
+      "INV": "–"
+     },
+     "wargear": [
+      "Rotary mag-cannon",
+      "Shoulder missile pod",
+      "Close combat weapon"
+     ],
+     "unitType": "Infantry (Sergeant, Heavy)",
+     "specialRules": []
+    }
+   ]
+  },
+  {
+   "page": null,
+   "limit": null,
+   "unique": false,
+   "traits": [
+    "Grauwacht",
+    "Hardsuit"
+   ],
+   "specialRules": [
+    "Sealed Plate",
+    "Bulky (2)",
+    "Deep Strike",
+    "Vanguard (2)"
+   ],
+   "unitRules": [],
+   "cryptoArkana": false,
+   "fixedArkana": null,
+   "factionChoice": true,
+   "fixedChoice": null,
+   "options": [
+    {
+     "id": "pilot",
+     "text": "One Vaulter may be upgraded to a Vault-Pilot for +10 points.",
+     "kind": "swapModel",
+     "model": "Vaulter",
+     "replaces": [],
+     "choices": [
+      {
+       "name": "Vault-Pilot",
+       "points": 10
+      }
+     ],
+     "max": {
+      "fixed": 1
+     },
+     "requires": null
+    },
+    {
+     "id": "gun",
+     "text": "Any Model may exchange its Mag-carbine for one of the following:",
+     "kind": "perModel",
+     "model": null,
+     "replaces": [
+      "Mag-carbine"
+     ],
+     "choices": [
+      {
+       "name": "Flamer",
+       "points": 0
+      },
+      {
+       "name": "Plasma gun",
+       "points": 5
+      },
+      {
+       "name": "Meltagun",
+       "points": 10
+      }
+     ],
+     "max": null,
+     "requires": null
+    }
+   ],
+   "note": "Light frames with jump jets, made for crossing the crevasse-fields of Glasberg.",
+   "id": "vaulter-hardsuits",
+   "name": "Vaulter Hardsuits",
+   "role": "Fast Attack",
+   "basePoints": 120,
+   "composition": "3 Vaulters",
+   "models": [
+    {
+     "name": "Vaulter",
+     "min": 3,
+     "max": 9,
+     "costPerExtra": 40,
+     "profile": {
+      "M": 12,
+      "WS": 4,
+      "BS": 4,
+      "S": 4,
+      "T": 4,
+      "W": 2,
+      "I": 4,
+      "A": 2,
+      "LD": 8,
+      "CL": 8,
+      "WP": 7,
+      "IN": 6,
+      "SAV": "3+",
+      "INV": "–"
+     },
+     "wargear": [
+      "Mag-carbine",
+      "Hydraulic claw",
+      "Frag grenades",
+      "Krak grenades"
+     ],
+     "unitType": "Infantry (Antigrav)",
+     "specialRules": []
+    },
+    {
+     "name": "Vault-Pilot",
+     "min": 0,
+     "max": 1,
+     "costPerExtra": 0,
+     "profile": {
+      "M": 12,
+      "WS": 4,
+      "BS": 4,
+      "S": 4,
+      "T": 4,
+      "W": 2,
+      "I": 4,
+      "A": 3,
+      "LD": 9,
+      "CL": 9,
+      "WP": 7,
+      "IN": 6,
+      "SAV": "3+",
+      "INV": "–"
+     },
+     "wargear": [
+      "Mag-carbine",
+      "Hydraulic claw",
+      "Frag grenades",
+      "Krak grenades"
+     ],
+     "unitType": "Infantry (Sergeant, Antigrav)",
+     "specialRules": []
+    }
+   ]
+  },
+  {
+   "page": null,
+   "limit": null,
+   "unique": false,
+   "traits": [
+    "Grauwacht",
+    "Hardsuit"
+   ],
+   "specialRules": [
+    "Sealed Plate",
+    "Bulky (6)",
+    "Explodes (5+)",
+    "Implacable Advance"
+   ],
+   "unitRules": [],
+   "cryptoArkana": false,
+   "fixedArkana": null,
+   "factionChoice": true,
+   "fixedChoice": null,
+   "options": [
+    {
+     "id": "guns",
+     "text": "The Bastion Frame may exchange its Twin rotary mag-cannon for one of the following:",
+     "kind": "one",
+     "model": "Bastion Frame",
+     "replaces": [
+      "Twin rotary mag-cannon"
+     ],
+     "choices": [
+      {
+       "name": "Twin rail cannon",
+       "points": 20
+      },
+      {
+       "name": "Heavy flamer",
+       "points": 0
+      }
+     ],
+     "max": null,
+     "requires": null
+    }
+   ],
+   "note": "A hardsuit three times a man's height, piloted from inside its chest.",
+   "id": "bastion-frame",
+   "name": "Bastion Frame",
+   "role": "War Engine",
+   "basePoints": 190,
+   "composition": "1 Bastion Frame",
+   "models": [
+    {
+     "name": "Bastion Frame",
+     "min": 1,
+     "max": 1,
+     "costPerExtra": 0,
+     "profile": {
+      "M": 7,
+      "WS": 4,
+      "BS": 4,
+      "S": 7,
+      "T": 7,
+      "W": 7,
+      "I": 3,
+      "A": 3,
+      "LD": 10,
+      "CL": 10,
+      "WP": 7,
+      "IN": 6,
+      "SAV": "2+",
+      "INV": "5+"
+     },
+     "wargear": [
+      "Siege claw",
+      "Twin rotary mag-cannon",
+      "Shoulder missile rack"
+     ],
+     "unitType": "Walker",
+     "specialRules": []
+    }
+   ]
+  },
+  {
+   "page": null,
+   "limit": null,
+   "unique": false,
+   "traits": [
+    "Grauwacht"
+   ],
+   "specialRules": [
+    "Light Transport"
+   ],
+   "unitRules": [],
+   "cryptoArkana": false,
+   "fixedArkana": null,
+   "factionChoice": true,
+   "fixedChoice": null,
+   "options": [
+    {
+     "id": "hull",
+     "text": "May exchange its Hull (Front) Mounted Mag-repeater for one of the following:",
+     "kind": "one",
+     "model": "Hold Carrier",
+     "replaces": [
+      "Hull (Front) Mounted Mag-repeater"
+     ],
+     "choices": [
+      {
+       "name": "Hull (Front) Mounted Heavy flamer",
+       "points": 0
+      },
+      {
+       "name": "Hull (Front) Mounted Rail cannon",
+       "points": 15
+      }
+     ],
+     "max": null,
+     "requires": null
+    }
+   ],
+   "note": null,
+   "id": "hold-carrier",
+   "name": "Hold Carrier",
+   "role": "Transport",
+   "basePoints": 50,
+   "composition": "1 Hold Carrier",
+   "models": [
+    {
+     "name": "Hold Carrier",
+     "min": 1,
+     "max": 1,
+     "costPerExtra": 0,
+     "profile": {
+      "M": 12,
+      "BS": 3,
+      "FRONT": 12,
+      "SIDE": 11,
+      "REAR": 10,
+      "HP": 4,
+      "CAPACITY": 12
+     },
+     "wargear": [
+      "Hull (Front) Mounted Mag-repeater",
+      "Smoke Launchers"
+     ],
+     "unitType": "Vehicle (Transport)",
+     "specialRules": []
+    }
+   ]
+  },
+  {
+   "page": null,
+   "limit": null,
+   "unique": false,
+   "traits": [
+    "Grauwacht"
+   ],
+   "specialRules": [
+    "Assault Vehicle"
+   ],
+   "unitRules": [],
+   "cryptoArkana": false,
+   "fixedArkana": null,
+   "factionChoice": true,
+   "fixedChoice": null,
+   "options": [
+    {
+     "id": "sponsons",
+     "text": "May exchange its Two Sponson Mounted Mag-repeaters for one of the following:",
+     "kind": "one",
+     "model": "Iron Crawler",
+     "replaces": [
+      "Two Sponson Mounted Mag-repeaters"
+     ],
+     "choices": [
+      {
+       "name": "Two Sponson Mounted Heavy flamers",
+       "points": 0
+      },
+      {
+       "name": "Two Sponson Mounted Rail cannons",
+       "points": 30
+      }
+     ],
+     "max": null,
+     "requires": null
+    }
+   ],
+   "note": "A tracked crawler from the ash-mines that carries a squad of hardsuits in its hold.",
+   "id": "iron-crawler",
+   "name": "Iron Crawler",
+   "role": "Heavy Transport",
+   "basePoints": 170,
+   "composition": "1 Iron Crawler",
+   "models": [
+    {
+     "name": "Iron Crawler",
+     "min": 1,
+     "max": 1,
+     "costPerExtra": 0,
+     "profile": {
+      "M": 10,
+      "BS": 3,
+      "FRONT": 13,
+      "SIDE": 13,
+      "REAR": 11,
+      "HP": 7,
+      "CAPACITY": 22
+     },
+     "wargear": [
+      "Hull (Front) Mounted Twin rail cannon",
+      "Two Sponson Mounted Mag-repeaters",
+      "Smoke Launchers"
+     ],
+     "unitType": "Vehicle (Transport)",
+     "specialRules": []
+    }
+   ]
+  },
+  {
+   "page": null,
+   "limit": null,
+   "unique": false,
+   "traits": [
+    "Grauwacht"
+   ],
+   "specialRules": [],
+   "unitRules": [],
+   "cryptoArkana": false,
+   "fixedArkana": null,
+   "factionChoice": true,
+   "fixedChoice": null,
+   "options": [
+    {
+     "id": "hull",
+     "text": "May exchange its Hull (Front) Mounted Mag-repeater for one of the following:",
+     "kind": "one",
+     "model": "Warden Battle Tank",
+     "replaces": [
+      "Hull (Front) Mounted Mag-repeater"
+     ],
+     "choices": [
+      {
+       "name": "Hull (Front) Mounted Heavy flamer",
+       "points": 0
+      },
+      {
+       "name": "Hull (Front) Mounted Rail cannon",
+       "points": 15
+      }
+     ],
+     "max": null,
+     "requires": null
+    },
+    {
+     "id": "sponsons",
+     "text": "May take one of the following pairs of sponson weapons:",
+     "kind": "one",
+     "model": "Warden Battle Tank",
+     "replaces": [],
+     "choices": [
+      {
+       "name": "Two Sponson Mounted Mag-repeaters",
+       "points": 15
+      },
+      {
+       "name": "Two Sponson Mounted Rail cannons",
+       "points": 35
+      }
+     ],
+     "max": null,
+     "requires": null
+    }
+   ],
+   "note": null,
+   "id": "warden-battle-tank",
+   "name": "Warden Battle Tank",
+   "role": "Armour",
+   "basePoints": 140,
+   "composition": "1 Warden Battle Tank",
+   "models": [
+    {
+     "name": "Warden Battle Tank",
+     "min": 1,
+     "max": 1,
+     "costPerExtra": 0,
+     "profile": {
+      "M": 10,
+      "BS": 3,
+      "FRONT": 13,
+      "SIDE": 12,
+      "REAR": 10,
+      "HP": 6,
+      "CAPACITY": "–"
+     },
+     "wargear": [
+      "Turret Mounted Battlecannon",
+      "Hull (Front) Mounted Mag-repeater",
+      "Smoke Launchers"
+     ],
+     "unitType": "Vehicle",
+     "specialRules": []
+    }
+   ]
+  },
+  {
+   "page": null,
+   "limit": null,
+   "unique": false,
+   "traits": [
+    "Grauwacht"
+   ],
+   "specialRules": [
+    "Rolling Advance"
+   ],
+   "unitRules": [],
+   "cryptoArkana": false,
+   "fixedArkana": null,
+   "factionChoice": true,
+   "fixedChoice": null,
+   "options": [
+    {
+     "id": "gun",
+     "text": "May exchange its Hull (Front) Mounted Heavy rail cannon for a Hull (Front) Mounted Breaker howitzer.",
+     "kind": "one",
+     "model": "Breaker Assault Gun",
+     "replaces": [
+      "Hull (Front) Mounted Heavy rail cannon"
+     ],
+     "choices": [
+      {
+       "name": "Hull (Front) Mounted Breaker howitzer",
+       "points": 0
+      }
+     ],
+     "max": null,
+     "requires": null
+    }
+   ],
+   "note": "No turret: the gun is fixed in a sloped casemate, and the whole vehicle turns to aim it.",
+   "id": "breaker-assault-gun",
+   "name": "Breaker Assault Gun",
+   "role": "Armour",
+   "basePoints": 150,
+   "composition": "1 Breaker Assault Gun",
+   "models": [
+    {
+     "name": "Breaker Assault Gun",
+     "min": 1,
+     "max": 1,
+     "costPerExtra": 0,
+     "profile": {
+      "M": 10,
+      "BS": 3,
+      "FRONT": 14,
+      "SIDE": 13,
+      "REAR": 10,
+      "HP": 6,
+      "CAPACITY": "–"
+     },
+     "wargear": [
+      "Hull (Front) Mounted Heavy rail cannon",
+      "Smoke Launchers"
+     ],
+     "unitType": "Vehicle",
+     "specialRules": []
+    }
+   ]
+  },
+  {
+   "page": null,
+   "limit": null,
+   "unique": false,
+   "traits": [
+    "Grauwacht"
+   ],
+   "specialRules": [],
+   "unitRules": [],
+   "cryptoArkana": false,
+   "fixedArkana": null,
+   "factionChoice": true,
+   "fixedChoice": null,
+   "options": [
+    {
+     "id": "pintle",
+     "text": "May take a Pintle Mounted Mag-repeater for +10 points.",
+     "kind": "upgrade",
+     "model": "Siege Howitzer",
+     "replaces": [],
+     "choices": [
+      {
+       "name": "Pintle Mounted Mag-repeater",
+       "points": 10
+      }
+     ],
+     "max": null,
+     "requires": null
+    }
+   ],
+   "note": null,
+   "id": "siege-howitzer",
+   "name": "Siege Howitzer",
+   "role": "Support",
+   "basePoints": 120,
+   "composition": "1 Siege Howitzer",
+   "models": [
+    {
+     "name": "Siege Howitzer",
+     "min": 1,
+     "max": 1,
+     "costPerExtra": 0,
+     "profile": {
+      "M": 10,
+      "BS": 3,
+      "FRONT": 12,
+      "SIDE": 11,
+      "REAR": 10,
+      "HP": 5,
+      "CAPACITY": "–"
+     },
+     "wargear": [
+      "Hull (Front) Mounted Siege howitzer",
+      "Smoke Launchers"
+     ],
+     "unitType": "Vehicle",
+     "specialRules": []
+    }
+   ]
+  }
+ ]
+}

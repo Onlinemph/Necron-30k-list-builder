@@ -15,7 +15,7 @@ const ji = args.indexOf('--json');
 const JSON_OUT = ji >= 0 ? args.splice(ji, 2)[1] : null;
 const load = (f) => { const window = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'js', f), 'utf8'), { window }); return window; };
 const common = load('data-common.js').ARMY_COMMON;
-const index = load('armies.js').ARMY_INDEX.filter((a) => a.group !== 'Xenos (fan codexes)');
+const index = load('armies.js').ARMY_INDEX.filter((a) => !/\(fan codexes\)$/.test(a.group));
 const armies = args.length ? index.filter((a) => args.includes(a.id)) : index;
 
 const WEAPON_RULES = /^(Rending|Breaching|Shred|Critical Hit|Poisoned|Armourbane|Precision|Phage|Murderous|Duellist's Edge|Deflagrate|Melta|Pinning|Shock|Stun|Suppressive|Bypass|Panic|Aflame|Blast|Template|Overload|Heavy|Limited|Rapid Tracking|Skyfire|Force)\b/i;

@@ -25,7 +25,7 @@ const OUT = flag('--out', null);
 const RANK = args.includes('--rank') && !!args.splice(args.indexOf('--rank'), 1);
 const load = (f) => { const window = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'js', f), 'utf8'), { window }); return window; };
 const common = load('data-common.js').ARMY_COMMON;
-const index = load('armies.js').ARMY_INDEX.filter((a) => a.group !== 'Xenos (fan codexes)');
+const index = load('armies.js').ARMY_INDEX.filter((a) => !/\(fan codexes\)$/.test(a.group));
 const armies = args.length ? index.filter((a) => args.includes(a.id)) : index;
 
 // ---------- dice ----------

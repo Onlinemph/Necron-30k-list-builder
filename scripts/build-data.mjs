@@ -57,9 +57,17 @@ const ARMIES = [
       choice: { label: 'War-moon', options: ['Silent Choir', 'Iron Chain', 'Long Hunt', 'Burning Sky'], sameInDetachment: {} } },
     files: { granted: 'granted-prime-advantages.json', modifiers: 'modifiers.json' },
   },
+  {
+    id: 'grauwacht', dir: join(root, 'data', 'grauwacht'), parts: join(root, 'data', 'grauwacht', 'parts'),
+    // written for this builder rather than transcribed; see data/grauwacht/NOTES.md
+    meta: { name: 'Grauwacht', source: 'Grauwacht (house army list, Horus Heresy 3rd edition)', version: '1.0', date: 'December 2026',
+      choice: { label: 'Hold', options: ['Aschfeld', 'Eisental', 'Sturmhof', 'Glasberg'], sameInDetachment: {} } },
+    files: { granted: 'granted-prime-advantages.json', modifiers: 'modifiers.json' },
+    group: 'Human (fan codexes)',
+  },
 ];
 
-for (const a of ARMIES) a.group = 'Xenos (fan codexes)';
+for (const a of ARMIES) if (!a.group) a.group = 'Xenos (fan codexes)';
 
 // Armies imported from BSData (scripts/import-bsdata.mjs). Their weapons, wargear and rules text live in one
 // shared file, js/data-common.js, which every army loads; the core rules text also fills the fan codexes' gaps.

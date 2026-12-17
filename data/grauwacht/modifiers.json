@@ -1,0 +1,269 @@
+{
+ "modifiers": [
+  {
+   "id": "aschfeld-shroud",
+   "page": null,
+   "text": "Models with the Grauwacht Trait, the Aschfeld Trait and the Infantry Type have the Shrouded (6+) and Move Through Cover Special Rules, and reduce their Initiative Characteristic by 1.",
+   "source": {
+    "type": "arkana",
+    "name": "Aschfeld"
+   },
+   "appliesTo": {
+    "trait": "Grauwacht",
+    "unitType": "Infantry"
+   },
+   "scope": "unit",
+   "stats": {
+    "I": "-1"
+   },
+   "addRules": [
+    "Shrouded (6+)",
+    "Move Through Cover"
+   ],
+   "removeRules": [],
+   "modifyRules": [],
+   "addTraits": [],
+   "addUnitTypes": [],
+   "condition": null,
+   "ifMissing": true
+  },
+  {
+   "id": "eisental-repair",
+   "page": null,
+   "text": "Models with the Grauwacht Trait, the Eisental Trait and the Vehicle Type have the Auto-Repair (5+) Special Rule.",
+   "source": {
+    "type": "arkana",
+    "name": "Eisental"
+   },
+   "appliesTo": {
+    "trait": "Grauwacht",
+    "unitType": "Vehicle"
+   },
+   "scope": "unit",
+   "stats": {},
+   "addRules": [
+    "Auto-Repair (5+)"
+   ],
+   "removeRules": [],
+   "modifyRules": [],
+   "addTraits": [],
+   "addUnitTypes": [],
+   "condition": null,
+   "ifMissing": true
+  },
+  {
+   "id": "eisental-heavy",
+   "page": null,
+   "text": "Models with the Grauwacht Trait, the Eisental Trait and the Heavy Sub-Type have the Feel No Pain (6+) Special Rule.",
+   "source": {
+    "type": "arkana",
+    "name": "Eisental"
+   },
+   "appliesTo": {
+    "trait": "Grauwacht",
+    "unitType": "Heavy"
+   },
+   "scope": "unit",
+   "stats": {},
+   "addRules": [
+    "Feel No Pain (6+)"
+   ],
+   "removeRules": [],
+   "modifyRules": [],
+   "addTraits": [],
+   "addUnitTypes": [],
+   "condition": null,
+   "ifMissing": true
+  },
+  {
+   "id": "eisental-walker",
+   "page": null,
+   "text": "Models with the Grauwacht Trait, the Eisental Trait and the Walker Type have the Feel No Pain (6+) Special Rule.",
+   "source": {
+    "type": "arkana",
+    "name": "Eisental"
+   },
+   "appliesTo": {
+    "trait": "Grauwacht",
+    "unitType": "Walker"
+   },
+   "scope": "unit",
+   "stats": {},
+   "addRules": [
+    "Feel No Pain (6+)"
+   ],
+   "removeRules": [],
+   "modifyRules": [],
+   "addTraits": [],
+   "addUnitTypes": [],
+   "condition": null,
+   "ifMissing": true
+  },
+  {
+   "id": "eisental-slow",
+   "page": null,
+   "text": "Models with the Grauwacht Trait, the Eisental Trait and the Infantry Type reduce their Movement Characteristic by 1.",
+   "source": {
+    "type": "arkana",
+    "name": "Eisental"
+   },
+   "appliesTo": {
+    "trait": "Grauwacht",
+    "unitType": "Infantry"
+   },
+   "scope": "unit",
+   "stats": {
+    "M": "-1"
+   },
+   "addRules": [],
+   "removeRules": [],
+   "modifyRules": [],
+   "addTraits": [],
+   "addUnitTypes": [],
+   "condition": null
+  },
+  {
+   "id": "sturmhof-impact",
+   "page": null,
+   "text": "Models with the Grauwacht Trait, the Sturmhof Trait and the Infantry Type have the Impact (A) Special Rule and lose the Volley Drill Special Rule.",
+   "source": {
+    "type": "arkana",
+    "name": "Sturmhof"
+   },
+   "appliesTo": {
+    "trait": "Grauwacht",
+    "unitType": "Infantry"
+   },
+   "scope": "unit",
+   "stats": {},
+   "addRules": [
+    "Impact (A)"
+   ],
+   "removeRules": [
+    "Volley Drill"
+   ],
+   "modifyRules": [],
+   "addTraits": [],
+   "addUnitTypes": [],
+   "condition": null
+  },
+  {
+   "id": "glasberg-range",
+   "page": null,
+   "text": "Weapons with the Mag Trait, other than Pistols, used by Models with the Grauwacht Trait and the Glasberg Trait add 6\" to their Range.",
+   "source": {
+    "type": "arkana",
+    "name": "Glasberg"
+   },
+   "appliesTo": {
+    "trait": "Grauwacht"
+   },
+   "scope": "unit",
+   "stats": {},
+   "addRules": [],
+   "removeRules": [],
+   "modifyRules": [],
+   "addTraits": [],
+   "addUnitTypes": [],
+   "condition": "Mag weapons other than Pistols: +6\" range"
+  },
+  {
+   "id": "glasberg-ws",
+   "page": null,
+   "text": "Models with the Grauwacht Trait, the Glasberg Trait and the Infantry Type reduce their Weapon Skill Characteristic by 1.",
+   "source": {
+    "type": "arkana",
+    "name": "Glasberg"
+   },
+   "appliesTo": {
+    "trait": "Grauwacht",
+    "unitType": "Infantry"
+   },
+   "scope": "unit",
+   "stats": {
+    "WS": "-1"
+   },
+   "addRules": [],
+   "removeRules": [],
+   "modifyRules": [],
+   "addTraits": [],
+   "addUnitTypes": [],
+   "condition": null
+  },
+  {
+   "id": "hold-colours",
+   "page": null,
+   "text": "Every Model in a Unit with Hold colours increases its Leadership Characteristic by 1.",
+   "source": {
+    "type": "wargear",
+    "name": "Hold colours"
+   },
+   "appliesTo": {
+    "units": [
+     "grenadier-squad"
+    ]
+   },
+   "scope": "unit",
+   "stats": {
+    "LD": "+1"
+   },
+   "addRules": [],
+   "removeRules": [],
+   "modifyRules": [],
+   "addTraits": [],
+   "addUnitTypes": [],
+   "condition": null
+  },
+  {
+   "id": "line-of-iron",
+   "page": null,
+   "text": "A Grenadier Squad with Line of Iron increases the value of its Line (X) Special Rule by 1, and every Model in it increases its Leadership Characteristic by 1.",
+   "source": {
+    "type": "primeAdvantage",
+    "name": "Line of Iron"
+   },
+   "appliesTo": {
+    "units": [
+     "grenadier-squad"
+    ]
+   },
+   "scope": "unit",
+   "stats": {
+    "LD": "+1"
+   },
+   "addRules": [],
+   "removeRules": [],
+   "modifyRules": [
+    {
+     "rule": "Line",
+     "by": 1
+    }
+   ],
+   "addTraits": [],
+   "addUnitTypes": [],
+   "condition": null
+  },
+  {
+   "id": "forged-lance",
+   "page": null,
+   "text": "Every Model in a Unit with Forged Lance increases its Wounds Characteristic by 1.",
+   "source": {
+    "type": "primeAdvantage",
+    "name": "Forged Lance"
+   },
+   "appliesTo": {
+    "trait": "Hardsuit"
+   },
+   "scope": "unit",
+   "stats": {
+    "W": "+1"
+   },
+   "addRules": [],
+   "removeRules": [],
+   "modifyRules": [],
+   "addTraits": [],
+   "addUnitTypes": [],
+   "condition": null
+  }
+ ]
+}

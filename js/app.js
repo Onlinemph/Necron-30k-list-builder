@@ -1321,7 +1321,7 @@
     const body = h('<div><h2>Add allies</h2><p class="muted">An Allied Detachment (2 Command, 1 Prime, and 4 Troops) from another army list. Its Command slots unlock allied Auxiliary Detachments, and allied Lords of War can join too.</p><div class="picker"></div></div>');
     const box = $('.picker', body);
     for (const a of window.ARMY_INDEX || []) {
-      if (a.id === FACTION || a.group === 'Xenos (fan codexes)' || !a.units) continue;
+      if (a.id === FACTION || /\(fan codexes\)$/.test(a.group) || !a.units) continue;
       const b = h(`<button type="button"><span>${esc(a.name)}</span><span class="muted">${esc(a.group)}</span></button>`);
       b.addEventListener('click', () => {
         const d = E.makeDetachment('allied', `Allied Detachment (${a.name})`,

@@ -1,0 +1,48 @@
+{
+ "arkana": [
+  {
+   "name": "Aschfeld",
+   "page": null,
+   "wargear": [],
+   "gambits": [],
+   "reactions": [],
+   "harbinger": {
+    "name": "Aschfeld",
+    "text": "The first Hold, under the thickest ash of the Reach, where a squad can vanish ten paces from its enemy.\n\nTactica: Models with the Grauwacht Trait, the Aschfeld Trait and the Infantry Type have the Shrouded (6+) and Move Through Cover Special Rules.\n\nCost: Those Models reduce their Initiative Characteristic by 1."
+   }
+  },
+  {
+   "name": "Eisental",
+   "page": null,
+   "wargear": [],
+   "gambits": [],
+   "reactions": [],
+   "harbinger": {
+    "name": "Eisental",
+    "text": "The forge-Hold, where every suit and every hull in the Reach is made and mended.\n\nTactica: Models with the Grauwacht Trait, the Eisental Trait and the Vehicle Type have the Auto-Repair (5+) Special Rule. Models with the Grauwacht Trait, the Eisental Trait and the Heavy Sub-Type or the Walker Type have the Feel No Pain (6+) Special Rule.\n\nCost: Models with the Grauwacht Trait, the Eisental Trait and the Infantry Type reduce their Movement Characteristic by 1."
+   }
+  },
+  {
+   "name": "Sturmhof",
+   "page": null,
+   "wargear": [],
+   "gambits": [],
+   "reactions": [],
+   "harbinger": {
+    "name": "Sturmhof",
+    "text": "The Hold that taught the others to charge, and has never let them forget it.\n\nTactica: Models with the Grauwacht Trait, the Sturmhof Trait and the Infantry Type have the Impact (A) Special Rule.\n\nCost: Those Models lose the Volley Drill Special Rule."
+   }
+  },
+  {
+   "name": "Glasberg",
+   "page": null,
+   "wargear": [],
+   "gambits": [],
+   "reactions": [],
+   "harbinger": {
+    "name": "Glasberg",
+    "text": "The Hold of the glass mountains, whose marksmen learn to shoot across valleys a day's walk wide.\n\nTactica: Weapons with the Mag Trait, other than Pistols, used by Models with the Grauwacht Trait and the Glasberg Trait add 6\" to their Range.\n\nCost: Models with the Grauwacht Trait, the Glasberg Trait and the Infantry Type reduce their Weapon Skill Characteristic by 1."
+   }
+  }
+ ]
+}
