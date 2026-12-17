@@ -11,19 +11,19 @@
  },
  "detachments": [
   {
-   "uid": "dmxre26lp869afp",
+   "uid": "dmxrveg3986lixn",
    "kind": "primary",
    "name": "Rogue Trader Detachment",
    "slots": [
     {
-     "uid": "smxre26lp87gime",
+     "uid": "smxrveg3987nfkg",
      "role": "High Command",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxre26lp8e8fey",
+      "uid": "umxrveg398ehtry",
       "unitId": "rogue-trader-primus",
       "counts": {
        "Rogue Trader Primus": 1
@@ -43,14 +43,14 @@
      }
     },
     {
-     "uid": "smxre26lp88umfa",
+     "uid": "smxrveg3988bws8",
      "role": "Command",
      "prime": true,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxre26lp8fre1z",
+      "uid": "umxrveg398f5z5o",
       "unitId": "rogue-trader-scion",
       "counts": {
        "Rogue Trader Scion": 1
@@ -64,14 +64,14 @@
      }
     },
     {
-     "uid": "smxre26lp890nsa",
+     "uid": "smxrveg3989iufe",
      "role": "Command",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxre26lp8g18h0",
+      "uid": "umxrveg398gh0nl",
       "unitId": "rogue-trader-scion",
       "counts": {
        "Rogue Trader Scion": 1
@@ -85,14 +85,14 @@
      }
     },
     {
-     "uid": "smxre26lp8aovxm",
+     "uid": "smxrveg398abwg2",
      "role": "Command",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxre26lp8htwyo",
+      "uid": "umxrveg398h3o52",
       "unitId": "rogue-trader-scion",
       "counts": {
        "Rogue Trader Scion": 1
@@ -106,7 +106,7 @@
      }
     },
     {
-     "uid": "smxre26lp8bts0a",
+     "uid": "smxrveg398b13vd",
      "role": "Transport",
      "prime": false,
      "flexible": false,
@@ -115,7 +115,7 @@
      "unit": null
     },
     {
-     "uid": "smxre26lp8cpnq1",
+     "uid": "smxrveg398cz8df",
      "role": "Transport",
      "prime": false,
      "flexible": false,
@@ -124,14 +124,14 @@
      "unit": null
     },
     {
-     "uid": "smxre26lp8d5b0n",
+     "uid": "smxrveg398de0tn",
      "role": "Retinue",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxre26lp8i7dy1",
+      "uid": "umxrveg398ixt7g",
       "unitId": "rogue-trader-entourage",
       "counts": {
        "Armsman": 15,
@@ -157,19 +157,19 @@
    ]
   },
   {
-   "uid": "dmxre26lp8stpmq",
+   "uid": "dmxrveg398smjum",
    "kind": "auxiliary",
    "name": "Armoured Support (Salamanders)",
    "slots": [
     {
-     "uid": "smxre26lp8tdxt3",
+     "uid": "smxrveg398tr4qy",
      "role": "Armour",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxre26lp8o0zzm",
+      "uid": "umxrveg398o3ncy",
       "unitId": "salamanders:predator",
       "counts": {
        "Predator": 1
@@ -182,14 +182,14 @@
      }
     },
     {
-     "uid": "smxre26lp8upt9e",
+     "uid": "smxrveg398ul0n1",
      "role": "Armour",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxre26lp8pawse",
+      "uid": "umxrveg398pwnvp",
       "unitId": "salamanders:predator",
       "counts": {
        "Predator": 1
@@ -201,14 +201,14 @@
      }
     },
     {
-     "uid": "smxre26lp8veqp7",
+     "uid": "smxrveg398vi66d",
      "role": "Armour",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxre26lp8qdriw",
+      "uid": "umxrveg398qsqa6",
       "unitId": "salamanders:predator",
       "counts": {
        "Predator": 1
@@ -221,14 +221,14 @@
      }
     },
     {
-     "uid": "smxre26lp8webcy",
+     "uid": "smxrveg398wvqq8",
      "role": "Armour",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxre26lp8rrpof",
+      "uid": "umxrveg398r3vp3",
       "unitId": "salamanders:predator",
       "counts": {
        "Predator": 1
@@ -244,19 +244,19 @@
    "ally": "salamanders"
   },
   {
-   "uid": "dmxre26lp91vyns",
+   "uid": "dmxrveg3991k2k3",
    "kind": "auxiliary",
    "name": "Tactical Support (Salamanders)",
    "slots": [
     {
-     "uid": "smxre26lp92pcdv",
+     "uid": "smxrveg39924v35",
      "role": "Troops",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxre26lp8xgx9l",
+      "uid": "umxrveg398xjaak",
       "unitId": "salamanders:tactical-squad",
       "counts": {
        "Legionary": 19,
@@ -267,14 +267,14 @@
      }
     },
     {
-     "uid": "smxre26lp93o2x1",
+     "uid": "smxrveg39933vor",
      "role": "Troops",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxre26lp8y31it",
+      "uid": "umxrveg398ysp94",
       "unitId": "salamanders:tactical-squad",
       "counts": {
        "Legionary": 19,
@@ -285,14 +285,14 @@
      }
     },
     {
-     "uid": "smxre26lp94l9yw",
+     "uid": "smxrveg3994wam1",
      "role": "Support",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxre26lp8z9w3x",
+      "uid": "umxrveg398zizv8",
       "unitId": "salamanders:heavy-support-squad",
       "counts": {
        "Sergeant": 1,
@@ -305,14 +305,14 @@
      }
     },
     {
-     "uid": "smxre26lp95w8gl",
+     "uid": "smxrveg399527r7",
      "role": "Support",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxre26lp90k7mu",
+      "uid": "umxrveg3990p768",
       "unitId": "salamanders:heavy-support-squad",
       "counts": {
        "Sergeant": 1,
@@ -329,19 +329,19 @@
    "ally": "salamanders"
   },
   {
-   "uid": "dmxre26lp979i76",
+   "uid": "dmxrveg3997xx7y",
    "kind": "auxiliary",
    "name": "Shock Assault (Salamanders)",
    "slots": [
     {
-     "uid": "smxre26lp981m3h",
+     "uid": "smxrveg399813sr",
      "role": "Heavy Assault",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxre26lp9649gw",
+      "uid": "umxrveg399668m6",
       "unitId": "salamanders:pyroclast-squad",
       "counts": {
        "Pyroclast": 9,
@@ -352,7 +352,7 @@
      }
     },
     {
-     "uid": "smxre26lp99a8fr",
+     "uid": "smxrveg3999av24",
      "role": "Heavy Assault",
      "prime": false,
      "flexible": false,
@@ -365,19 +365,19 @@
    "ally": "salamanders"
   },
   {
-   "uid": "dmxre26lq9ay1ff",
+   "uid": "dmxrveg3b9artak",
    "kind": "apex",
    "name": "Combat Retinue",
    "slots": [
     {
-     "uid": "smxre26lq9bk9cu",
+     "uid": "smxrveg3b9bxh94",
      "role": "Retinue",
      "prime": true,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxre26lq9eoi6u",
+      "uid": "umxrveg3b9e0m61",
       "unitId": "rogue-trader-entourage",
       "counts": {
        "Armsman": 8,
@@ -398,14 +398,14 @@
      }
     },
     {
-     "uid": "smxre26lq9c2rzf",
+     "uid": "smxrveg3b9cwpfq",
      "role": "Retinue",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxre26lq9f0uhv",
+      "uid": "umxrveg3b9f6g35",
       "unitId": "rogue-trader-entourage",
       "counts": {
        "Armsman": 8,
@@ -426,14 +426,14 @@
      }
     },
     {
-     "uid": "smxre26lq9d2su3",
+     "uid": "smxrveg3b9decax",
      "role": "Retinue",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxre26lq9gj4a4",
+      "uid": "umxrveg3b9gdo09",
       "unitId": "rogue-trader-entourage",
       "counts": {
        "Armsman": 7,

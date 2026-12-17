@@ -173,6 +173,28 @@ in place of four and a half, worth a point or two. In a Salamanders squad the Ro
 but they'd switch off its Promethean Endurance and Selfless Burden; before the AI weighed that (`characters.cjs`),
 the mixed court scored 32%.
 
+A Rogue Trader army's own trick is picking each detachment from a different army list, so the coalition lists in
+the same folder build from the units that destroyed most for their points in a round robin of the strength lists
+(918 battles, 6 a pairing): Pyroclasts, Palatine Blades, Firedrakes, Invictus Suzerains, Dawnbreakers, Gorgon
+Terminators, Tyrant Siege Terminators. Elites come only through the Primus's one Apex Detachment, and each Auxiliary
+Detachment holds one army list's units. Against the same field:
+
+| List | Score | VP margin |
+|---|---|---|
+| Salamanders strength list, no Rogue Traders | 72% | +13.3 |
+| Coalition of Terminators: two Firedrake squads (Apex), two Gorgon squads, Tyrants, Grave Wardens | 71% | +9.3 |
+| Coalition: Firedrakes, two Pyroclast squads, two Gorgon squads, Iron Hands Tactical Squads and lascannons | 59% | +5.8 |
+| The Salamanders strength list with a Primus and Palatine Blades in place of its four Predators | 53% | +2.3 |
+| The Terminator coalition with two Salamanders Tactical Squads for the Tyrants (2,805 points) | 51% | +1.1 |
+| Coalition: two Palatine Blade squads (Apex), two Pyroclast squads, Salamanders Tactical Support, Gorgons | 25% | -12.6 |
+
+The Terminator coalition is the one Rogue Trader list that keeps up with the best Legion list (50% head to head
+with the Salamanders), and the reason is transport. A Legion's Crusade Primary Detachment brings its Line squads and
+the Rhinos its assault units ride; the Rogue Trader Detachment brings neither (its Transport slots take only Rogue
+Trader units, the printed list has none, and a unit only rides its own army list's transports). Palatine Blades
+destroyed 1.24 points per point riding with the Emperor's Children and 0.2 walking for a Rogue Trader. Terminators
+don't need a ride: four Legions' worth, each with its own Tactica, field few units and hand over few Kill Points.
+
 From code:
 
 ```js

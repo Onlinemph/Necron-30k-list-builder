@@ -14,6 +14,9 @@
 // Mystic, in place of the Firedrakes, so every Rogue Trader has Rogue Trader bodyguards (RETINUE=... sets its eight
 // Disciplines).
 //
+// The coalitions: Rogue Trader armies built from the units that destroyed most for their points across the strength
+// lists, under the unlock rules (see coalition() below), and the Salamanders strength list with a Primus splashed in.
+//
 // The guest lists: the Salamanders strength list itself, with a Rogue Trader Detachment of the same Psyker court
 // joining it, paid for by its Pyroclasts and Shock Assault Detachment and ten Tactical Marines. The Rogue Traders
 // join Salamanders units on the table (Welcome in Every Court).
@@ -130,6 +133,51 @@ function guest(name, disciplines) {
   return { army, pts };
 }
 
+// ---------- coalitions: the best units the Warrants can reach ----------
+// The units that destroyed most for their points in a round robin of the strength lists (918 battles): Pyroclasts,
+// Palatine Blades, Firedrakes, Invictus Suzerains, Dawnbreakers, Gorgon Terminators, Tyrant Siege Terminators.
+// Elites only come through the Primus's one Apex Detachment, and each Auxiliary Detachment is one army list's.
+const strongOf = (legion) => JSON.parse(fs.readFileSync(`${R}sim/lists/strong/${legion}.json`, 'utf8'));
+/** A unit as a Legion's strength list fields it (the first of that unit there), under the Legion's prefix; counts override. */
+function fromStrong(E, legion, unitId, counts) {
+  for (const d of strongOf(legion).detachments) for (const sl of d.slots) {
+    if (!sl.unit || sl.unit.unitId !== unitId) continue;
+    const s = E.newSelection(`${legion}:${unitId}`);
+    Object.assign(s.options, JSON.parse(JSON.stringify(sl.unit.options || {})));
+    Object.assign(s.counts, counts || sl.unit.counts || {});
+    return s;
+  }
+  throw new Error(`${unitId} isn't in the ${legion} strength list`);
+}
+const W = (legion) => `Warrant of the Legiones Astartes (${legion})`;
+/**
+ * A Rogue Trader army: a plain Primus with two Warrants, three Command slots (a warrant Centurion, or a Scion with a
+ * Warrant of its own), and one detachment for each: [defId, legion, [units]].
+ */
+function coalition(name, { warrants, command, dets }) {
+  const allies = [...new Set(dets.map((d) => d[1]))].sort();
+  const { D, E } = loadArmyData('rogue-traders', allies);
+  const slots = [];
+  for (const d of D.forceorg.primary.slots) for (let i = 0; i < (d.count ?? 1); i++) slots.push({ role: d.role, prime: i < (d.prime || 0) });
+  const p = E.makeDetachment('primary', D.forceorg.primary.name, slots);
+  const army = { version: 2, faction: 'rogue-traders', name, pointsLimit: 3000, sequelae: [], config: { allegiance: ['Loyalist'] }, detachments: [p] };
+  p.slots[0].unit = E.newSelection('rogue-trader-primus');
+  p.slots[0].unit.options.warrants = warrants;
+  command.forEach((c, i) => {
+    if (c.scion) { const s = E.newSelection('rogue-trader-scion'); s.options.warrants = c.scion; p.slots[1 + i].unit = s; }
+    else p.slots[1 + i].unit = fromStrong(E, c.legion, 'centurion');
+  });
+  E.setArmy(army);
+  for (const [defId, legion, units] of dets) {
+    const d = E.detachmentFromDef(defId, { ally: legion });
+    units.forEach(([id, counts], i) => { d.slots[i].unit = fromStrong(E, legion, id, counts); });
+    army.detachments.push(d);
+  }
+  const pts = check(E, army, name);
+  return { army, pts };
+}
+const TAC20 = { Legionary: 19, Sergeant: 1 };
+
 const out = [];
 for (const d of DISCIPLINES) out.push([`court-${d.toLowerCase()}`, court(`Psyker Court (${d})`, [d, d, d, d, d])]);
 // the mixed court: Biomantic Rage for the Firedrakes' charge, Force Barrier, Mind-burst, Foresight's Blessing for the
@@ -140,6 +188,71 @@ out.push(['salamanders-court', guest('Salamanders with a Psyker Court', MIX)]);
 const RETINUE = (process.env.RETINUE || 'Biomancy,Telekinesis,Telepathy,Divination,Pyromancy,Thaumaturgy,Telekinesis,Biomancy').split(',');
 out.push(['court-retinue', retinue('Psyker Court (eight Psykers)', RETINUE)]);
 out.push(['salamanders-court-biomancy', guest('Salamanders with a Biomancy Court', ['Biomancy', 'Biomancy', 'Biomancy', 'Biomancy', 'Biomancy'])]);
+// Palatine Blades for the Primus's Apex, two Salamanders Centurions for Pyroclasts and Tactical Support, a Scion's
+// Warrant for Iron Hands Gorgons
+out.push(['coalition-palatine', coalition('Rogue Trader Coalition (Palatine Blades)', {
+  warrants: [W('Salamanders'), W("Emperor's Children")],
+  command: [{ legion: 'salamanders' }, { legion: 'salamanders' }, { scion: W('Iron Hands') }],
+  dets: [
+    ['core-army-vanguard', 'emperors-children', [['palatine-blade-squad'], ['palatine-blade-squad']]],
+    ['core-shock-assault', 'salamanders', [['pyroclast-squad'], ['pyroclast-squad']]],
+    ['core-tactical-support', 'salamanders', [['tactical-squad', TAC20], ['tactical-squad', TAC20], ['heavy-support-squad'], ['heavy-support-squad']]],
+    ['core-shock-assault', 'iron-hands', [['gorgon-terminator-squad']]],
+  ],
+})]);
+// Firedrakes for the Apex, Pyroclasts, and Iron Hands Gorgons and Tactical Squads under their own Centurions
+out.push(['coalition-firedrake', coalition('Rogue Trader Coalition (Firedrakes)', {
+  warrants: [W('Salamanders'), W('Iron Hands')],
+  command: [{ legion: 'salamanders' }, { legion: 'iron-hands' }, { legion: 'iron-hands' }],
+  dets: [
+    ['core-army-vanguard', 'salamanders', [['firedrake-terminator-squad']]],
+    ['core-shock-assault', 'salamanders', [['pyroclast-squad'], ['pyroclast-squad']]],
+    ['core-shock-assault', 'iron-hands', [['gorgon-terminator-squad'], ['gorgon-terminator-squad']]],
+    ['core-tactical-support', 'iron-hands', [['tactical-squad', TAC20], ['tactical-squad', TAC20], ['heavy-support-squad']]],
+  ],
+})]);
+// Terminators that survive on foot, four Legions' worth: Firedrakes for the Apex, Iron Hands Gorgons under their
+// Centurion, and Scions' Warrants for Iron Warriors Tyrants and Death Guard Grave Wardens
+out.push(['coalition-terminators', coalition('Rogue Trader Coalition (Terminators)', {
+  warrants: [W('Salamanders'), W('Iron Hands')],
+  command: [{ legion: 'iron-hands' }, { scion: W('Iron Warriors') }, { scion: W('Death Guard') }],
+  dets: [
+    ['core-army-vanguard', 'salamanders', [['firedrake-terminator-squad'], ['firedrake-terminator-squad']]],
+    ['core-shock-assault', 'iron-hands', [['gorgon-terminator-squad'], ['gorgon-terminator-squad']]],
+    ['core-shock-assault', 'iron-warriors', [['tyrant-siege-terminator-squad']]],
+    ['core-shock-assault', 'death-guard', [['grave-warden-terminator-squad']]],
+  ],
+})]);
+// The same with Line bodies for the markers: a Scion's Salamanders Warrant brings two Tactical Squads in place of the
+// Tyrants
+out.push(['coalition-terminators-line', coalition('Rogue Trader Coalition (Terminators and Line)', {
+  warrants: [W('Salamanders'), W('Iron Hands')],
+  command: [{ legion: 'iron-hands' }, { scion: W('Salamanders') }, { scion: W('Death Guard') }],
+  dets: [
+    ['core-army-vanguard', 'salamanders', [['firedrake-terminator-squad'], ['firedrake-terminator-squad']]],
+    ['core-shock-assault', 'iron-hands', [['gorgon-terminator-squad'], ['gorgon-terminator-squad']]],
+    ['core-tactical-support', 'salamanders', [['tactical-squad', TAC20], ['tactical-squad', TAC20]]],
+    ['core-shock-assault', 'death-guard', [['grave-warden-terminator-squad']]],
+  ],
+})]);
+// The Salamanders strength list trading its four Predators for a Rogue Trader Detachment: a Primus whose Warrant
+// brings an Army Vanguard of Palatine Blades
+out.push(['salamanders-splash', (() => {
+  const { E } = loadArmyData('salamanders', ['emperors-children', 'rogue-traders']);
+  const army = JSON.parse(JSON.stringify(STRONG));
+  army.name = 'Salamanders with a Rogue Trader';
+  for (const d of army.detachments) for (const sl of d.slots) if (sl.unit) sl.unit.options = sl.unit.options || {};
+  army.detachments = army.detachments.filter((d) => d.defId !== 'core-armoured-support');
+  const rt = E.detachmentFromDef('rogue-traders:rogue-trader-detachment');
+  rt.slots[0].unit = E.newSelection('rogue-traders:rogue-trader-primus');
+  rt.slots[0].unit.options.warrants = [W("Emperor's Children")];
+  army.detachments.push(rt);
+  E.setArmy(army);
+  const av = E.detachmentFromDef('core-army-vanguard', { ally: 'emperors-children' });
+  av.slots[0].unit = fromStrong(E, 'emperors-children', 'palatine-blade-squad');
+  army.detachments.push(av);
+  return { army, pts: check(E, army, army.name) };
+})()]);
 for (const [file, { army, pts }] of out) {
   fs.writeFileSync(path.join(__dirname, `${file}.json`), JSON.stringify(army, null, 1) + '\n');
   console.log(`${file}: ${pts} pts`);
