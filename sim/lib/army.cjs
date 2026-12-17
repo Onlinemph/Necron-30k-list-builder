@@ -5,7 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const { createEngine, wkey } = require('../../js/engine.js');
+const { createEngine, mergeAlly, wkey } = require('../../js/engine.js');
 const { num, xOf, has } = require('./rules.cjs');
 
 const ROOT = path.join(__dirname, '..', '..');
@@ -18,16 +18,42 @@ const LEGION_TRAIT = {
   'raven-guard': 'Raven Guard', 'alpha-legion': 'Alpha Legion',
 };
 const cache = new Map();
-function loadArmyData(id) {
-  if (cache.has(id)) return cache.get(id);
+const dataKey = (id, allies = []) => (allies.length ? `${id}+${allies.join(',')}` : id);
+/**
+ * An army's data, engine and weapon index. allies: the other army lists the list draws on (its allied detachments
+ * and a Rogue Trader's Imperial Warrants), merged in as the app does, so their units come under "<army>:<unit>" ids.
+ */
+function loadArmyData(id, allies = []) {
+  const key = dataKey(id, allies);
+  if (cache.has(key)) return cache.get(key);
   const read = (f) => { const window = {}; vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'js', f), 'utf8'), { window }); return window; };
   const common = cache.get('__common') || read('data-common.js').ARMY_COMMON;
   cache.set('__common', common);
   const D = read(`data-${id}.js`).ARMY_DATA[id];
   if (!D) throw new Error(`No army data for "${id}"`);
+  for (const a of allies) {
+    const A = read(`data-${a}.js`).ARMY_DATA[a];
+    if (!A) throw new Error(`No army data for "${a}"`);
+    mergeAlly(D, A, a);
+  }
   const out = { D, common, E: createEngine(D), weapons: weaponIndex(D, common) };
-  cache.set(id, out);
+  cache.set(key, out);
   return out;
+}
+/** The data a built unit came from (its list's army with that list's allies). */
+const dataOf = (u) => (u.dataKey && cache.get(u.dataKey)) || loadArmyData(u.armyId);
+/**
+ * The other army lists a list draws on: its allied detachments, the army each "<army>:<unit>" id names, and the
+ * lists its Rogue Traders' Warrants name (the app saves them as list.warrants).
+ */
+function alliesOf(list) {
+  const ids = new Set(list.warrants || []);
+  for (const d of list.detachments || []) {
+    if (d.ally) ids.add(d.ally);
+    for (const s of d.slots || []) { const m = s.unit && /^([a-z-]+):/.exec(s.unit.unitId || ''); if (m) ids.add(m[1]); }
+  }
+  ids.delete(list.faction);
+  return [...ids].filter((id) => fs.existsSync(path.join(ROOT, 'js', `data-${id}.js`))).sort();
 }
 
 /** A list from a share link ("...#a=<base64>"), a JSON file path, a JSON string or an object. */
@@ -128,12 +154,14 @@ let nextUnit = 1;
  * Build one fighting unit from a slot of a list.
  * Each model carries its profile, wounds, rules and weapons; the unit carries position and battle state.
  */
-function buildUnit(armyId, list, slot, detachment, side) {
-  const { D, E, weapons } = loadArmyData(armyId);
+function buildUnit(armyId, list, slot, detachment, side, allies = []) {
+  const { D, E, weapons } = loadArmyData(armyId, allies);
   E.setArmy(list);
   const sel = slot.unit;
   const def = D.units.find((u) => u.id === sel.unitId);
   if (!def) throw new Error(`Unknown unit ${sel.unitId} in ${armyId}`);
+  // the army list the unit itself comes from: an ally's or a Warrant's units are that army's, not the host's
+  const own = def.ally || armyId;
   const s = Object.assign({ options: {}, counts: {} }, sel);
   const rows = E.effectiveModels(s, slot).filter((r) => r.count > 0);
   // Some units' default weapons appear only as the first choice of an exchange option ("May exchange frost axe
@@ -214,9 +242,9 @@ function buildUnit(armyId, list, slot, detachment, side) {
     // Swift of Action (White Scars): +2 Movement for non-vehicles in their own Player Turns (CONFIRMED: "At the start of
     // any of the Controlling Player's Turns ... until the end of that Player Turn"; ai.moveOf and core.setupMove add
     // it while the unit's side is active); Cult Arcana (Thousand Sons): +1 WP
-    const swift = armyId === 'white-scars' && !vehicle && num(p.M, 0) >= 1;
-    if (armyId === 'thousand-sons' && !vehicle && p.WP != null) p = Object.assign({}, p, { WP: num(p.WP, 7) + 1 });
-    const traits = [...new Set([...(r.traits || []), ...(def.traits || []), ...(LEGION_TRAIT[armyId] ? [LEGION_TRAIT[armyId]] : [])])];
+    const swift = own === 'white-scars' && !vehicle && num(p.M, 0) >= 1;
+    if (own === 'thousand-sons' && !vehicle && p.WP != null) p = Object.assign({}, p, { WP: num(p.WP, 7) + 1 });
+    const traits = [...new Set([...(r.traits || []), ...(def.traits || []), ...(LEGION_TRAIT[own] ? [LEGION_TRAIT[own]] : [])])];
     // every model can fight with a basic close combat profile; grenades that only hurt vehicles don't count
     if (!vehicle && p.WS != null && !melee.some((w) => !has(w.specialRules, 'Detonation'))) melee.push(CCW);
     for (let i = 0; i < r.count; i++) {
@@ -234,8 +262,8 @@ function buildUnit(armyId, list, slot, detachment, side) {
   const unitType = models[0] ? models[0].unitType : '';
   const capacity = models.reduce((t, m) => t + num(m.p.CAPACITY, 0), 0);
   const unit = {
-    uid: nextUnit++, side, armyId, id: def.id, name: def.name, role: slot.role || def.role, pts: E.unitPoints(s, slot),
-    traits: unitTraits, legion: LEGION_TRAIT[armyId] || null, rules, unitType, models,
+    uid: nextUnit++, side, armyId: own, dataKey: dataKey(armyId, allies), id: def.id, name: def.name, role: slot.role || def.role, pts: E.unitPoints(s, slot),
+    traits: unitTraits, legion: LEGION_TRAIT[own] || null, rules, unitType, models,
     // Emperor's Children and World Eaters choose Legiones Astartes or Legiones Hereticus (CONFIRMED)
     rite: /Hereticus/.test(String(((list.config || {})['rite-of-war'] || [])[0] || '')) ? 'Hereticus' : 'Astartes',
     // Loyalist or Traitor, from the list's configuration (or the unit's own), for Hatred (Loyalist) and Hatred (Traitor)
@@ -244,7 +272,7 @@ function buildUnit(armyId, list, slot, detachment, side) {
     vehicle: models.every((m) => m.vehicle), capacity, passengers: [], embarkedIn: null,
     x: 0, y: 0, r: 0, statuses: new Set(), lockedWith: new Set(), reserve: null, arrived: true, destroyed: false,
     // a Psyker has the Trait, or a Psychic Discipline taken as wargear
-    warlord: false, psyker: armyId === 'thousand-sons' || has(rules, 'Psyker') || unitTraits.includes('Psyker') || rows.some((r) => disciplinesOf(r, list).length),
+    warlord: false, psyker: own === 'thousand-sons' || has(rules, 'Psyker') || unitTraits.includes('Psyker') || rows.some((r) => disciplinesOf(r, list).length),
     turn: {},
   };
   unit.r = footprint(unit);
@@ -263,12 +291,12 @@ function footprint(unit) {
 /** Every unit in a list, one side of the battle. */
 function buildArmy(src, side) {
   const list = readList(src);
+  const allies = alliesOf(list);
   const units = [];
   for (const det of list.detachments || []) {
     for (const slot of det.slots || []) {
       if (!slot.unit) continue;
-      const armyId = det.allyOf || list.faction;
-      units.push(buildUnit(armyId, list, slot, det, side));
+      units.push(buildUnit(list.faction, list, slot, det, side, allies));
     }
   }
   // Jealous Command (Kor Phaeron): if he is the only model with the Unique Sub-Type in the army, +1 Wounds and
@@ -286,4 +314,4 @@ const alive = (u) => u.models.filter((m) => m.wounds > 0);
 const isDestroyed = (u) => !u.models.some((m) => m.wounds > 0);
 const unitPointsLeft = (u) => u.pts * (alive(u).length / u.models.length);
 
-module.exports = { LEGION_TRAIT, loadArmyData, readList, buildArmy, buildUnit, footprint, alive, isDestroyed, unitPointsLeft, resolveItem, itemCount, CCW };
+module.exports = { LEGION_TRAIT, loadArmyData, dataOf, alliesOf, readList, buildArmy, buildUnit, footprint, alive, isDestroyed, unitPointsLeft, resolveItem, itemCount, CCW };

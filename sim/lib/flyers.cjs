@@ -97,8 +97,8 @@ function centrelineOf(u, m) {
   const out = new Set();
   const items = (m.items || []).filter((i) => /Centreline Mounted/i.test(i));
   if (items.length) {
-    const { loadArmyData, resolveItem } = require('./army.cjs');
-    const { weapons } = loadArmyData(u.armyId);
+    const { dataOf, resolveItem } = require('./army.cjs');
+    const { weapons } = dataOf(u);
     for (const i of items) for (const w of resolveItem(weapons, i.replace(/^(\d+|one|two|three|four|five|six)\s+/i, '')).ranged) out.add(w.base || w.name);
   }
   m._centreline = out;

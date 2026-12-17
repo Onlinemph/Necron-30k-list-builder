@@ -1,0 +1,460 @@
+{
+ "version": 2,
+ "faction": "rogue-traders",
+ "name": "Psyker Court (eight Psykers)",
+ "pointsLimit": 3000,
+ "sequelae": [],
+ "config": {
+  "allegiance": [
+   "Loyalist"
+  ]
+ },
+ "detachments": [
+  {
+   "uid": "dmxre26lp869afp",
+   "kind": "primary",
+   "name": "Rogue Trader Detachment",
+   "slots": [
+    {
+     "uid": "smxre26lp87gime",
+     "role": "High Command",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxre26lp8e8fey",
+      "unitId": "rogue-trader-primus",
+      "counts": {
+       "Rogue Trader Primus": 1
+      },
+      "options": {
+       "psyker": true,
+       "discipline": "Biomancy",
+       "warrants": [
+        "Warrant of the Legiones Astartes (Salamanders)"
+       ],
+       "swap-sabre": "Paragon blade",
+       "extras": [
+        "Cyber-familiar"
+       ]
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxre26lp88umfa",
+     "role": "Command",
+     "prime": true,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxre26lp8fre1z",
+      "unitId": "rogue-trader-scion",
+      "counts": {
+       "Rogue Trader Scion": 1
+      },
+      "options": {
+       "psyker": true,
+       "discipline": "Telekinesis",
+       "warrants": "Warrant of the Legiones Astartes (Salamanders)"
+      },
+      "primeAdvantage": "Paragon of Battle"
+     }
+    },
+    {
+     "uid": "smxre26lp890nsa",
+     "role": "Command",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxre26lp8g18h0",
+      "unitId": "rogue-trader-scion",
+      "counts": {
+       "Rogue Trader Scion": 1
+      },
+      "options": {
+       "psyker": true,
+       "discipline": "Telepathy",
+       "warrants": "Warrant of the Legiones Astartes (Salamanders)"
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxre26lp8aovxm",
+     "role": "Command",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxre26lp8htwyo",
+      "unitId": "rogue-trader-scion",
+      "counts": {
+       "Rogue Trader Scion": 1
+      },
+      "options": {
+       "psyker": true,
+       "discipline": "Divination",
+       "warrants": "Warrant of the Legiones Astartes (Salamanders)"
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxre26lp8bts0a",
+     "role": "Transport",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    },
+    {
+     "uid": "smxre26lp8cpnq1",
+     "role": "Transport",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    },
+    {
+     "uid": "smxre26lp8d5b0n",
+     "role": "Retinue",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxre26lp8i7dy1",
+      "unitId": "rogue-trader-entourage",
+      "counts": {
+       "Armsman": 15,
+       "Heavy Armsman": 0,
+       "Master-at-Arms": 0,
+       "Duellist": 0,
+       "Tech": 0,
+       "Herald": 0,
+       "Mystic": 0
+      },
+      "options": {
+       "mystic": 1,
+       "mystic-discipline": "Pyromancy",
+       "master-at-arms": 1,
+       "duellist": 1,
+       "duellist-weapon": "Power sword",
+       "heavy": 12,
+       "melta-bombs": true
+      },
+      "primeAdvantage": null
+     }
+    }
+   ]
+  },
+  {
+   "uid": "dmxre26lp8stpmq",
+   "kind": "auxiliary",
+   "name": "Armoured Support (Salamanders)",
+   "slots": [
+    {
+     "uid": "smxre26lp8tdxt3",
+     "role": "Armour",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxre26lp8o0zzm",
+      "unitId": "salamanders:predator",
+      "counts": {
+       "Predator": 1
+      },
+      "options": {
+       "predator-legion-sponson-weapons": "Lascannon",
+       "predator-turret": "Twin lascannon"
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxre26lp8upt9e",
+     "role": "Armour",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxre26lp8pawse",
+      "unitId": "salamanders:predator",
+      "counts": {
+       "Predator": 1
+      },
+      "options": {
+       "predator-legion-sponson-weapons": "Heavy Bolters"
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxre26lp8veqp7",
+     "role": "Armour",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxre26lp8qdriw",
+      "unitId": "salamanders:predator",
+      "counts": {
+       "Predator": 1
+      },
+      "options": {
+       "predator-legion-sponson-weapons": "Lascannon",
+       "predator-turret": "Twin lascannon"
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxre26lp8webcy",
+     "role": "Armour",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxre26lp8rrpof",
+      "unitId": "salamanders:predator",
+      "counts": {
+       "Predator": 1
+      },
+      "options": {
+       "predator-legion-sponson-weapons": "Heavy Bolters"
+      },
+      "primeAdvantage": null
+     }
+    }
+   ],
+   "defId": "core-armoured-support",
+   "ally": "salamanders"
+  },
+  {
+   "uid": "dmxre26lp91vyns",
+   "kind": "auxiliary",
+   "name": "Tactical Support (Salamanders)",
+   "slots": [
+    {
+     "uid": "smxre26lp92pcdv",
+     "role": "Troops",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxre26lp8xgx9l",
+      "unitId": "salamanders:tactical-squad",
+      "counts": {
+       "Legionary": 19,
+       "Sergeant": 1
+      },
+      "options": {},
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxre26lp93o2x1",
+     "role": "Troops",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxre26lp8y31it",
+      "unitId": "salamanders:tactical-squad",
+      "counts": {
+       "Legionary": 19,
+       "Sergeant": 1
+      },
+      "options": {},
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxre26lp94l9yw",
+     "role": "Support",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxre26lp8z9w3x",
+      "unitId": "salamanders:heavy-support-squad",
+      "counts": {
+       "Sergeant": 1,
+       "Legionary": 8
+      },
+      "options": {
+       "unit-legion-heavy-weapons-list": "Lascannon"
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxre26lp95w8gl",
+     "role": "Support",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxre26lp90k7mu",
+      "unitId": "salamanders:heavy-support-squad",
+      "counts": {
+       "Sergeant": 1,
+       "Legionary": 8
+      },
+      "options": {
+       "unit-legion-heavy-weapons-list": "Lascannon"
+      },
+      "primeAdvantage": null
+     }
+    }
+   ],
+   "defId": "core-tactical-support",
+   "ally": "salamanders"
+  },
+  {
+   "uid": "dmxre26lp979i76",
+   "kind": "auxiliary",
+   "name": "Shock Assault (Salamanders)",
+   "slots": [
+    {
+     "uid": "smxre26lp981m3h",
+     "role": "Heavy Assault",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxre26lp9649gw",
+      "unitId": "salamanders:pyroclast-squad",
+      "counts": {
+       "Pyroclast": 9,
+       "Pyroclast Warden": 1
+      },
+      "options": {},
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxre26lp99a8fr",
+     "role": "Heavy Assault",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    }
+   ],
+   "defId": "core-shock-assault",
+   "ally": "salamanders"
+  },
+  {
+   "uid": "dmxre26lq9ay1ff",
+   "kind": "apex",
+   "name": "Combat Retinue",
+   "slots": [
+    {
+     "uid": "smxre26lq9bk9cu",
+     "role": "Retinue",
+     "prime": true,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxre26lq9eoi6u",
+      "unitId": "rogue-trader-entourage",
+      "counts": {
+       "Armsman": 8,
+       "Heavy Armsman": 0,
+       "Master-at-Arms": 0,
+       "Duellist": 0,
+       "Tech": 0,
+       "Herald": 0,
+       "Mystic": 0
+      },
+      "options": {
+       "mystic": 1,
+       "mystic-discipline": "Thaumaturgy",
+       "heavy": 7,
+       "melta-bombs": true
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxre26lq9c2rzf",
+     "role": "Retinue",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxre26lq9f0uhv",
+      "unitId": "rogue-trader-entourage",
+      "counts": {
+       "Armsman": 8,
+       "Heavy Armsman": 0,
+       "Master-at-Arms": 0,
+       "Duellist": 0,
+       "Tech": 0,
+       "Herald": 0,
+       "Mystic": 0
+      },
+      "options": {
+       "mystic": 1,
+       "mystic-discipline": "Telekinesis",
+       "heavy": 7,
+       "melta-bombs": true
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxre26lq9d2su3",
+     "role": "Retinue",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxre26lq9gj4a4",
+      "unitId": "rogue-trader-entourage",
+      "counts": {
+       "Armsman": 7,
+       "Heavy Armsman": 0,
+       "Master-at-Arms": 0,
+       "Duellist": 0,
+       "Tech": 0,
+       "Herald": 0,
+       "Mystic": 0
+      },
+      "options": {
+       "mystic": 1,
+       "mystic-discipline": "Biomancy",
+       "heavy": 6,
+       "melta-bombs": true
+      },
+      "primeAdvantage": null
+     }
+    }
+   ],
+   "defId": "core-combat-retinue"
+  }
+ ]
+}

@@ -137,6 +137,34 @@ Palatine Blades, Invictus Suzerains and Grave Wardens are among the most efficie
 are second), but the World Eaters and Night Lords are still far behind, and the first player won 55% of decided
 games.
 
+### Psyker Rogue Traders
+
+`sim/lists/rogue-traders/` (made by its `make.cjs`) tests Rogue Traders who are all Psykers. The court lists keep the
+Salamanders strength list's units (Firedrakes, Pyroclasts, lascannon Heavy Support, four Predators) and swap its
+Crusade Primary Detachment for a Rogue Trader Detachment: a Psyker Primus and three Psyker Scions with Salamanders
+Warrants, an Entourage with a Mystic, and two Tactical Squads on foot. Each list played the strength lists and the
+Iron Wall, 12 battles a pairing:
+
+| List | Score | VP margin |
+|---|---|---|
+| Salamanders strength list, no Rogue Traders (216 games) | 72% | +13.3 |
+| Court, all Telekinesis | 52% | +0.9 |
+| Court, mixed (Biomancy Primus; Telekinesis, Telepathy, Divination Scions; Pyromancy Mystic) | 51% | -0.9 |
+| Court, all Telepathy | 48% | +0.4 |
+| Court, all Thaumaturgy | 47% | -2.9 |
+| Court, all Pyromancy | 46% | -1.2 |
+| Court, all Biomancy | 46% | -3.0 |
+| Court, all Divination | 42% | -3.3 |
+| The strength list with the mixed court joining it (its Pyroclasts and ten Tactical Marines out) | 44% | -4.2 |
+| The same, all Biomancy | 39% | -4.7 |
+| Eight Psykers: three more Entourages with Mystics (a Combat Retinue) in place of the Firedrakes | 21% | -19.8 |
+
+The courts each played 228 games, so the Disciplines are within the noise of each other. The Rogue Traders are
+the cost. A Scion standing alone destroys 3 points a battle and loses 71 of its 80, a court's five Psykers manifest
+about five powers a battle between them and suffer one and a half Perils, and every Rogue Trader is one more Kill
+Point. In a Salamanders squad they'd be safer, but they'd switch off its Promethean Endurance and Selfless Burden;
+before the AI weighed that (`characters.cjs`), the mixed court scored 32%.
+
 From code:
 
 ```js
@@ -233,8 +261,12 @@ Mag Fire Groups of five or more dice in the unit's own Shooting Phase after stay
 Within (Feel No Pain (6+) for the unit the Keeper of Names is in), The Watch Answers (+1 Reaction Point with a
 Grauwacht Warlord or High Command) and Glasberg's +6" for Mag weapons other than Pistols; the builder applies the
 other Holds' changes.
-Rogue Trader lists play with their own units. The simulator doesn't load allied armies, so units a Rogue Trader's
-Imperial Warrant brings in from another army list (or any allied detachment) don't come into a battle.
+Allied detachments and a Rogue Trader's Imperial Warrants bring their army lists in as the app does (`army.cjs`
+merges them into the host's data), and each of their units plays as its own list's: Salamanders units a Warrant
+brings into a Rogue Trader army have the Salamanders Trait, Tactica and Advanced Reaction. A character joins only
+units of its own army list, and a unit only embarks on a transport of its own list (ASSUMPTION: the rulebook lets
+Factions mix at a penalty the simulator doesn't play, so it keeps them apart), except Rogue Traders, who join and ride
+with anyone (Welcome in Every Court). Take Cover goes only to Solar Auxilia and Imperialis Militia units.
 Profiles, rules and wargear come from the builder's own engine, so Legion rules, war-moons and wargear options
 apply exactly as they do in the app.
 
@@ -249,7 +281,10 @@ a unit into Deep Strike, Outflank or Infiltrate unless it has the rule too.
 The AI picks each character's unit in points order, the most expensive first. It wants a Retinue first, then a
 unit whose way of fighting matches the character's (a melee Praetor with Terminators, a Centurion with a Tactical
 Squad that needs its Leadership), a scoring unit, and not one the character would slow down. A Rangda master
-never joins a collared unit, since Neural Collars only work in a unit of collared models.
+never joins a collared unit, since Neural Collars only work in a unit of collared models. A character without the
+unit's Legion Trait (a Rogue Trader) would switch off its Legion Tactica and Advanced Reaction, which need every
+model to have the Trait, so that join counts a quarter of the unit's points against it and has to be worth it even
+so; otherwise the character stands alone.
 
 On the table the character is one more model of the unit: it moves with it at the pace of the slowest model,
 lends it its Leadership, embarks with it, can be picked out by Precision hits and fights its challenges. For

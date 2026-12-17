@@ -44,4 +44,4 @@ Only the Imperial Warrant has a page number (47, from the detachment box's cross
 
 ## Simulator
 
-The battle simulator plays the Rogue Trader units. It doesn't load allied army data, so warrant units from other armies don't come into a simulated battle.
+The battle simulator plays the Rogue Trader units and the units their Warrants bring in, each with its own army list's rules. Rogue Traders join and ride with any friendly unit there (Welcome in Every Court); the AI keeps them out of Legion squads, whose Tactica needs every model to have the Legion's Trait. `sim/lists/rogue-traders/` has lists where every Rogue Trader is a Psyker, and the simulator README has how they scored: the same Salamanders units won 72% under a Crusade Primary Detachment and 42% to 52% under a Psyker court, whatever the Disciplines.

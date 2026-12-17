@@ -554,14 +554,17 @@ function battlesmith(state, side) {
 /**
  * Can transport t carry unit p at all (CONFIRMED, rulebook p230 and the rule texts)? Only Infantry or Paragon models,
  * one per point of Transport Capacity (Bulky (X) counts X), none with Bulky on a Light Transport, all of the same
- * Faction as the transport (ASSUMPTION: the army list a unit comes from stands for its Faction), one unit at a time
+ * Faction as the transport (ASSUMPTION: the army list a unit comes from stands for its Faction; Rogue Traders ride
+ * anything, Welcome in Every Court), one unit at a time
  * (checked by the callers); a Drop Transport or Heavy Drop Transport may take one Walker (Bulky (6) or (7) at most)
  * instead, and a Dreadnought Transport only that. Lair of the Iron Tyrant: only Perturabo or Domitar-ferrum models.
  */
 function canCarry(t, p) {
-  if (!t.capacity || t === p || p.vehicle || t.side !== p.side || p.passengers.length || p.armyId !== t.armyId) return false;
+  if (!t.capacity || t === p || p.vehicle || t.side !== p.side || p.passengers.length) return false;
   const ms = alive(p);
   if (!ms.length) return false;
+  // Welcome in Every Court: Rogue Trader models may embark on any friendly Transport (CONFIRMED)
+  if (p.armyId !== t.armyId && !ms.every((m) => (m.traits || []).includes('Rogue Trader'))) return false;
   const walkerMax = has(t.rules, 'Dreadnought Transport') || has(t.rules, 'Heavy Drop Transport') ? 7 : has(t.rules, 'Drop Transport') ? 6 : 0;
   if (walkerMax && ms.length === 1 && /Walker/.test(ms[0].unitType)) return (xOf(ms[0].rules, 'Bulky') || 1) <= walkerMax;
   if (has(t.rules, 'Dreadnought Transport') || !ms.every((m) => /Infantry|Paragon/.test(m.unitType))) return false;

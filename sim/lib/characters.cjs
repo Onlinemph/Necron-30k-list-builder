@@ -13,6 +13,7 @@
 const { num, has } = require('./rules.cjs');
 const { alive } = require('./checks.cjs');
 const ai = require('./ai.cjs');
+const legions = require('./legions.cjs');
 
 const kind = (m) => (/Cavalry/.test(m.unitType) ? 'Cavalry' : /Walker/.test(m.unitType) ? 'Walker' : /Paragon/.test(m.unitType) ? 'Paragon' : /Infantry/.test(m.unitType) ? 'Infantry' : 'Other');
 const isCharacter = (u) => u.models.length === 1 && !u.vehicle && /Command|Specialist|Paragon/.test(u.models[0].unitType) && !/Flyer/.test(u.models[0].unitType);
@@ -23,6 +24,9 @@ function canJoin(c, h) {
   if (h === c || h.side !== c.side || h.vehicle || h.joined?.length || h.models.length < 2) return false;
   const cm = c.models[0], hm = h.models;
   if (hm.some((m) => /Flyer|Fortification/.test(m.unitType) || m.vehicle)) return false;
+  // a character joins units of its own army list (ASSUMPTION: the rulebook allows mixed Factions at a penalty the
+  // simulator doesn't play, so it doesn't mix them); a Rogue Trader joins anyone's (Welcome in Every Court, CONFIRMED)
+  if (c.armyId && h.armyId && c.armyId !== h.armyId && !(cm.traits || []).includes('Rogue Trader')) return false;
   if (hm.some((m) => has(m.rules, 'Lone Killer')) || has(cm.rules, 'Lone Killer')) return false;
   const malefic = (m) => /Malefic/.test(m.unitType);
   // The Power of the Word (Lorgar), Lord of the Blessed (Erebus): he may join Malefic units as if he were Malefic
@@ -57,8 +61,12 @@ function hostValue(state, c, h, foes) {
   if (alive(h).some((m) => /Line/.test((m.rules || []).join()))) v += 8;
   // don't slow a fast unit down
   if (num(cm.p.M, 6) < Math.min(...alive(h).map((m) => num(m.p.M, 6)))) v -= 15;
+  // a character without the unit's Legion Trait (a Rogue Trader) switches off its Legion Tactica and Advanced
+  // Reaction, which need every model to have it: weighed at a quarter of the unit's points
+  if (stripsTactica(c, h)) v -= 0.25 * h.pts;
   return v;
 }
+const stripsTactica = (c, h) => !!legions.legionOf(h) && !(c.models[0].traits || []).includes(h.legion);
 
 /** Attach characters to units for both sides, before deployment. Returns the joins made. */
 function joinCharacters(state) {
@@ -72,7 +80,8 @@ function joinCharacters(state) {
       for (const h of mine) {
         if (isCharacter(h) || !canJoin(c, h)) continue;
         const v = hostValue(state, c, h, foes);
-        if (v > -100 && (!best || v > best.v)) best = { h, v };
+        // a join that costs the unit its Tactica must be worth it on its own; otherwise the character stands alone
+        if (v > (stripsTactica(c, h) ? 0 : -100) && (!best || v > best.v)) best = { h, v };
       }
       if (!best) continue;
       attach(state, c, best.h);

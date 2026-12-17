@@ -1981,3 +1981,45 @@ test('the Grauwacht list loads and plays', () => {
   assert.ok(r.vp[0] + r.vp[1] > 0);
   assert.equal(r.units[0].length, list.detachments.flatMap((d) => d.slots).filter((s) => s.unit).length);
 });
+
+test('allied and warrant units load from their own army lists, and Rogue Traders join and ride with anyone', () => {
+  const { buildArmy, alliesOf } = require('../sim/lib/army.cjs');
+  const { canJoin } = require('../sim/lib/characters.cjs');
+  const { canCarry } = require('../sim/lib/move.cjs');
+  const court = path.join(LISTS, 'rogue-traders', 'court-mixed.json');
+  assert.deepEqual(alliesOf(require(court)), ['salamanders']);
+  const a = buildArmy(court, 0);
+  const by = (n) => a.units.filter((u) => u.name === n);
+  assert.equal(a.units.length, require(court).detachments.flatMap((d) => d.slots).filter((s) => s.unit).length);
+  // the Warrant's units are Salamanders: their Legion, Trait and Tactica, not the Rogue Traders'
+  const tac = by('Tactical Squad')[0];
+  assert.equal(tac.armyId, 'salamanders');
+  assert.equal(tac.legion, 'Salamanders');
+  assert.ok(tac.models.every((m) => m.traits.includes('Salamanders')));
+  // every Rogue Trader is a Psyker with the Discipline chosen for it, and so is the Entourage's Mystic
+  const rts = a.units.filter((u) => u.armyId === 'rogue-traders');
+  assert.ok(rts.length === 5 && rts.every((u) => u.psyker));
+  assert.deepEqual(rts.map((u) => u.models.flatMap((m) => m.disciplines))[0], ['Biomancy']);
+  assert.ok(by('Rogue Trader Entourage')[0].models.find((m) => m.name === 'Mystic').disciplines.includes('Pyromancy'));
+  assert.ok(rts.every((u) => !u.legion));
+  // Welcome in Every Court: a Rogue Trader joins a Salamanders squad; a Salamanders character can't join the Entourage
+  const scion = by('Rogue Trader Scion')[0];
+  assert.ok(canJoin(scion, tac));
+  const guest = buildArmy(path.join(LISTS, 'rogue-traders', 'salamanders-court.json'), 0);
+  const g = (n) => guest.units.find((u) => u.name === n);
+  assert.ok(!canJoin(g('Centurion'), g('Rogue Trader Entourage')));
+  assert.ok(canJoin(g('Rogue Trader Scion'), g('Tactical Squad')));
+  // and rides in a Salamanders Rhino; a unit of another army list doesn't
+  assert.ok(canCarry(g('Rhino'), g('Rogue Trader Entourage')));
+  const other = Object.assign({}, g('Tactical Squad'), { armyId: 'imperial-fists' });
+  assert.ok(!canCarry(g('Rhino'), other) && canCarry(g('Rhino'), g('Tactical Squad')));
+});
+
+test('a Rogue Trader list with Warrant units plays, and its Rogue Traders keep out of Salamanders squads', () => {
+  const r = runBattle(path.join(LISTS, 'rogue-traders', 'court-mixed.json'), path.join(LISTS, 'strong', 'iron-hands.json'), { seed: 4, mission: 'high-ground', log: true });
+  assert.ok(r.vp[0] + r.vp[1] > 0);
+  assert.ok(r.units[0].some((u) => u.name === 'Firedrake Terminator Squad'));
+  // a Rogue Trader in a Salamanders squad would switch off Promethean Endurance and Selfless Burden for all of it
+  const joins = r.log.filter((l) => /^Rogue Trader \w+ joins/.test(l));
+  assert.ok(joins.length && joins.every((l) => /joins Rogue Trader Entourage/.test(l)), joins.join('; '));
+});

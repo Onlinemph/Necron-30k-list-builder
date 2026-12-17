@@ -277,7 +277,7 @@ function onShot(state, shooter, target) {
       opts.push(o);
     }
     // Take Cover: move D6", then Shrouded (6+) for this attack; Shadow Veil: move I", then Shrouded (5+) for the phase
-    if (has(target.rules, 'Take Cover') || state.reactionSet[side].has('Take Cover')) {
+    if (has(target.rules, 'Take Cover') || (state.reactionSet[side].has('Take Cover') && (ARMY_REACTIONS[target.armyId] || []).includes('Take Cover'))) {
       opts.push({ name: 'Take Cover', unit: target, value: base * 0.25, apply: () => { dodge(state, shooter, target, state.dice.d6()); addBuff(target, { shrouded: 6 }, 'attack'); } });
     }
     if (allTrait(target, 'Raven Guard') && !isVeh(target)) {

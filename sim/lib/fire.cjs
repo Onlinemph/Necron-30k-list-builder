@@ -72,7 +72,7 @@ function mountsOf(unit, m) {
   mountMemo.set(m.ranged, mm);
   const army = require('./army.cjs');
   let data;
-  try { data = army.loadArmyData(unit.armyId); } catch (e) { return mm; }
+  try { data = army.dataOf(unit); } catch (e) { return mm; }
   const options = ((data.D.units || []).find((x) => x.id === unit.id) || {}).options || [];
   const fromOption = (item) => {
     for (const o of options) {
