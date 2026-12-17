@@ -2,7 +2,7 @@
 // The Movement Phase: Reserves, moving and Rushing, embarking and disembarking, the Reposition reaction, and Fall Back
 // Moves for Routed units in the Rout Sub-Phase. Also what a move meets on the way: Antigrav units passing over terrain
 // and units, vehicles driving through enemy infantry (and the Death or Glory reaction that allows), Dangerous Terrain.
-const { xOf, has, save } = require('./rules.cjs');
+const { xOf, has, save, num } = require('./rules.cjs');
 const { gap, inside, rectGap, segHitsRect, moveToward, W, H } = require('./table.cjs');
 const { alive, check, addStatus } = require('./checks.cjs');
 const { footprint } = require('./army.cjs');
@@ -738,13 +738,30 @@ function moveSubPhase(state, side) {
   // what each unit did in this Movement Phase, for its Heavy and Ordnance weapons in the enemy's turn (core.still)
   for (const u of state.units) if (u.side === side) u.lastMove = { stationary: !!u.turn.stationary, heavyOK: !!u.turn.heavyOK };
   // a vehicle can end its move facing any way, and a Pivot doesn't count as moving (CONFIRMED): it turns its front
-  // armour to the nearest enemy
+  // armour to the nearest enemy, or its back where more of its guns bear that way and its rear armour is no weaker
+  // than its sides (a Minotaur's Centreline (Rear) Mounted Earthshakers)
   const foes = state.units.filter((e) => e.side !== side && !e.destroyed && e.arrived && !e.embarkedIn);
   for (const u of state.units) {
     if (u.side !== side || !u.vehicle || u.destroyed || !u.arrived || u.embarkedIn || u.lockedWith.size || !foes.length) continue;
     const e = foes.reduce((b, x) => (gap(u, x) < gap(u, b) ? x : b), foes[0]);
-    u.facing = Math.atan2(e.y - u.y, e.x - u.x);
+    const toward = Math.atan2(e.y - u.y, e.x - u.x);
+    u.facing = toward;
+    if (!alive(u).some((m) => (m.items || []).some((i) => /\(Rear\) Mounted/i.test(i)))) continue;
+    const front = bearing(u, e);
+    u.facing = toward + Math.PI;
+    const p = alive(u)[0].p;
+    if (!(bearing(u, e) > front && num(p.REAR, 0) >= num(p.SIDE, 0))) u.facing = toward;
   }
+}
+/** Shots of a vehicle's ranged weapons that bear on e from its current facing. */
+function bearing(u, e) {
+  const fire = require('./fire.cjs');
+  let n = 0;
+  for (const m of alive(u)) {
+    const geo = fire.arcGeometry(u, e), ctx = { model: m, mounts: fire.mountsOf(u, m), dist: gap(u, e), stationary: true };
+    for (const w of m.ranged) n += fire.arcCount(ctx.mounts.get(w), w, geo, ctx) * num(w.FP, 1);
+  }
+  return n;
 }
 
 // ---------- disembarking ----------
@@ -881,9 +898,11 @@ function fallBack(state, u) {
   // only reaching the edge of its own Deployment Zone counts (CONFIRMED)
   const dist2edge = Math.min(...homePts.map((p) => Math.hypot(p.x - u.x, p.y - u.y))) - u.r - 0.5;
   state.log(`  ${u.name} falls back ${d}"`);
-  // SHEET: reaching the table edge, it tests Leadership: a fail removes it, a pass leaves it Suppressed
+  // SHEET: reaching the table edge, it tests Leadership: a fail removes it, a pass leaves it Suppressed; a unit with
+  // any Irregulars models is removed outright (CONFIRMED)
   if (dist2edge <= 0.6) {
-    if (check(state, u, 'LD', 0, 'at the table edge')) { u.statuses.delete('Routed'); addStatus(state, u, 'Suppressed', 'rallied at the table edge'); }
+    if (alive(u).some((m) => has(m.rules, 'Irregulars'))) { state.log(`  ${u.name} flees the battlefield (Irregulars)`); if (state.onFled) state.onFled(u); }
+    else if (check(state, u, 'LD', 0, 'at the table edge')) { u.statuses.delete('Routed'); addStatus(state, u, 'Suppressed', 'rallied at the table edge'); }
     else { state.log(`  ${u.name} flees the battlefield`); if (state.onFled) state.onFled(u); }
   }
   return d;

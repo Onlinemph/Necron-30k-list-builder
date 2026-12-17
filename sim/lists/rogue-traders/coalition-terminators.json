@@ -11,19 +11,19 @@
  },
  "detachments": [
   {
-   "uid": "dmxrveg7vbtdsoa",
+   "uid": "dmxryzrjfbtjpt8",
    "kind": "primary",
    "name": "Rogue Trader Detachment",
    "slots": [
     {
-     "uid": "smxrveg7vbuw9wa",
+     "uid": "smxryzrjfbuiy61",
      "role": "High Command",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxrveg7vc1knph",
+      "uid": "umxryzrjfc192y4",
       "unitId": "rogue-trader-primus",
       "counts": {
        "Rogue Trader Primus": 1
@@ -38,14 +38,14 @@
      }
     },
     {
-     "uid": "smxrveg7vbv03qd",
+     "uid": "smxryzrjfbvc9pt",
      "role": "Command",
      "prime": true,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxrveg7wc2vjv2",
+      "uid": "umxryzrjfc208w2",
       "unitId": "iron-hands:centurion",
       "counts": {
        "Centurion": 1
@@ -60,14 +60,14 @@
      }
     },
     {
-     "uid": "smxrveg7vbwxa3y",
+     "uid": "smxryzrjfbwvk41",
      "role": "Command",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxrveg7wc3ehzx",
+      "uid": "umxryzrjfc3zrkz",
       "unitId": "rogue-trader-scion",
       "counts": {
        "Rogue Trader Scion": 1
@@ -79,14 +79,14 @@
      }
     },
     {
-     "uid": "smxrveg7vbxe0sh",
+     "uid": "smxryzrjfbx5ssp",
      "role": "Command",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxrveg7wc4lbmg",
+      "uid": "umxryzrjfc42a3w",
       "unitId": "rogue-trader-scion",
       "counts": {
        "Rogue Trader Scion": 1
@@ -98,7 +98,7 @@
      }
     },
     {
-     "uid": "smxrveg7vbyd9p6",
+     "uid": "smxryzrjfbyh576",
      "role": "Transport",
      "prime": false,
      "flexible": false,
@@ -107,7 +107,7 @@
      "unit": null
     },
     {
-     "uid": "smxrveg7vbznco6",
+     "uid": "smxryzrjfbzzs4j",
      "role": "Transport",
      "prime": false,
      "flexible": false,
@@ -116,7 +116,7 @@
      "unit": null
     },
     {
-     "uid": "smxrveg7vc0e5lm",
+     "uid": "smxryzrjfc0f5ud",
      "role": "Retinue",
      "prime": false,
      "flexible": false,
@@ -127,19 +127,19 @@
    ]
   },
   {
-   "uid": "dmxrveg7wc5uey8",
+   "uid": "dmxryzrjfc5j0o9",
    "kind": "apex",
    "name": "Army Vanguard (Salamanders)",
    "slots": [
     {
-     "uid": "smxrveg7wc61uhn",
+     "uid": "smxryzrjfc6ejev",
      "role": "Elites",
      "prime": true,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxrveg7wc9cahv",
+      "uid": "umxryzrjfc9ln30",
       "unitId": "salamanders:firedrake-terminator-squad",
       "counts": {
        "Firedrake": 9,
@@ -159,14 +159,14 @@
      }
     },
     {
-     "uid": "smxrveg7wc7pgpq",
+     "uid": "smxryzrjfc7qgb2",
      "role": "Elites",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxrveg7wcaamwu",
+      "uid": "umxryzrjfcas5bq",
       "unitId": "salamanders:firedrake-terminator-squad",
       "counts": {
        "Firedrake": 9,
@@ -186,7 +186,7 @@
      }
     },
     {
-     "uid": "smxrveg7wc8wda0",
+     "uid": "smxryzrjfc848kr",
      "role": "Elites",
      "prime": false,
      "flexible": false,
@@ -199,19 +199,19 @@
    "ally": "salamanders"
   },
   {
-   "uid": "dmxrveg7wcbguzu",
+   "uid": "dmxryzrjfcbvic3",
    "kind": "auxiliary",
    "name": "Shock Assault (Iron Hands)",
    "slots": [
     {
-     "uid": "smxrveg7wcchsxu",
+     "uid": "smxryzrjfccxv7i",
      "role": "Heavy Assault",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxrveg7wcejsuj",
+      "uid": "umxryzrjfcejfta",
       "unitId": "iron-hands:gorgon-terminator-squad",
       "counts": {
        "Gorgon Hammerbearer": 1,
@@ -226,14 +226,14 @@
      }
     },
     {
-     "uid": "smxrveg7wcdpipz",
+     "uid": "smxryzrjfcdhq5y",
      "role": "Heavy Assault",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxrveg7wcf5kau",
+      "uid": "umxryzrjfcfpn29",
       "unitId": "iron-hands:gorgon-terminator-squad",
       "counts": {
        "Gorgon Hammerbearer": 1,
@@ -252,19 +252,19 @@
    "ally": "iron-hands"
   },
   {
-   "uid": "dmxrveg7wcgj627",
+   "uid": "dmxryzrjfcg0zkg",
    "kind": "auxiliary",
    "name": "Shock Assault (Iron Warriors)",
    "slots": [
     {
-     "uid": "smxrveg7wchf4ge",
+     "uid": "smxryzrjfchin3f",
      "role": "Heavy Assault",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxrveg7wcjpku0",
+      "uid": "umxryzrjfcjb4bx",
       "unitId": "iron-warriors:tyrant-siege-terminator-squad",
       "counts": {
        "Siege Master": 1,
@@ -284,7 +284,7 @@
      }
     },
     {
-     "uid": "smxrveg7wci750f",
+     "uid": "smxryzrjfci2bnf",
      "role": "Heavy Assault",
      "prime": false,
      "flexible": false,
@@ -297,19 +297,19 @@
    "ally": "iron-warriors"
   },
   {
-   "uid": "dmxrveg7wckiweq",
+   "uid": "dmxryzrjfcku1il",
    "kind": "auxiliary",
    "name": "Shock Assault (Death Guard)",
    "slots": [
     {
-     "uid": "smxrveg7wcl6utq",
+     "uid": "smxryzrjfcl3wkx",
      "role": "Heavy Assault",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxrveg7wcnjwcm",
+      "uid": "umxryzrjfcnnl5j",
       "unitId": "death-guard:grave-warden-terminator-squad",
       "counts": {
        "Chem-master": 1,
@@ -320,7 +320,7 @@
      }
     },
     {
-     "uid": "smxrveg7wcm6q9v",
+     "uid": "smxryzrjfcmv72x",
      "role": "Heavy Assault",
      "prime": false,
      "flexible": false,

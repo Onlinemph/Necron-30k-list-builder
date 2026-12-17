@@ -2058,3 +2058,40 @@ test('psychic powers: one per unit a turn, or one per Psyker with SIM_POWERS=mod
     assert.ok(psychic.freeCaster(Object.assign({}, st, { round: 3 }), v, pred), 'a new turn');
   } finally { if (was === undefined) delete process.env.SIM_POWERS; else process.env.SIM_POWERS = was; }
 });
+
+test('Phased Refractor Shields: the Invulnerable Save is one better against shooting only', () => {
+  const lascannon = { name: 'Lascannon', base: 'Lascannon', FP: 1, RS: 9, AP: 2, D: 1, specialRules: [] };
+  const target = (rules) => ({ models: [{ wounds: 2, maxWounds: 2, p: { T: 6, SAV: '2+', INV: '5+', W: 2 }, rules }] });
+  const shooter = { p: { BS: 4 }, rules: [] };
+  const plain = expectedGroup(rangedGroup(shooter, lascannon, target([]), {}), target([]));
+  const shielded = expectedGroup(rangedGroup(shooter, lascannon, target(['Phased Refractor Shields']), {}), target(['Phased Refractor Shields']));
+  assert.ok(Math.abs(shielded / plain - 3 / 4) < 1e-9, `${shielded} against ${plain}: a 4+ save in place of a 5+`);
+  const fist = { name: 'Power fist', AM: 'A', SM: 8, AP: 2, D: 1, specialRules: [] };
+  const atk = { p: { WS: 4, A: 1, S: 4 }, rules: [] };
+  assert.equal(expectedGroup(meleeGroup(atk, fist, target(['Phased Refractor Shields']), {}), target(['Phased Refractor Shields'])), expectedGroup(meleeGroup(atk, fist, target([]), {}), target([])));
+});
+
+test('Irregulars hold markers while Pinned, for 1 VP and no Line', () => {
+  const { canHold } = require('../sim/lib/checks.cjs');
+  const { markerVP } = require('../sim/lib/scoring.cjs');
+  const mk = (rules, statuses = []) => ({ arrived: true, statuses: new Set(statuses), lockedWith: new Set(), rules, models: [1, 2, 3].map(() => ({ wounds: 1, p: { M: 6 }, unitType: 'Infantry', rules })) });
+  const irr = ['Irregulars', 'Line (1)'];
+  assert.equal(canHold(mk(irr, ['Pinned'])), true);
+  assert.equal(canHold(mk(['Line (1)'], ['Pinned'])), false);
+  assert.equal(canHold(mk(irr, ['Routed'])), false, 'not while Routed');
+  assert.equal(markerVP(mk(irr, ['Suppressed']), 3), 1);
+  assert.equal(markerVP(mk(irr), 3), 4, 'Line (1) adds when it has no status');
+});
+
+test('a vehicle with rear-mounted guns turns its back to fire them (Minotaur)', () => {
+  const mino = { version: 2, faction: 'solar-auxilia', name: 'Minotaurs', pointsLimit: 3000, sequelae: [], config: {}, detachments: [{ kind: 'primary', name: 'p', slots: [{ role: 'Armour', unit: { unitId: 'minotaur-artillery-tank', options: {}, counts: {} } }] }] };
+  const r = runBattle(mino, path.join(LISTS, 'strong', 'iron-hands.json'), { seed: 3, mission: 'no-quarter', log: true });
+  assert.ok(r.log.some((l) => /Minotaur Artillery Tank shoots .*Twin Earthshaker Cannon/.test(l)));
+});
+
+test('the unit screen scores and audits an army list', () => {
+  const { screen } = require('../sim/screen.cjs');
+  const rows = screen(['rogue-traders']);
+  const ent = rows.find((r) => r.id === 'rogue-trader-entourage');
+  assert.ok(ent.pts === 30 && ent.near > 0 && ent.exch > 0 && Array.isArray(ent.unplayed));
+});

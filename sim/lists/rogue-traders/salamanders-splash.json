@@ -256,19 +256,19 @@
    "defId": "core-tactical-support"
   },
   {
-   "uid": "dmxrveg9gdm04y1",
+   "uid": "dmxryzroyjv9ht8",
    "kind": "rogue trader",
    "name": "Rogue Trader Detachment (Rogue Traders)",
    "slots": [
     {
-     "uid": "smxrveg9gdnusj3",
+     "uid": "smxryzroyjwc88v",
      "role": "High Command",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxrveg9gduu1xr",
+      "uid": "umxryzroyk3elp1",
       "unitId": "rogue-traders:rogue-trader-primus",
       "counts": {
        "Rogue Trader Primus": 1
@@ -286,7 +286,7 @@
      "onlyLabel": "Rogue Trader Primus only"
     },
     {
-     "uid": "smxrveg9gdo0ths",
+     "uid": "smxryzroyjxzsnw",
      "role": "Command",
      "prime": true,
      "flexible": false,
@@ -295,7 +295,7 @@
      "unit": null
     },
     {
-     "uid": "smxrveg9gdphxwe",
+     "uid": "smxryzroyjyhq51",
      "role": "Command",
      "prime": false,
      "flexible": false,
@@ -304,7 +304,7 @@
      "unit": null
     },
     {
-     "uid": "smxrveg9gdq7hqx",
+     "uid": "smxryzroyjznnd0",
      "role": "Command",
      "prime": false,
      "flexible": false,
@@ -313,7 +313,7 @@
      "unit": null
     },
     {
-     "uid": "smxrveg9gdrsas9",
+     "uid": "smxryzroyk0pnbh",
      "role": "Transport",
      "prime": false,
      "flexible": false,
@@ -322,7 +322,7 @@
      "unit": null
     },
     {
-     "uid": "smxrveg9gds33ez",
+     "uid": "smxryzroyk12nci",
      "role": "Transport",
      "prime": false,
      "flexible": false,
@@ -331,7 +331,7 @@
      "unit": null
     },
     {
-     "uid": "smxrveg9gdtu6i5",
+     "uid": "smxryzroyk2qoen",
      "role": "Retinue",
      "prime": false,
      "flexible": false,
@@ -344,19 +344,19 @@
    "ally": "rogue-traders"
   },
   {
-   "uid": "dmxrveg9hdvkjz8",
+   "uid": "dmxryzroyk4tk0n",
    "kind": "apex",
    "name": "Army Vanguard (Emperor's Children)",
    "slots": [
     {
-     "uid": "smxrveg9hdwf7do",
+     "uid": "smxryzroyk5mv6b",
      "role": "Elites",
      "prime": true,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxrveg9hdz4z4x",
+      "uid": "umxryzroyk8oze9",
       "unitId": "emperors-children:palatine-blade-squad",
       "counts": {
        "Palatine Prefector": 1,
@@ -367,7 +367,7 @@
      }
     },
     {
-     "uid": "smxrveg9hdxxkdm",
+     "uid": "smxryzroyk6901l",
      "role": "Elites",
      "prime": false,
      "flexible": false,
@@ -376,7 +376,7 @@
      "unit": null
     },
     {
-     "uid": "smxrveg9hdyre7n",
+     "uid": "smxryzroyk746d1",
      "role": "Elites",
      "prime": false,
      "flexible": false,

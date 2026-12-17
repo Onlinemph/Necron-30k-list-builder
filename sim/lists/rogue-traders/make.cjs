@@ -150,12 +150,22 @@ function fromStrong(E, legion, unitId, counts) {
   throw new Error(`${unitId} isn't in the ${legion} strength list`);
 }
 const W = (legion) => `Warrant of the Legiones Astartes (${legion})`;
+/** Required picks left open take the cheapest choice (the first, on a tie). */
+function fillRequired(E, sel) {
+  for (const o of E.optionsOf(sel)) {
+    if (!o.required || sel.options[o.id]) continue;
+    const c = [...E.choicesFor(o, sel)].sort((a, b) => (a.points || 0) - (b.points || 0))[0];
+    if (!c) continue;
+    sel.options[o.id] = o.kind === 'perModel' ? { [c.name]: E.modelCounts(sel)[o.model] || 1 } : o.kind === 'any' ? [c.name] : c.name;
+  }
+  return sel;
+}
 /**
  * A Rogue Trader army: a plain Primus with two Warrants, three Command slots (a warrant Centurion, or a Scion with a
  * Warrant of its own), and one detachment for each: [defId, legion, [units]].
  */
 function coalition(name, { warrants, command, dets }) {
-  const allies = [...new Set(dets.map((d) => d[1]))].sort();
+  const allies = [...new Set([...dets.map((d) => d[1]), ...command.filter((c) => c.unit).map((c) => c.unit.split(':')[0])])].sort();
   const { D, E } = loadArmyData('rogue-traders', allies);
   const slots = [];
   for (const d of D.forceorg.primary.slots) for (let i = 0; i < (d.count ?? 1); i++) slots.push({ role: d.role, prime: i < (d.prime || 0) });
@@ -165,12 +175,21 @@ function coalition(name, { warrants, command, dets }) {
   p.slots[0].unit.options.warrants = warrants;
   command.forEach((c, i) => {
     if (c.scion) { const s = E.newSelection('rogue-trader-scion'); s.options.warrants = c.scion; p.slots[1 + i].unit = s; }
+    else if (c.unit) { const s = E.newSelection(c.unit); Object.assign(s.options, c.options || {}); p.slots[1 + i].unit = fillRequired(E, s); }
     else p.slots[1 + i].unit = fromStrong(E, c.legion, 'centurion');
   });
   E.setArmy(army);
   for (const [defId, legion, units] of dets) {
     const d = E.detachmentFromDef(defId, { ally: legion });
-    units.forEach(([id, counts], i) => { d.slots[i].unit = fromStrong(E, legion, id, counts); });
+    // a unit as a Legion's strength list fields it ([id, counts]), or one made here ({ id, options, counts })
+    units.forEach((x, i) => {
+      if (!x) return; // a slot left empty
+      if (Array.isArray(x)) { d.slots[i].unit = fromStrong(E, legion, x[0], x[1]); return; }
+      const sel = E.newSelection(`${legion}:${x.id}`);
+      Object.assign(sel.options, x.options || {});
+      Object.assign(sel.counts, x.counts || {});
+      d.slots[i].unit = fillRequired(E, sel);
+    });
     army.detachments.push(d);
   }
   const pts = check(E, army, name);
@@ -233,6 +252,117 @@ out.push(['coalition-terminators-line', coalition('Rogue Trader Coalition (Termi
     ['core-shock-assault', 'iron-hands', [['gorgon-terminator-squad'], ['gorgon-terminator-squad']]],
     ['core-tactical-support', 'salamanders', [['tactical-squad', TAC20], ['tactical-squad', TAC20]]],
     ['core-shock-assault', 'death-guard', [['grave-warden-terminator-squad']]],
+  ],
+})]);
+// ---------- Imperialis Auxilia and Mechanicum units ----------
+// A screen of every Solar Auxilia, Imperialis Militia, Mechanicum and Skitarii unit with the simulator's combat maths
+// (see the simulator README) put Charonite Ogryns first among them (a full section trades nearly what a full Firedrake
+// squad does), and Rapier Sections with laser destroyers ahead of a lascannon Predator at long range; Lasrifle Sections are
+// twenty Line bodies for 90 points. These lists put them in the Terminator coalition, and in one with no Legion units.
+const AUX = 'Warrant of the Imperialis Auxilia', MECH = 'Warrant of the Mechanicum';
+const OGRYNS = (n) => ({ id: 'charonite-ogryn-section', counts: { 'Charonite ogryn': n } });
+const RAPIERS = (n) => ({ id: 'rapier-section', options: { 'rapier-carrier-exchange-gravis-multi-las': { 'Laser destroyer': n } }, counts: { 'Rapier Gunner': n } });
+const LASRIFLES = { id: 'lasrifle-section', counts: { Auxiliary: 19 } };
+const KRIOS = { id: 'krios-venator' };
+// the Tyrants' Scion takes an Imperialis Auxilia Warrant: two sections of Charonite Ogryns
+out.push(['coalition-ogryns', coalition('Rogue Trader Coalition (Terminators and Ogryns)', {
+  warrants: [W('Salamanders'), W('Iron Hands')],
+  command: [{ legion: 'iron-hands' }, { scion: AUX }, { scion: W('Death Guard') }],
+  dets: [
+    ['core-army-vanguard', 'salamanders', [['firedrake-terminator-squad'], ['firedrake-terminator-squad']]],
+    ['core-shock-assault', 'iron-hands', [['gorgon-terminator-squad'], ['gorgon-terminator-squad']]],
+    ['core-shock-assault', 'solar-auxilia', [OGRYNS(9), OGRYNS(5)]],
+    ['core-shock-assault', 'death-guard', [['grave-warden-terminator-squad']]],
+  ],
+})]);
+// both Scions take the Imperialis Auxilia Warrant: Ogryns, and Rapiers and Lasrifles in place of the Grave Wardens
+out.push(['coalition-auxilia', coalition('Rogue Trader Coalition (Terminators and Auxilia)', {
+  warrants: [W('Salamanders'), W('Iron Hands')],
+  command: [{ legion: 'iron-hands' }, { scion: AUX }, { scion: AUX }],
+  dets: [
+    ['core-army-vanguard', 'salamanders', [['firedrake-terminator-squad'], ['firedrake-terminator-squad']]],
+    ['core-shock-assault', 'iron-hands', [['gorgon-terminator-squad'], ['gorgon-terminator-squad']]],
+    ['core-shock-assault', 'solar-auxilia', [OGRYNS(9), OGRYNS(5)]],
+    ['core-tactical-support', 'solar-auxilia', [LASRIFLES, null, RAPIERS(3), RAPIERS(3)]],
+  ],
+})]);
+// no Legion units: the Primus's Warrants for the Imperialis Auxilia and the Mechanicum, an Auxilia Command Section
+// and a Magos in the Command slots; four sections of Ogryns, Rapiers and Lasrifles, Krios Venators
+out.push(['auxilia-mechanicum', coalition('Rogue Trader Auxilia and Mechanicum', {
+  warrants: [AUX, MECH],
+  command: [{ unit: 'solar-auxilia:tactical-command-section' }, { unit: 'solar-auxilia:line-command-section' }, { unit: 'mechanicum:magos' }],
+  dets: [
+    ['core-shock-assault', 'solar-auxilia', [OGRYNS(9), OGRYNS(9)]],
+    ['core-shock-assault', 'solar-auxilia', [OGRYNS(9), OGRYNS(9)]],
+    ['core-tactical-support', 'solar-auxilia', [LASRIFLES, LASRIFLES, RAPIERS(3), RAPIERS(3)]],
+    ['core-armoured-support', 'mechanicum', [KRIOS, KRIOS, KRIOS, KRIOS]],
+  ],
+})]);
+/**
+ * The Salamanders strength list with one of its detachments (dropDefId) traded for a Rogue Trader Primus whose
+ * Warrant brings one detachment of another army list in its place: [defId, army, [units]].
+ */
+function splash(name, dropDefId, warrant, [defId, armyId, units]) {
+  const { E } = loadArmyData('salamanders', [armyId, 'rogue-traders']);
+  const army = JSON.parse(JSON.stringify(STRONG));
+  army.name = name;
+  for (const d of army.detachments) for (const sl of d.slots) if (sl.unit) sl.unit.options = sl.unit.options || {};
+  army.detachments = army.detachments.filter((d) => d.defId !== dropDefId);
+  const rt = E.detachmentFromDef('rogue-traders:rogue-trader-detachment');
+  rt.slots[0].unit = E.newSelection('rogue-traders:rogue-trader-primus');
+  rt.slots[0].unit.options.warrants = [warrant];
+  army.detachments.push(rt);
+  E.setArmy(army);
+  const d = E.detachmentFromDef(defId, { ally: armyId });
+  units.forEach((x, i) => {
+    if (!x) return;
+    const sel = E.newSelection(`${armyId}:${x.id}`);
+    Object.assign(sel.options, x.options || {});
+    Object.assign(sel.counts, x.counts || {});
+    d.slots[i].unit = fillRequired(E, sel);
+  });
+  army.detachments.push(d);
+  return { army, pts: check(E, army, name) };
+}
+// its lascannon Heavy Support Squads traded for Lasrifle Sections and laser-destroyer Rapiers
+out.push(['salamanders-rapiers', splash('Salamanders with Rapiers', 'core-tactical-support', AUX,
+  ['core-tactical-support', 'solar-auxilia', [LASRIFLES, LASRIFLES, RAPIERS(4), RAPIERS(2)]])]);
+// its Pyroclasts traded for Charonite Ogryns, a Thanatar, or two Militia Thunderbolts
+out.push(['salamanders-ogryns', splash('Salamanders with Ogryns', 'core-shock-assault', AUX,
+  ['core-shock-assault', 'solar-auxilia', [OGRYNS(6)]])]);
+out.push(['salamanders-thanatar', splash('Salamanders with a Thanatar', 'core-shock-assault', MECH,
+  ['core-heavy-support', 'mechanicum', [{ id: 'thanatar-siege-maniple', options: { 'unit-cavas-or-calix': 'Calix Configuration' } }]])]);
+out.push(['salamanders-thunderbolts', splash('Salamanders with Thunderbolts', 'core-shock-assault', AUX,
+  ['core-first-strike', 'imperialis-militia', [{ id: 'militia-thunderbolt-heavy-fighter' }, { id: 'militia-thunderbolt-heavy-fighter' }]])]);
+// Rapiers for the Predators too: the Primus brings Lasrifles and Rapiers for the Heavy Support, a Scion with its own
+// Auxilia Warrant two more Rapier Sections for the Armoured Support
+out.push(['salamanders-rapier-line', (() => {
+  const { army } = splash('Salamanders with a Rapier line', 'core-tactical-support', AUX,
+    ['core-tactical-support', 'solar-auxilia', [LASRIFLES, LASRIFLES, RAPIERS(4), RAPIERS(2)]]);
+  const { E } = loadArmyData('salamanders', ['rogue-traders', 'solar-auxilia']);
+  army.detachments = army.detachments.filter((d) => d.defId !== 'core-armoured-support');
+  const rt = army.detachments.find((d) => d.defId === 'rogue-traders:rogue-trader-detachment');
+  rt.slots[1].unit = E.newSelection('rogue-traders:rogue-trader-scion');
+  rt.slots[1].unit.options.warrants = AUX;
+  E.setArmy(army);
+  const d = E.detachmentFromDef('core-tactical-support', { ally: 'solar-auxilia' });
+  [RAPIERS(4), RAPIERS(3)].forEach((x, i) => {
+    const sel = E.newSelection(`solar-auxilia:${x.id}`);
+    Object.assign(sel.options, x.options); Object.assign(sel.counts, x.counts);
+    d.slots[2 + i].unit = sel;
+  });
+  army.detachments.push(d);
+  return { army, pts: check(E, army, army.name) };
+})()]);
+// the Terminator coalition with Rapiers for the Grave Wardens
+out.push(['coalition-terminators-rapiers', coalition('Rogue Trader Coalition (Terminators and Rapiers)', {
+  warrants: [W('Salamanders'), W('Iron Hands')],
+  command: [{ legion: 'iron-hands' }, { scion: W('Iron Warriors') }, { scion: AUX }],
+  dets: [
+    ['core-army-vanguard', 'salamanders', [['firedrake-terminator-squad'], ['firedrake-terminator-squad']]],
+    ['core-shock-assault', 'iron-hands', [['gorgon-terminator-squad'], ['gorgon-terminator-squad']]],
+    ['core-shock-assault', 'iron-warriors', [['tyrant-siege-terminator-squad']]],
+    ['core-tactical-support', 'solar-auxilia', [null, null, RAPIERS(4), RAPIERS(4)]],
   ],
 })]);
 // The Salamanders strength list trading its four Predators for a Rogue Trader Detachment: a Primus whose Warrant

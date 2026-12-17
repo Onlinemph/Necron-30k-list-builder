@@ -23,6 +23,17 @@ node sim/tournament.cjs sim/lists/legions/*.json --battles 24 --workers 4 --out 
 node sim/report.cjs tournament.json
 ```
 
+To rank an army list's units before building lists from them, screen them with the simulator's combat maths
+(points destroyed per point, at 18" and 36", and points destroyed for each point lost, against a Tactical Squad,
+Justaerin and a Predator), with each unit's rules the simulator doesn't play:
+
+```
+node sim/screen.cjs solar-auxilia mechanicum --roles "Armour,Heavy Assault"
+```
+
+It's a filter, not a verdict: it scores units at their smallest, knows nothing of movement, transports or markers,
+and doesn't turn vehicles (so rear-mounted guns score 0 there).
+
 To see whether a change to the AI's weights plays better, play the changed AI against the current one:
 
 ```
@@ -195,6 +206,45 @@ Trader units, the printed list has none, and a unit only rides its own army list
 destroyed 1.24 points per point riding with the Emperor's Children and 0.2 walking for a Rogue Trader. Terminators
 don't need a ride: four Legions' worth, each with its own Tactica, field few units and hand over few Kill Points.
 
+### Solar Auxilia and Mechanicum units
+
+The Warrants of the Imperialis Auxilia and the Mechanicum bring the Solar Auxilia, Imperialis Militia, Mechanicum
+and Skitarii Conclaves lists, which no strength list uses. `sim/screen.cjs` over all four (196 units) put the
+Charonite Ogryns (Heavy Assault) first among them (a full section trades 4.8 points for each point lost, a full
+Firedrake squad 5.4 and a Gorgon squad 1.7), then
+Thanatars with the Calix configuration, Militia Thunderbolts, Rapier Sections with laser destroyers (ahead of a
+lascannon Predator per point at 36"), Krios Venators and Malcadors (level with a Predator), and Lasrifle Sections
+as twenty Line bodies for 90 points. Battle-tested against the strength field (228 games each), with a Rogue Trader
+bringing each in for 80 points (a Primus) or 55 (a Scion):
+
+| List | Score |
+|---|---|
+| Salamanders strength list | 72% |
+| ... its lascannon Heavy Support Squads traded for two Lasrifle Sections and six laser-destroyer Rapiers | 71% |
+| ... its Heavy Support and its Predators traded for Lasrifles and thirteen Rapiers | 66% |
+| ... its Pyroclasts traded for a Thanatar (Calix) | 59% |
+| ... its Pyroclasts traded for six Charonite Ogryns | 57% |
+| ... its Pyroclasts traded for two Militia Thunderbolts | 46% |
+| Terminator coalition (above) | 71% |
+| ... its Grave Wardens traded for eight laser-destroyer Rapiers | 65% |
+| ... its Tyrants traded for fourteen Charonite Ogryns | 53% |
+| ... both: Ogryns, and Lasrifles and Rapiers | 47% |
+| No Legion units: 36 Ogryns, Lasrifles and Rapiers, four Krios Venators, Auxilia and Magos command | 23% |
+
+Rapiers are the one find: laser-destroyer Rapiers with Lasrifle Sections to hold markers do what a Legion's
+lascannon Heavy Support Squads do, for the same points, and a Rogue Trader Primus can splash them into any Imperial
+army. Nothing else improved a strong list. The Ogryns earn their points (in the no-Legion list they destroyed 275
+points a battle for 360 and survived 76% of battles), but they're Heedless, so they hold no markers, and the
+Pyroclasts they replaced are the best unit for their points in the field. The Thanatar is an Automaton, which holds
+nothing either. The Thunderbolts and the Krios Venators (5% survived) did least.
+
+The screen also found what the simulator didn't play. Now played: Phased Refractor Shields (Castellax, Vorax,
+Scyllax), Irregulars (Militia) and rear-mounted guns, which a vehicle always facing the enemy never fired. Still not
+played, so these units are likely underrated: Cybertheurgy and the Mechanicum sub-faction (Taghma) rules, Independent
+Fire (Malcadors), Armoured Warfare and Tank Commander (Solar Auxilia command tanks), Battle Meditation (Myrmidons),
+Repair Automata, Medic, Shock Ram and the Rapier Section's own rule. The All-Terrain Patrol has no models at its
+smallest size in the data, and the Ordinatus sonic destructor has no profile.
+
 From code:
 
 ```js
@@ -251,7 +301,8 @@ Each Player Turn runs the HH3 phases in order:
   from turn 2, one per turn; Outflank from any edge outside the enemy zone and 7" from the enemy; Flyers on Combat
   Assignments); models arriving within 2" of the enemy are lost. Moving round obstacles and through friendly
   infantry, and Rushing: Antigrav units pass over terrain and units; vehicles drive through enemy infantry (D6 S6
-  hits; Death or Glory) and pivot freely. Dangerous Terrain where a table has it. Embarking (within 2", also after
+  hits; Death or Glory) and pivot freely, front to the nearest enemy, or back where more of their guns are
+  rear-mounted (a Minotaur's Earthshakers). Dangerous Terrain where a table has it. Embarking (within 2", also after
   a Reaction move) and disembarking with a normal move after (Disordered charges unless from an Assault Vehicle).
   Deep Strike transports unload where they land, Drop Pods always; a transport walking on keeps its passengers in.
   Fall Back Moves for Routed units (D6 + I towards their own zone's edge, round obstacles, slowed by terrain, 1"
@@ -280,7 +331,9 @@ Weapon and unit rules handled: Rending, Breaching, Shred, Poisoned, Precision, C
 Murderous, Bypass, Deflagrate, Phage, Shock, Blast (one Hit Test, every model under the marker hit, a miss scatters), Template,
 Barrage, Heavy, Ordnance, Limited, Overload (Misfire Groups), Force, Psy-Shock, Impact, Reaping Blow, Hatred,
 Eternal Warrior, Feel No Pain, Shrouded, Fear, Explodes, Malefic, Anathema, Adamantium Will, Vanguard, Line,
-Support Unit, Expendable, Infiltrate, Deep Strike, Outflank, Firestorm, Skyfire, and the Rangdan army rules:
+Support Unit, Expendable, Infiltrate, Deep Strike, Outflank, Firestorm, Skyfire, Phased Refractor Shields (the
+Invulnerable Save one better against shooting), Irregulars (a unit of them holds markers while Pinned, Stunned or
+Suppressed, for 1 VP and without Line, and is removed when its Fall Back reaches the table edge), and the Rangdan army rules:
 Prey Instinct, Neural Collars (automatic Leadership and Cool passes within 12" of a Rangda model, 18" for Iron
 Chain or Collared Legion; Leadership and Cool 5 and no reactions out of reach), Collar-master (overloading a
 collared unit in combat), Horror of the Taken, Worm Gestalt, Carrion Feast, the Medusa Shroud, and the war-moons

@@ -292,19 +292,19 @@
    "defId": "core-armoured-support"
   },
   {
-   "uid": "dmxrveg3c9h7lvr",
+   "uid": "dmxryzrfo9hy69w",
    "kind": "rogue trader",
    "name": "Rogue Trader Detachment (Rogue Traders)",
    "slots": [
     {
-     "uid": "smxrveg3c9ircdf",
+     "uid": "smxryzrfo9iw9sh",
      "role": "High Command",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxrveg3c9pm49f",
+      "uid": "umxryzrfp9p9mdc",
       "unitId": "rogue-traders:rogue-trader-primus",
       "counts": {
        "Rogue Trader Primus": 1
@@ -322,14 +322,14 @@
      "onlyLabel": "Rogue Trader Primus only"
     },
     {
-     "uid": "smxrveg3c9ju826",
+     "uid": "smxryzrfo9j590v",
      "role": "Command",
      "prime": true,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxrveg3c9q644v",
+      "uid": "umxryzrfp9q8rus",
       "unitId": "rogue-traders:rogue-trader-scion",
       "counts": {
        "Rogue Trader Scion": 1
@@ -342,14 +342,14 @@
      }
     },
     {
-     "uid": "smxrveg3c9kjktz",
+     "uid": "smxryzrfo9k2th1",
      "role": "Command",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxrveg3c9rjf49",
+      "uid": "umxryzrfp9rihcp",
       "unitId": "rogue-traders:rogue-trader-scion",
       "counts": {
        "Rogue Trader Scion": 1
@@ -362,14 +362,14 @@
      }
     },
     {
-     "uid": "smxrveg3c9lolxt",
+     "uid": "smxryzrfo9lbnbp",
      "role": "Command",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxrveg3c9sjgw0",
+      "uid": "umxryzrfp9szlkg",
       "unitId": "rogue-traders:rogue-trader-scion",
       "counts": {
        "Rogue Trader Scion": 1
@@ -382,7 +382,7 @@
      }
     },
     {
-     "uid": "smxrveg3c9mj4tl",
+     "uid": "smxryzrfo9m0x2v",
      "role": "Transport",
      "prime": false,
      "flexible": false,
@@ -391,7 +391,7 @@
      "unit": null
     },
     {
-     "uid": "smxrveg3c9ng8ir",
+     "uid": "smxryzrfo9nlego",
      "role": "Transport",
      "prime": false,
      "flexible": false,
@@ -400,14 +400,14 @@
      "unit": null
     },
     {
-     "uid": "smxrveg3c9ofr13",
+     "uid": "smxryzrfo9os6dm",
      "role": "Retinue",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxrveg3d9tq0uc",
+      "uid": "umxryzrfp9tdufy",
       "unitId": "rogue-traders:rogue-trader-entourage",
       "counts": {
        "Armsman": 3,

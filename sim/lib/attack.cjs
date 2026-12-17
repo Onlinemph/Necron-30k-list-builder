@@ -120,6 +120,8 @@ function indirectShare(dice, X, R, single) {
  * ctx: { dice, statusesOnTarget, prey, cover, hatred, log }
  * Returns { hits, wounds, unsaved, damage, kills, naturalHits: [rolls], killedModels: [] }.
  */
+/** A model's Invulnerable Save against this attack: Phased Refractor Shields make it one better against shooting (CONFIRMED). */
+const invSave = (m, g) => { const v = save(m.p.INV); return !g.melee && v <= 6 && has(m.rules, 'Phased Refractor Shields') ? v - 1 : v; };
 function resolveGroup(g, target, ctx) {
   const { dice } = ctx;
   const rules = g.rules || [];
@@ -179,7 +181,7 @@ function resolveGroup(g, target, ctx) {
         // a Penetrating Hit may be saved by the vehicle's Invulnerable Save (the Medusa Shroud's 5+ against shooting,
         // Rangdan wargear) or Cover Save, then Shrouded; a Glancing Hit gets no save (CONFIRMED)
         if (pens) {
-          const vinv = Math.min(save(victim.p.INV), !g.melee && (victim.items || []).includes('Medusa Shroud') ? 5 : 7, !g.melee && ctx.coverSave ? ctx.coverSave : 7);
+          const vinv = Math.min(invSave(victim, g), !g.melee && (victim.items || []).includes('Medusa Shroud') ? 5 : 7, !g.melee && ctx.coverSave ? ctx.coverSave : 7);
           if (vinv <= 6 && dice.d6() >= vinv) continue;
           const shr = bloodCrow(g, (ctx.noShrouded ? 7 : Math.min(ctx.shrouded || 7, target.buff?.shrouded || 7, xOf(victim.rules, 'Shrouded') || 7)));
           if (!g.melee && shr <= 6 && dice.d6() >= shr) continue;
@@ -223,7 +225,7 @@ function resolveGroup(g, target, ctx) {
       // ---- save: the best of Armour, Invulnerable and Cover ----
       if (!through) {
         // a reaction's Invulnerable Save for this attack (Fortress of the Mind)
-        const arm = save(victim.p.SAV), inv = Math.min(save(victim.p.INV), target.buff?.inv || 7);
+        const arm = save(victim.p.SAV), inv = Math.min(invSave(victim, g), target.buff?.inv || 7);
         let best = Math.min(ap <= arm ? 7 : arm, inv);
         if (ctx.coverSave && !g.melee) best = Math.min(best, ctx.coverSave);
         if (best <= 6 && dice.d6() >= best) continue;
@@ -361,12 +363,12 @@ function expectedGroup(g, target, ctx = {}) {
     const av = num(t.p.SIDE ?? t.p.FRONT, 10);
     let p = 0; for (let r = 1; r <= 6; r++) if (g.S + r > av || (has(g.rules, 'Armourbane') && g.S + r >= av)) p += 1 / 6; else if (g.S + r === av) p += 0.5 / 6;
     const shr = g.melee ? 7 : Math.min(xOf(t.rules, 'Shrouded') || 7, target.buff?.shrouded || 7);
-    const vinv = Math.min(save(t.p.INV), !g.melee && (t.items || []).includes('Medusa Shroud') ? 5 : 7, !g.melee && ctx.coverSave ? ctx.coverSave : 7);
+    const vinv = Math.min(invSave(t, g), !g.melee && (t.items || []).includes('Medusa Shroud') ? 5 : 7, !g.melee && ctx.coverSave ? ctx.coverSave : 7);
     return g.attacks * pHit * p * Math.min(g.D, num(t.p.HP, 1)) * (shr <= 6 ? (shr - 1) / 6 : 1) * (vinv <= 6 ? (vinv - 1) / 6 : 1);
   }
   const need = woundNeed(g.S - (!g.melee && legions.is(target, 'Iron Hands') ? 1 : 0), majority(target, 'T', 4) + (target.buff?.tough || 0));
   const breach = xOf(g.rules, 'Breaching'), poison = poisonedX(g.rules, target);
-  const arm = save(t.p.SAV), inv = Math.min(save(t.p.INV), target.buff?.inv || 7);
+  const arm = save(t.p.SAV), inv = Math.min(invSave(t, g), target.buff?.inv || 7);
   const sal = legions.is(target, 'Salamanders');
   let e = 0;
   for (let r = 1; r <= 6; r++) {

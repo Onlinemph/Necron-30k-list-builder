@@ -3,7 +3,7 @@
 // Kill Points (Destroy the Enemy), controlling Sectors (Seize Ground), the Secondary Objectives and the
 // scoring Mission Special Rules. Line, Vanguard, Support Unit and Expendable follow their rule texts (CONFIRMED).
 const { xOf, has, num } = require('./rules.cjs');
-const { alive, canHold } = require('./checks.cjs');
+const { alive, canHold, irregular } = require('./checks.cjs');
 const { inArea, touches, killPoints } = require('./mission.cjs');
 
 const CONTROL_RANGE = 3; // MISSION: a model within 3" of the marker, measured from its centre
@@ -32,7 +32,8 @@ const calth = (u) => (alive(u).some((m) => (m.items || []).some((i) => /^Icon of
 function tacticalStrength(u, o) {
   const n = modelsNear(u, o);
   if (!n) return 0;
-  const lineEach = alive(u).filter((m) => xOf(m.rules, 'Line')).length / Math.max(1, alive(u).length);
+  // Irregulars under any Tactical Status add no Line (X) (CONFIRMED)
+  const lineEach = irregular(u) && u.statuses.size ? 0 : alive(u).filter((m) => xOf(m.rules, 'Line')).length / Math.max(1, alive(u).length);
   return n + Math.round(n * lineEach * maxX(u, 'Line')) + Math.round(n * calth(u));
 }
 /**
@@ -61,6 +62,8 @@ function claimControl(state, valueFor = (o) => o.value || 2) {
 }
 /** Victory Points a unit scores for controlling a marker of this value: Line adds, Vanguard and Support Unit cap. */
 function markerVP(u, value) {
+  // Irregulars holding a marker while Pinned, Stunned or Suppressed score 1, whatever else applies (CONFIRMED)
+  if (irregular(u) && ['Pinned', 'Stunned', 'Suppressed'].some((s) => u.statuses?.has(s))) return 1;
   let vp = value + (majority(u, 'Line') ? maxX(u, 'Line') : 0);
   if (majority(u, 'Vanguard')) vp = Math.min(vp, 1);
   if (alive(u).some((m) => xOf(m.rules, 'Support Unit') != null)) vp = Math.min(vp, maxX(u, 'Support Unit'));

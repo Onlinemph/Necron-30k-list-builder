@@ -177,12 +177,16 @@ function statusCheck(state, unit, status, x, why) {
  * Automata; never with Heedless (CONFIRMED). Vehicles and Cavalry can.
  */
 const BLOCKING = ['Stunned', 'Suppressed', 'Pinned', 'Routed'];
+/** Irregulars (CONFIRMED): a unit made entirely of models with the rule, none of them Cavalry. */
+const irregular = (u) => { const a = alive(u); return a.length > 0 && a.every((m) => has(m.rules, 'Irregulars') && !/Cavalry/.test(m.unitType)); };
 function canHold(unit) {
   if (unit.destroyed || !unit.arrived || unit.embarkedIn || unit.reserve) return false;
-  if (BLOCKING.some((s) => unit.statuses.has(s)) || unit.lockedWith.size) return false;
+  if (unit.lockedWith.size || unit.statuses.has('Routed')) return false;
+  // Irregulars still control or contest a marker while Pinned, Stunned or Suppressed (CONFIRMED; scoring.cjs caps it)
+  if (BLOCKING.some((s) => unit.statuses.has(s)) && !irregular(unit)) return false;
   const a = alive(unit);
   if (!a.length || a.every((m) => num(m.p.M, 0) === 0) || a.some((m) => /Automata/.test(m.unitType))) return false;
   return !has(unit.rules, 'Heedless');
 }
 
-module.exports = { alive, charOf, fearOn, collarState, check, passChance, addStatus, statusCheck, statusImmune, canHold, isMalefic, sealed };
+module.exports = { alive, charOf, fearOn, collarState, check, passChance, addStatus, statusCheck, statusImmune, canHold, irregular, isMalefic, sealed };
