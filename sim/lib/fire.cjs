@@ -10,7 +10,9 @@ const legions = require('./legions.cjs');
 const rangeOf = (w, m) => {
   if (has(w.specialRules, 'Template') || String(w.R).toLowerCase() === 'template') return core.TEMPLATE_RANGE;
   // Burning Sky war-moon: Rangda weapons reach 6" further (Unlimited and Template ranges unchanged)
-  const bonus = m && m.traits && m.traits.includes('Burning Sky') && m.traits.includes('Rangda') ? 6 : 0;
+  // Glasberg Hold (Grauwacht): Mag weapons other than Pistols reach 6" further
+  const bonus = m && m.traits && ((m.traits.includes('Burning Sky') && m.traits.includes('Rangda'))
+    || (m.traits.includes('Glasberg') && (w.traits || []).includes('Mag') && !has(w.specialRules, 'Pistol'))) ? 6 : 0;
   return num(w.R, 0) + bonus;
 };
 /** The weapon's range in this attack: Ordnance (R) doubles it when the unit stayed Stationary (CONFIRMED). */

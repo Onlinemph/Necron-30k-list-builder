@@ -6,7 +6,7 @@ const { num, xOf, has, p2d6AtMost } = require('./rules.cjs');
 const { meleeGroup, expectedGroup } = require('./attack.cjs');
 const { planVolley, valuePerWound, rangeOf, GUNS_OF_THE_CONQUEROR } = require('./fire.cjs');
 const { dist, gap, lineOfSight, inCover, inside, W, H } = require('./table.cjs');
-const { alive, passChance, canHold } = require('./checks.cjs');
+const { alive, passChance, canHold, sealed } = require('./checks.cjs');
 const core = require('./core.cjs');
 const scoring = require('./scoring.cjs');
 const legions = require('./legions.cjs');
@@ -512,7 +512,7 @@ function statusValue(state, shooter, target, plan) {
   const p = xs('Pinning'); if (p >= 0 && !target.statuses.has('Pinned')) v += fail('CL', p) * (0.5 * threat + holding + prey) * 0.8;
   const s = xs('Suppressive'); if (s >= 0 && !target.statuses.has('Suppressed')) v += fail('CL', s) * (0.4 * threat + holding + prey);
   const st = xs('Stun'); if (st >= 0 && !target.statuses.has('Stunned')) v += fail('CL', st) * (0.5 * threat + holding + prey);
-  const pa = xs('Panic'); if (pa >= 0 && !target.statuses.has('Routed')) v += fail('LD', pa) * (threat + holding + prey) * 0.7;
+  const pa = xs('Panic'); if (pa >= 0 && !target.statuses.has('Routed')) v += fail('LD', sealed(target) ? 0 : pa) * (threat + holding + prey) * 0.7;
   return v;
 }
 /** Pick a target for a unit's Shooting Attack, or null. */

@@ -47,7 +47,7 @@
    "id": "lord-warden",
    "name": "Lord-Warden of the Holds",
    "role": "Warlord",
-   "basePoints": 300,
+   "basePoints": 320,
    "composition": "1 Lord-Warden",
    "models": [
     {
@@ -166,7 +166,7 @@
    "id": "hold-marshal",
    "name": "Hold-Marshal",
    "role": "High Command",
-   "basePoints": 130,
+   "basePoints": 115,
    "composition": "1 Hold-Marshal",
    "models": [
     {
@@ -230,7 +230,7 @@
    "id": "ilse-vantorr",
    "name": "Ilse Vantorr, the Grey Widow",
    "role": "High Command",
-   "basePoints": 165,
+   "basePoints": 150,
    "composition": "1 Ilse Vantorr",
    "models": [
     {
@@ -350,7 +350,7 @@
    "id": "line-captain",
    "name": "Line Captain",
    "role": "Command",
-   "basePoints": 65,
+   "basePoints": 55,
    "composition": "1 Line Captain",
    "models": [
     {
@@ -427,7 +427,7 @@
    "id": "sealwright",
    "name": "Sealwright",
    "role": "Command",
-   "basePoints": 60,
+   "basePoints": 50,
    "composition": "1 Sealwright",
    "models": [
     {
@@ -490,7 +490,7 @@
    "id": "keeper-of-names",
    "name": "Keeper of Names",
    "role": "Command",
-   "basePoints": 65,
+   "basePoints": 60,
    "composition": "1 Keeper of Names",
    "models": [
     {
@@ -768,14 +768,14 @@
    "id": "grenadier-squad",
    "name": "Grenadier Squad",
    "role": "Troops",
-   "basePoints": 90,
+   "basePoints": 60,
    "composition": "9 Grenadiers, 1 Rottmeister",
    "models": [
     {
      "name": "Grenadier",
      "min": 9,
      "max": 19,
-     "costPerExtra": 8,
+     "costPerExtra": 5,
      "profile": {
       "M": 6,
       "WS": 3,
@@ -880,14 +880,14 @@
    "id": "ash-levy",
    "name": "Ash Levy",
    "role": "Troops",
-   "basePoints": 45,
+   "basePoints": 40,
    "composition": "9 Levies, 1 Levy Warden",
    "models": [
     {
      "name": "Levy",
      "min": 9,
      "max": 29,
-     "costPerExtra": 4,
+     "costPerExtra": 3,
      "profile": {
       "M": 6,
       "WS": 3,
@@ -1032,14 +1032,14 @@
    "id": "stormgrenadiers",
    "name": "Stormgrenadiers",
    "role": "Elites",
-   "basePoints": 70,
+   "basePoints": 60,
    "composition": "4 Stormgrenadiers, 1 Sturm-Rottmeister",
    "models": [
     {
      "name": "Stormgrenadier",
      "min": 4,
      "max": 9,
-     "costPerExtra": 14,
+     "costPerExtra": 12,
      "profile": {
       "M": 6,
       "WS": 4,
@@ -1281,14 +1281,14 @@
    "id": "ash-pathfinders",
    "name": "Ash Pathfinders",
    "role": "Recon",
-   "basePoints": 70,
+   "basePoints": 50,
    "composition": "4 Pathfinders, 1 Lead Pathfinder",
    "models": [
     {
      "name": "Pathfinder",
      "min": 4,
      "max": 9,
-     "costPerExtra": 14,
+     "costPerExtra": 10,
      "profile": {
       "M": 7,
       "WS": 3,
@@ -1382,14 +1382,14 @@
    "id": "heavy-weapons-section",
    "name": "Heavy Weapons Section",
    "role": "Support",
-   "basePoints": 75,
+   "basePoints": 50,
    "composition": "4 Grenadiers, 1 Rottmeister",
    "models": [
     {
      "name": "Grenadier",
      "min": 4,
      "max": 9,
-     "costPerExtra": 13,
+     "costPerExtra": 8,
      "profile": {
       "M": 6,
       "WS": 3,
@@ -1514,14 +1514,14 @@
    "id": "hardsuit-lance",
    "name": "Hardsuit Lance",
    "role": "Heavy Assault",
-   "basePoints": 150,
+   "basePoints": 165,
    "composition": "3 Hardsuits",
    "models": [
     {
      "name": "Hardsuit",
      "min": 3,
      "max": 9,
-     "costPerExtra": 50,
+     "costPerExtra": 55,
      "profile": {
       "M": 6,
       "WS": 4,
@@ -1771,21 +1771,21 @@
    "id": "vaulter-hardsuits",
    "name": "Vaulter Hardsuits",
    "role": "Fast Attack",
-   "basePoints": 120,
+   "basePoints": 85,
    "composition": "3 Vaulters",
    "models": [
     {
      "name": "Vaulter",
      "min": 3,
      "max": 9,
-     "costPerExtra": 40,
+     "costPerExtra": 28,
      "profile": {
       "M": 12,
       "WS": 4,
       "BS": 4,
       "S": 4,
       "T": 4,
-      "W": 2,
+      "W": 3,
       "I": 4,
       "A": 2,
       "LD": 8,
@@ -1815,7 +1815,7 @@
       "BS": 4,
       "S": 4,
       "T": 4,
-      "W": 2,
+      "W": 3,
       "I": 4,
       "A": 3,
       "LD": 9,
@@ -1958,7 +1958,7 @@
    "id": "hold-carrier",
    "name": "Hold Carrier",
    "role": "Transport",
-   "basePoints": 50,
+   "basePoints": 45,
    "composition": "1 Hold Carrier",
    "models": [
     {
@@ -1968,7 +1968,7 @@
      "costPerExtra": 0,
      "profile": {
       "M": 12,
-      "BS": 3,
+      "BS": 4,
       "FRONT": 12,
       "SIDE": 11,
       "REAR": 10,
@@ -2026,7 +2026,7 @@
    "id": "iron-crawler",
    "name": "Iron Crawler",
    "role": "Heavy Transport",
-   "basePoints": 170,
+   "basePoints": 160,
    "composition": "1 Iron Crawler",
    "models": [
     {
@@ -2036,7 +2036,7 @@
      "costPerExtra": 0,
      "profile": {
       "M": 10,
-      "BS": 3,
+      "BS": 4,
       "FRONT": 13,
       "SIDE": 13,
       "REAR": 11,
@@ -2112,7 +2112,7 @@
    "id": "warden-battle-tank",
    "name": "Warden Battle Tank",
    "role": "Armour",
-   "basePoints": 140,
+   "basePoints": 110,
    "composition": "1 Warden Battle Tank",
    "models": [
     {
@@ -2122,7 +2122,7 @@
      "costPerExtra": 0,
      "profile": {
       "M": 10,
-      "BS": 3,
+      "BS": 4,
       "FRONT": 13,
       "SIDE": 12,
       "REAR": 10,
@@ -2177,7 +2177,7 @@
    "id": "breaker-assault-gun",
    "name": "Breaker Assault Gun",
    "role": "Armour",
-   "basePoints": 150,
+   "basePoints": 135,
    "composition": "1 Breaker Assault Gun",
    "models": [
     {
@@ -2187,7 +2187,7 @@
      "costPerExtra": 0,
      "profile": {
       "M": 10,
-      "BS": 3,
+      "BS": 4,
       "FRONT": 14,
       "SIDE": 13,
       "REAR": 10,
@@ -2237,7 +2237,7 @@
    "id": "siege-howitzer",
    "name": "Siege Howitzer",
    "role": "Support",
-   "basePoints": 120,
+   "basePoints": 100,
    "composition": "1 Siege Howitzer",
    "models": [
     {
@@ -2247,9 +2247,9 @@
      "costPerExtra": 0,
      "profile": {
       "M": 10,
-      "BS": 3,
+      "BS": 4,
       "FRONT": 12,
-      "SIDE": 11,
+      "SIDE": 12,
       "REAR": 10,
       "HP": 5,
       "CAPACITY": "–"

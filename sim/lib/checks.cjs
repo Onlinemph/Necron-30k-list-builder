@@ -38,9 +38,12 @@ function swornLoyalty(state, unit, key) {
   return null;
 }
 
-/** Highest Fear (X) among enemy models within 12" (CONFIRMED: doesn't stack; Malefic ignores it). */
+/** Sealed Plate (Grauwacht house army): a unit made only of sealed models ignores Fear and Panic modifiers. */
+const sealed = (unit) => { const a = alive(unit); return a.length > 0 && a.every((m) => has(m.rules, 'Sealed Plate')); };
+
+/** Highest Fear (X) among enemy models within 12" (CONFIRMED: doesn't stack; Malefic and Sealed Plate ignore it). */
 function fearOn(state, unit) {
-  if (isMalefic(unit)) return 0;
+  if (isMalefic(unit) || sealed(unit)) return 0;
   let f = 0;
   for (const e of state.units) {
     if (e.side === unit.side || e.destroyed || !e.arrived || e.embarkedIn) continue;
@@ -182,4 +185,4 @@ function canHold(unit) {
   return !has(unit.rules, 'Heedless');
 }
 
-module.exports = { alive, charOf, fearOn, collarState, check, passChance, addStatus, statusCheck, statusImmune, canHold, isMalefic };
+module.exports = { alive, charOf, fearOn, collarState, check, passChance, addStatus, statusCheck, statusImmune, canHold, isMalefic, sealed };

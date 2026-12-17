@@ -500,6 +500,22 @@ function onCharge(state, u, t) {
     opts.push({ name: 'The Choir Answers', unit: t, step: 2, value: p * (hurt + 10),
       apply: () => { if (!check(state, u, 'CL', 0, 'The Choir Answers')) { addStatus(state, u, 'Pinned', 'The Choir Answers'); return 'fail'; } } });
   }
+  // Interlocking Fire (Grauwacht house army): when a unit of Grauwacht infantry is charged, a different Grauwacht unit
+  // with a model within 12" of it, sight of the charger and not Locked in Combat shoots the charger before the Charge
+  // Roll. The target keeps its own Volley. ASSUMPTION: the reacting unit is the one with the most expected damage
+  if (allTrait(t, 'Grauwacht') && alive(t).every((m) => /^Infantry/.test(m.unitType || ''))) {
+    let best = null;
+    for (const r of state.units) {
+      if (r.side !== side || r === t || !canReact(r) || !allTrait(r, 'Grauwacht') || gap(r, t) > 12 || !lineOfSight(state.table, r, u)) continue;
+      const v = planVolley(r, u, state, { snap: core.snapOnly(r), stationary: !r.statuses.size }).expectedPts;
+      if (!best || v > best.v) best = { r, v };
+    }
+    if (best) {
+      const r = best.r;
+      opts.push({ name: 'Interlocking Fire', unit: r, step: 2, value: best.v,
+        apply: () => { shoot(state, r, u, { reaction: true, label: 'fires Interlocking Fire' }); } });
+    }
+  }
   // Twisted Desire (Emperor's Children, Legiones Hereticus): Stupefied, and Feel No Pain (5+) this Assault Phase
   if (allTrait(t, "Emperor's Children") && legions.hereticus(t)) {
     opts.push({ name: 'Twisted Desire', unit: t, step: 2, value: hurt * 0.33 + t.statuses.size * 10, apply: () => { addCondition(state, t, 'Stupefied'); addBuff(t, { fnp: 5 }, 'phase'); } });

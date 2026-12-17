@@ -1905,3 +1905,79 @@ test('Looking ahead leaves no trace: a battle that looks ahead but plays its usu
     assert.deepEqual(both.log.filter((l) => !/looking ahead/.test(l)), plain.log);
   } finally { lookahead.choosePlan = real; }
 });
+
+test('Grauwacht rules: Sealed Plate, The Names Within, Glasberg range, Volley Drill, The Watch Answers, Interlocking Fire, Officer\'s Measure', () => {
+  const { fearOn } = require('../sim/lib/checks.cjs');
+  const { planVolley } = require('../sim/lib/fire.cjs');
+  const { volleyDrill } = require('../sim/lib/shoot.cjs');
+  const { watchAnswers } = require('../sim/lib/battle.cjs');
+  const { GAMBITS } = require('../sim/lib/gambits.cjs');
+  const gren = place(unit('grauwacht', 'grenadier-squad', { arkana: 'Eisental' }, 0), 10, 10);
+  const tac = place(unit('sons-of-horus', 'tactical-squad', {}, 1), 14, 10);
+  const levy = place(unit('grauwacht', 'ash-levy', { arkana: 'Eisental' }, 0), 10, 20);
+  // Sealed Plate: no Fear, and Poisoned rolls a normal Wound Test
+  for (const m of tac.models) m.rules = [...m.rules, 'Fear (2)'];
+  assert.equal(fearOn({ units: [gren, tac] }, gren), 0);
+  const poison = { attacks: 10, S: 1, AP: 5, D: 1, hitNeed: 2, rules: ['Poisoned (2+)'], melee: true };
+  const plain = Object.assign({}, poison, { rules: [] });
+  assert.equal(expectedGroup(poison, gren), expectedGroup(plain, gren));
+  assert.ok(expectedGroup(poison, tac) > 3 * expectedGroup(plain, tac));
+  // The Names Within: Feel No Pain (6+) for the unit the Keeper is in
+  const keeper = unit('grauwacht', 'keeper-of-names', { arkana: 'Eisental' }, 0);
+  const bolt = { attacks: 10, S: 4, AP: 5, D: 1, hitNeed: 3, rules: [], melee: false, from: { x: 0, y: 0 } };
+  const bare = expectedGroup(bolt, gren);
+  gren.models.push(keeper.models[0]);
+  assert.ok(Math.abs(expectedGroup(bolt, gren) / bare - 5 / 6) < 0.02);
+  gren.models.pop();
+  // Glasberg: Mag weapons other than Pistols reach 6" further
+  const glas = place(unit('grauwacht', 'grenadier-squad', { arkana: 'Glasberg' }, 0), 0, 0);
+  const at = (u) => { u.x = 0; u.y = 0; tac.x = u.r + tac.r + 33; tac.y = 0; return planVolley(u, tac, { table: { pieces: [] } }, { losOK: true }).picks.length; };
+  assert.equal(at(gren), 0);
+  assert.ok(at(glas) > 0);
+  // Volley Drill: own Shooting Phase, Stationary, not as a reaction; Ilse Vantorr covers units that moved without Rushing
+  const st = { units: [gren, tac, levy], phase: 'shooting', active: 0 };
+  assert.equal(volleyDrill(st, gren, true, {}), true);
+  assert.equal(volleyDrill(st, gren, true, { reaction: true }), false);
+  assert.equal(volleyDrill(st, gren, false, {}), false);
+  assert.equal(volleyDrill(st, levy, true, {}), false, 'the Levy have no drill');
+  const ilse = place(unit('grauwacht', 'ilse-vantorr', {}, 0), gren.x + gren.r + 6, gren.y);
+  st.units.push(ilse);
+  assert.equal(volleyDrill(st, gren, false, {}), true);
+  gren.turn.rushed = true;
+  assert.equal(volleyDrill(st, gren, false, {}), false);
+  // The Watch Answers: +1 Reaction Point with a Grauwacht Warlord or High Command and a Grauwacht army
+  const marshal = Object.assign(unit('grauwacht', 'hold-marshal', { arkana: 'Eisental' }, 0), { role: 'High Command' });
+  const w = { armies: [{ faction: 'grauwacht' }, { faction: 'sons-of-horus' }], units: [gren, marshal, tac] };
+  assert.equal(watchAnswers(w, 0), 1);
+  assert.equal(watchAnswers(w, 1), 0);
+  assert.equal(watchAnswers(Object.assign({}, w, { units: [gren, tac] }), 0), 0);
+  // the Advanced Reaction and the gambit are in the army's sets
+  const rs = { units: [gren, tac] };
+  reactions.setup(rs);
+  assert.ok(rs.reactionSet[0].has('Interlocking Fire') && !rs.reactionSet[1].has('Interlocking Fire'));
+  const om = GAMBITS.find((g) => g.name === "Officer's Measure");
+  assert.ok(om.can(marshal.models[0]) && !om.can(gren.models[0]) && !om.can(tac.models[0]));
+  assert.deepEqual(om.make(), { focus: 1, crit: 6 });
+});
+
+test('Interlocking Fire: another Grauwacht unit within 12" shoots the charger before the Charge Roll', () => {
+  const gren = place(unit('grauwacht', 'grenadier-squad', { arkana: 'Eisental' }, 1), 30, 30);
+  const fire = place(unit('grauwacht', 'fire-lance', { arkana: 'Eisental' }, 1), 30 + gren.r + 6, 30);
+  const tac = place(unit('sons-of-horus', 'tactical-squad', {}, 0), 30 - gren.r - 8, 30);
+  const st = shootState(createDice(4), [gren, fire, tac], { reactionsLeft: [3, 3], round: 2, active: 0, phase: 'assault', mission: { primary: 'destroy' }, armies: [{ name: 'A' }, { name: 'B' }], cache: { shoot: new Map(), melee: new Map() } });
+  reactions.setup(st);
+  const pick = reactions.onCharge(st, tac, gren);
+  assert.ok(pick && pick.name === 'Interlocking Fire' && pick.unit === fire && pick.step === 2);
+  // out of 12" of the target, no
+  fire.x = 30 + gren.r + 20;
+  fire.reacted = false; st.reactionsLeft = [3, 3];
+  const again = reactions.onCharge(st, tac, gren);
+  assert.ok(!again || again.name !== 'Interlocking Fire');
+});
+
+test('the Grauwacht list loads and plays', () => {
+  const list = require(path.join(LISTS, 'grauwacht.json'));
+  const r = runBattle(path.join(LISTS, 'grauwacht.json'), path.join(LISTS, 'strong', 'imperial-fists.json'), { seed: 2, mission: 'crucial-supplies' });
+  assert.ok(r.vp[0] + r.vp[1] > 0);
+  assert.equal(r.units[0].length, list.detachments.flatMap((d) => d.slots).filter((s) => s.unit).length);
+});

@@ -20,8 +20,14 @@ const drakenscale = (victim, g) => has(victim.rules, 'Drakenscale Armour') && (g
  */
 function poisonedX(rules, target) {
   const x = xOf(rules, 'Poisoned');
+  // Sealed Plate (Grauwacht house army): Poisoned never wounds automatically; the Wound Test is rolled as normal
+  const live = target.models.filter((m) => m.wounds > 0);
+  if (x != null && live.length && live.every((m) => has(m.rules, 'Sealed Plate'))) return null;
   return x != null && x < 6 && target.models.some((m) => m.wounds > 0 && /Walker|Automata|Artificia/.test(m.unitType || '')) ? 6 : x;
 }
+
+/** The Names Within (Keeper of Names, Grauwacht house army): while he is part of a unit, it has Feel No Pain (6+). */
+const namesWithin = (target) => (target.models.some((m) => m.wounds > 0 && has(m.rules, 'The Names Within')) ? 6 : 7);
 
 /** Which model in the target takes the next wound: the defender's choice, or the attacker's for a Precision hit. */
 function pickModel(target, precision) {
@@ -222,7 +228,7 @@ function resolveGroup(g, target, ctx) {
         if (ctx.coverSave && !g.melee) best = Math.min(best, ctx.coverSave);
         if (best <= 6 && dice.d6() >= best) continue;
         // ---- damage mitigation: Feel No Pain, Shrouded against shooting ----
-        const fnp = Math.min(xOf(victim.rules, 'Feel No Pain') || 7, target.buff?.fnp || 7, has(victim.rules, 'The Blood is Forever') ? ctx.outnumberFnp || 7 : 7, psychic ? xOf(victim.rules, 'Adamantium Will') || 7 : 7, has(victim.rules, 'Worm Gestalt') && !(g.weaponTraits || []).includes('Flame') && !has(rules, 'Aflame') ? 5 : 7,
+        const fnp = Math.min(xOf(victim.rules, 'Feel No Pain') || 7, target.buff?.fnp || 7, namesWithin(target), has(victim.rules, 'The Blood is Forever') ? ctx.outnumberFnp || 7 : 7, psychic ? xOf(victim.rules, 'Adamantium Will') || 7 : 7, has(victim.rules, 'Worm Gestalt') && !(g.weaponTraits || []).includes('Flame') && !has(rules, 'Aflame') ? 5 : 7,
           !g.melee ? bloodCrow(g, (ctx.noShrouded ? 7 : Math.min(xOf(victim.rules, 'Shrouded') || 7, ctx.shrouded || 7, target.buff?.shrouded || 7))) : 7);
         if (fnp <= 6 && dice.d6() >= fnp) continue;
       }
@@ -371,7 +377,7 @@ function expectedGroup(g, target, ctx = {}) {
     if (ctx.coverSave && !g.melee) sv = Math.min(sv, ctx.coverSave);
     e += (1 / 6) * (sv <= 6 ? (sv - 1) / 6 : 1);
   }
-  const fnp = Math.min(xOf(t.rules, 'Feel No Pain') || 7, target.buff?.fnp || 7, has(t.rules, 'Worm Gestalt') ? 5 : 7, !g.melee ? bloodCrow(g, Math.min(xOf(t.rules, 'Shrouded') || 7, target.buff?.shrouded || 7)) : 7);
+  const fnp = Math.min(xOf(t.rules, 'Feel No Pain') || 7, target.buff?.fnp || 7, namesWithin(target), has(t.rules, 'Worm Gestalt') ? 5 : 7, !g.melee ? bloodCrow(g, Math.min(xOf(t.rules, 'Shrouded') || 7, target.buff?.shrouded || 7)) : 7);
   const ew = Math.max(xOf(t.rules, 'Eternal Warrior') || 0, target.buff?.ew || 0);
   const drake = drakenscale(t, g);
   const dmg = (x) => (drake ? 1 : Math.min(num(t.p.W, 1), ew ? Math.max(1, x - ew) : x));

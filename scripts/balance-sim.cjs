@@ -25,8 +25,9 @@ const OUT = flag('--out', null);
 const RANK = args.includes('--rank') && !!args.splice(args.indexOf('--rank'), 1);
 const load = (f) => { const window = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'js', f), 'utf8'), { window }); return window; };
 const common = load('data-common.js').ARMY_COMMON;
-const index = load('armies.js').ARMY_INDEX.filter((a) => !/\(fan codexes\)$/.test(a.group));
-const armies = args.length ? index.filter((a) => args.includes(a.id)) : index;
+// fan codexes have no Legacy rules, so they're left out unless named (for --rank)
+const all = load('armies.js').ARMY_INDEX;
+const armies = args.length ? all.filter((a) => args.includes(a.id)) : all.filter((a) => !/\(fan codexes\)$/.test(a.group));
 
 // ---------- dice ----------
 let seed = 12345;

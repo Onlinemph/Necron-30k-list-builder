@@ -104,6 +104,8 @@ const GAMBITS = [
       },
     }),
   },
+  // Grauwacht (data-grauwacht.js): +1 Focus and Critical Hit (6+) for a Command or Champion model
+  { name: "Officer's Measure", can: (m) => traitOf(m, 'Grauwacht') && /Command|Champion/.test(m.unitType || ''), make: () => ({ focus: 1, crit: 6 }) },
   // character gambits with plain number effects (data/bsdata/common.json)
   { name: 'Biological Overload', can: (m) => has(m.rules, 'Biological Overload'), make: () => ({ focus: 3, attacks: 3 }) },
   { name: 'Tempered by War', can: (m) => has(m.rules, 'Tempered by War'), make: () => ({ toughSet: 8 }) },

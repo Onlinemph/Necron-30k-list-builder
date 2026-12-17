@@ -311,6 +311,17 @@ function deploy(state, side) {
   state.log(`${state.armies[side].name} deploys: ${placedNow.map((u) => `${u.name}${u.passengers.length ? ` (carrying ${u.passengers.map((p) => p.name).join(', ')})` : ''}`).join(', ')}${units.some((u) => u.reserve) ? `; in Reserves: ${units.filter((u) => u.reserve).map((u) => `${u.name} (${u.reserve})`).join(', ')}` : ''}`);
 }
 
+/**
+ * The Watch Answers (Grauwacht house army): +1 Reaction Point while the Primary Detachment is Grauwacht and a Grauwacht
+ * model fills its Warlord or High Command slot. A slot filled at list building, so it holds after the model falls.
+ * ASSUMPTION: the sim doesn't record which detachment a unit came from, so any Warlord or High Command unit counts.
+ * (The Rangdan army's Additional Reaction Point is the same rule and isn't modelled yet.)
+ */
+function watchAnswers(state, side) {
+  if (state.armies[side].faction !== 'grauwacht') return 0;
+  return state.units.some((u) => u.side === side && /^(Warlord|High Command)$/.test(u.role || '') && (u.traits || []).includes('Grauwacht')) ? 1 : 0;
+}
+
 // ---------- a Player Turn ----------
 function playerTurn(state, side) {
   state.active = side;
@@ -321,7 +332,7 @@ function playerTurn(state, side) {
   for (const u of state.units) { u.turn = {}; u.reacted = false; u.swiftOn = u.side === side; if (u.infiltrated && state.round === 1) u.turn.noCharge = true; }
   state.umFlex = [false, false];
   const master = state.units.some((u) => u.side === 1 - side && !u.destroyed && (u.traits || []).includes('Master of the Legion'));
-  state.reactionsLeft[1 - side] = core.reactionAllotment(state.armies[1 - side].pointsLimit, master);
+  state.reactionsLeft[1 - side] = core.reactionAllotment(state.armies[1 - side].pointsLimit, master) + watchAnswers(state, 1 - side);
   // ---- Start Phase ----
   state.phase = 'start';
   startPhase(state, side);
@@ -531,4 +542,4 @@ function finish(state, lines) {
   return { winner, vp: state.vp, pointsKilled, units, vpLog: state.vpLog, reactions: state.reactionCount, powers: state.powerCount, log: lines };
 }
 
-module.exports = { runBattle, shrink };
+module.exports = { runBattle, shrink, watchAnswers };

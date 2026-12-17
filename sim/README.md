@@ -226,7 +226,13 @@ Support Unit, Expendable, Infiltrate, Deep Strike, Outflank, Firestorm, Skyfire,
 Prey Instinct, Neural Collars (automatic Leadership and Cool passes within 12" of a Rangda model, 18" for Iron
 Chain or Collared Legion; Leadership and Cool 5 and no reactions out of reach), Collar-master (overloading a
 collared unit in combat), Horror of the Taken, Worm Gestalt, Carrion Feast, the Medusa Shroud, and the war-moons
-(Burning Sky's +6" range and Long Hunt's forced charge; the builder applies their profile changes).
+(Burning Sky's +6" range and Long Hunt's forced charge; the builder applies their profile changes), and the Grauwacht
+army rules: Sealed Plate (no Fear, no Panic modifier, no automatic wounds from Poisoned), Volley Drill (+1 to hit for
+Mag Fire Groups of five or more dice in the unit's own Shooting Phase after staying Stationary), Every Name Answered
+(Ilse Vantorr: within 12" of her a drilled unit that moved without Rushing counts as Stationary for it), The Names
+Within (Feel No Pain (6+) for the unit the Keeper of Names is in), The Watch Answers (+1 Reaction Point with a
+Grauwacht Warlord or High Command) and Glasberg's +6" for Mag weapons other than Pistols; the builder applies the
+other Holds' changes.
 Profiles, rules and wargear come from the builder's own engine, so Legion rules, war-moons and wargear options
 apply exactly as they do in the app.
 
@@ -347,7 +353,8 @@ Each enemy Player Turn a side has a Reaction Allotment, and each unit reacts at 
 trigger the AI prices each reaction it could make in expected points and makes the best one if it's worth a point
 of the allotment (the bar rises as the allotment runs low, and before the Assault Phase the last point is kept
 when enemy assault units could charge). The allotment is 1, +1 above 1500 points or +2 above 3500, +1 for a
-Master of the Legion, +1 while Horus lives (Master of War). A unit locked in combat, Stunned or Routed can't react. Return Fire is a full Shooting
+Master of the Legion, +1 while Horus lives (Master of War), +1 for a Grauwacht army with a Grauwacht Warlord or High
+Command (The Watch Answers; the Rangdan army's matching Additional Reaction Point isn't simulated yet). A unit locked in combat, Stunned or Routed can't react. Return Fire is a full Shooting
 Attack made before casualties are removed; Overwatch is a full Shooting Attack in place of the target's Volley. A
 vehicle makes either with its Defensive weapons only, as it does Intercept (INFERRED: Locus Strike and Automated Fire
 Protocols only make sense if so), and Heavy and Ordnance weapons count the reacting unit's own last Movement Phase.
@@ -358,7 +365,7 @@ Simulated reactions:
 | An enemy ends a move | Reposition, Chasing the Wind (White Scars), The Hunt Closes (Rangdan), Bastion of Fire (Imperial Fists) |
 | An enemy arrives from Reserves | Intercept, Moonfall (Rangdan) |
 | A Shooting Attack | Return Fire, Smokescreen, Shieldwall!, Take Cover, Living Shields (Rangdan), Bitter Fury (Iron Warriors), Bestial Savagery (Space Wolves), Barbaran Endurance (Death Guard), Brutal Tide (World Eaters), Retribution Strike (Ultramarines), Shadow Veil (Raven Guard), Wrath of Angels (Blood Angels), Glorious Martyrdom (Word Bearers), Smoke and Mirrors (Alpha Legion) |
-| A charge | Overwatch, The Choir Answers (Rangdan), Twisted Desire and Perfect Counter (Emperor's Children), Spite of the Gorgon (Iron Hands), Selfless Burden (Salamanders), Shieldwall!, Evade, Better Part of Valour (Night Lords), Furious Charge (World Eaters) |
+| A charge | Overwatch, The Choir Answers (Rangdan), Interlocking Fire (Grauwacht: another unit within 12" of the target shoots the charger), Twisted Desire and Perfect Counter (Emperor's Children), Spite of the Gorgon (Iron Hands), Selfless Burden (Salamanders), Shieldwall!, Evade, Better Part of Valour (Night Lords), Furious Charge (World Eaters) |
 | The end of a combat | Vengeance of the First Legion (Dark Angels) |
 | A challenge | Heroic Intervention, Warrior Pride (Sons of Horus) |
 | An enemy vehicle drives through | Death or Glory |
@@ -425,7 +432,8 @@ Duellists take no wounds in the Fight Sub-Phase that follows. A duellist that pi
 in the Glory Step with no Glory for either side.
 
 Gambits: the nine core ones (Seize the Initiative, Flurry of Blows, Test the Foe, Guard Up, Taunt and Bait,
-Grandstand, Feint and Riposte, Withdraw, Finishing Blow), the Rangdan three (Throat-Hunter, Hunter's Stare, Feast of Memories) and character
+Grandstand, Feint and Riposte, Withdraw, Finishing Blow), the Rangdan three (Throat-Hunter, Hunter's Stare, Feast of Memories), the Grauwacht Officer's Measure (+1 Focus,
+Critical Hit (6+)) and character
 gambits with plain number effects.
 
 Each Legion's own gambit is played too (CONFIRMED, from the army data): I Am Alpharius, Thrall of the Red Thirst,
@@ -735,5 +743,5 @@ Reactions made in answer to a reaction (a Return Fire against an Overwatch, say)
 | `tournament.cjs` | round robin between many lists, in parallel workers |
 | `tune.cjs` | a changed AI against the current one, in paired battles |
 | `report.cjs` | standings, ratings and unit efficiency from a tournament |
-| `lists/` | sample lists: two Rangdan (`rangdan.json`, the original mixed list, and `rangdan-iron-wall.json`), Sons of Horus at 2585 and 3000 points, an Ork Weirdboy mob |
+| `lists/` | sample lists: two Rangdan (`rangdan.json`, the original mixed list, and `rangdan-iron-wall.json`), the Grauwacht Grey Line (`grauwacht.json`), Sons of Horus at 2585 and 3000 points, an Ork Weirdboy mob |
 | `lists/legions/`, `lists/strong/` | a generic list and a strength list per Legion, and the scripts that make them; `lists/builder.cjs` is shared |

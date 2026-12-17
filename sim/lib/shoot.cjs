@@ -8,7 +8,7 @@ const { num, xOf, argOf, has } = require('./rules.cjs');
 const { resolveGroup, rangedGroup, modelsUnder, SCATTER_HIT } = require('./attack.cjs');
 const { planVolley, valuePerWound, steady, STEADY } = require('./fire.cjs');
 const { gap, inCover } = require('./table.cjs');
-const { alive, addStatus, check, passChance } = require('./checks.cjs');
+const { alive, addStatus, check, passChance, sealed } = require('./checks.cjs');
 const core = require('./core.cjs');
 const psychic = require('./psychic.cjs');
 const legions = require('./legions.cjs');
@@ -33,6 +33,22 @@ function cameleoline(target, range) {
   if (range == null || range < 12 || !alive(target).some((m) => (m.items || []).some((i) => /^Cameleoline/i.test(i)))) return null;
   const now = Math.min(7, target.buff?.shrouded || 7, ...alive(target).map((m) => xOf(m.rules, 'Shrouded') || 7));
   return now <= 6 ? Math.max(4, now - 1) : 5;
+}
+
+/**
+ * Volley Drill (Grauwacht house army): in its own Shooting Phase, a unit made only of models with the rule that stayed
+ * Stationary gets +1 to hit with Fire Groups of five or more dice whose weapons have the Mag trait. Every Name
+ * Answered (Ilse Vantorr): within 12" of her, a drilled unit that moved without Rushing counts as Stationary for it.
+ * A unit with a Tactical Status never counts as Stationary, so it gets neither (ASSUMPTION, as for Stationary).
+ */
+function volleyDrill(state, shooter, stationary, opts) {
+  if (opts.reaction || state.phase !== 'shooting' || shooter.side !== state.active || shooter.statuses.size) return false;
+  const a = alive(shooter);
+  if (!a.length || !a.every((m) => has(m.rules, 'Volley Drill'))) return false;
+  if (stationary) return true;
+  if (shooter.turn?.rushed) return false;
+  return state.units.some((u) => u.side === shooter.side && !u.destroyed && u.arrived && !u.embarkedIn
+    && alive(u).some((m) => has(m.rules, 'Every Name Answered')) && (u === shooter || gap(u, shooter) <= 12));
 }
 
 /**
@@ -94,9 +110,11 @@ function shootingAttack(state, shooter, target, opts = {}) {
   const parts = [];
   // Fire Discipline (Imperial Fists): +1 to hit for Bolt or Auto Fire Groups of more than five dice
   const fireDiscipline = legions.is(shooter, 'Imperial Fists');
+  const drill = volleyDrill(state, shooter, stationary, opts);
   for (const [name, picks] of groups) {
-    const groupDice = fireDiscipline ? picks.reduce((t, p) => t + rangedGroup(p.model, p.weapon, target, { stationary, snap }).attacks, 0) : 0;
-    const disciplined = fireDiscipline && groupDice > 5 && (picks[0].weapon.traits || []).some((t) => /^(Bolt|Auto)$/.test(t));
+    const groupDice = fireDiscipline || drill ? picks.reduce((t, p) => t + rangedGroup(p.model, p.weapon, target, { stationary, snap }).attacks, 0) : 0;
+    const traits = picks[0].weapon.traits || [];
+    const disciplined = (fireDiscipline && groupDice > 5 && traits.some((t) => /^(Bolt|Auto)$/.test(t))) || (drill && groupDice >= 5 && traits.includes('Mag'));
     let hits = 0, wounds = 0, dmg = 0, k = 0, unsaved = 0;
     // the Fire Group's missed Blast attacks, for its one Scatter Roll
     const missed = { n: 0, g: null, w: null, martyr: null };
@@ -130,7 +148,7 @@ function shootingAttack(state, shooter, target, opts = {}) {
       if (onTarget && alive(target).length) absorb(resolveGroup(autoHits(missed.g, onTarget), target, missed.martyr ? Object.assign({}, ctx, { martyr: missed.martyr }) : ctx), missed.w, missed.martyr);
     }
     damage += dmg; kills += k;
-    if (hits) parts.push(`${name}: ${hits} hits, ${unsaved} unsaved, ${k} killed`);
+    if (hits) parts.push(`${name}${disciplined && drill ? ' (Volley Drill)' : ''}: ${hits} hits, ${unsaved} unsaved, ${k} killed`);
     /** What one resolved group adds to the attack: damage, Step 11 statuses and the Morale Sub-Phase's checks. */
     function absorb(r, w, martyr) {
       hits += r.hits; wounds += r.wounds; dmg += r.damage; k += r.kills; unsaved += r.unsaved;
@@ -348,10 +366,11 @@ function moraleSubPhase(state) {
     const key = status === 'Routed' ? 'LD' : 'CL';
     const heavy = key === 'CL' && alive(u).every((m) => /Heavy/.test(m.unitType)) ? 1 : 0;
     // The Bitter End (Iron Warriors): the weapon rule's penalty is ignored
-    const x = legions.is(u, 'Iron Warriors') && p.type !== 'Casualties' ? 0 : p.x;
+    // Sealed Plate (Grauwacht): Panic (X) applies no modifier
+    const x = (legions.is(u, 'Iron Warriors') && p.type !== 'Casualties') || (p.type === 'Panic' && sealed(u)) ? 0 : p.x;
     const pass = check(state, u, key, x - heavy, `${p.type === 'Casualties' ? 'Panic Check for casualties' : `${p.type} (${p.x})`}`);
     if (!pass) addStatus(state, u, status, p.type === 'Casualties' ? 'heavy casualties' : p.type);
   }
 }
 
-module.exports = { shootingAttack, moraleSubPhase, vehicleDamage, preyCrit, forceCheck, perils };
+module.exports = { shootingAttack, moraleSubPhase, vehicleDamage, preyCrit, forceCheck, perils, volleyDrill };

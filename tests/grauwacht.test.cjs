@@ -12,6 +12,8 @@ const army = (dets) => ({ pointsLimit: 3000, sequelae: [], config: {}, detachmen
 const unit = (id) => data.units.find((u) => u.id === id);
 const eff = (id, h) => E.effectiveModels(sel(id, h));
 const ids = (det, role) => E.unitsForSlot(det.slots.find((s) => s.role === role), det).map((u) => u.id).sort();
+const base = (id) => unit(id).basePoints;
+const extra = (id) => unit(id).models[0].costPerExtra;
 
 test('Hold is the per-unit choice, each with a Tactica and a Cost; Ilse Vantorr is locked to Aschfeld', () => {
   assert.equal(data.meta.name, 'Grauwacht');
@@ -92,7 +94,7 @@ test('Grenadiers: one special weapon per five, Hold colours add Leadership, and 
   g.options.special = { 'Plasma gun': 2, 'Rail rifle': 2 };
   g.options.colours = 'Hold colours';
   g.options['rott-melee'] = 'Power fist';
-  assert.equal(E.unitPoints(g), 90 + 10 * 8 + 4 * 10 + 10 + 10);
+  assert.equal(E.unitPoints(g), base('grenadier-squad') + 10 * extra('grenadier-squad') + 4 * 10 + 10 + 10);
   assert.deepEqual(errs(g), []);
   const groups = E.effectiveModels(g);
   assert.ok(groups.filter((x) => x.name === 'Grenadier').every((x) => x.profile.LD === 8));
@@ -105,26 +107,26 @@ test('hardsuits: claws swap for guns, one Lance-Pilot, and the Fire Lance can ta
   h.counts = { Hardsuit: 5 };
   h.options.pilot = 1;
   h.options.arm = { 'Rotary mag-cannon': 2 };
-  assert.equal(E.unitPoints(h), 150 + 2 * 50 + 10 + 2 * 5);
+  assert.equal(E.unitPoints(h), base('hardsuit-lance') + 2 * extra('hardsuit-lance') + 10 + 2 * 5);
   const groups = E.effectiveModels(h);
   assert.equal(groups.find((x) => x.name === 'Lance-Pilot').count, 1);
   assert.ok(groups.some((x) => x.items.includes('Rotary mag-cannon') && !x.items.includes('Hydraulic claw')));
   const f = sel('fire-lance');
   f.options.arm = { 'Rail cannon': 3 };
-  assert.equal(E.unitPoints(f), 150 + 45);
+  assert.equal(E.unitPoints(f), base('fire-lance') + 45);
 });
 
 test('vehicles: sponson and hull swaps cost what they say, and the Iron Crawler carries a full hardsuit lance', () => {
   const c = sel('iron-crawler');
   c.options.sponsons = 'Two Sponson Mounted Rail cannons';
-  assert.equal(E.unitPoints(c), 170 + 30);
+  assert.equal(E.unitPoints(c), base('iron-crawler') + 30);
   assert.ok(E.effectiveModels(c)[0].items.includes('Two Sponson Mounted Rail cannons'));
   assert.ok(!E.effectiveModels(c)[0].items.some((i) => /Mag-repeaters/.test(i)));
   assert.equal(unit('iron-crawler').models[0].profile.CAPACITY, 22, 'seven Bulky (3) hardsuits, or a Lance and its officer');
   const t = sel('warden-battle-tank');
   t.options.hull = 'Hull (Front) Mounted Rail cannon';
   t.options.sponsons = 'Two Sponson Mounted Mag-repeaters';
-  assert.equal(E.unitPoints(t), 140 + 15 + 15);
+  assert.equal(E.unitPoints(t), base('warden-battle-tank') + 15 + 15);
 });
 
 test('detachments take the right units', () => {
@@ -204,4 +206,32 @@ test('a legal 3,000 point list builds without errors', () => {
 test('no weapon carries Breaching on top of AP 2, where it would do nothing', () => {
   for (const w of [...data.weapons.ranged, ...data.weapons.melee].flatMap((x) => (x.modes ? x.modes : [x])))
     if (w.AP === 2) assert.ok(!w.specialRules.some((r) => /^Breaching/.test(r)), w.name);
+});
+
+test('the Primary Detachment can mix Holds; each Auxiliary and Apex Detachment comes from one', () => {
+  const primary = E.makeDetachment('primary', 'Crusade Primary Detachment', [{ role: 'High Command' }, { role: 'Command' }, { role: 'Troops' }, { role: 'Troops' }]);
+  primary.slots[0].unit = sel('hold-marshal', 'Glasberg');
+  primary.slots[1].unit = sel('line-captain', 'Eisental');
+  primary.slots[2].unit = sel('grenadier-squad', 'Aschfeld');
+  primary.slots[3].unit = sel('grenadier-squad', 'Sturmhof');
+  const col = E.detachmentFromDef('armoured-column');
+  col.slots.find((s) => s.role === 'Armour').unit = sel('warden-battle-tank', 'Eisental');
+  const a = army([primary, col]);
+  assert.ok(!E.armyIssues(a).some((i) => /share one Hold/.test(i.msg)));
+  col.slots.find((s) => s.role === 'Support').unit = sel('siege-howitzer', 'Glasberg');
+  assert.ok(E.armyIssues(a).some((i) => /Armoured Column: every unit must share one Hold/.test(i.msg)));
+});
+
+test('the sim list is legal and close to 3,000 points', () => {
+  const list = require('../sim/lists/grauwacht.json');
+  const dets = list.detachments.map((d) => {
+    const det = d.kind === 'primary' ? E.makeDetachment('primary', d.name, d.slots.map((s) => ({ role: s.role, prime: !!s.prime })))
+      : d.kind === 'warlord' ? E.makeDetachment('warlord', d.name, d.slots.map((s) => ({ role: s.role }))) : E.detachmentFromDef(d.defId);
+    d.slots.forEach((s, i) => { if (s.unit) det.slots[i].unit = Object.assign(E.newSelection(s.unit.unitId), s.unit, { options: s.unit.options || {} }); });
+    return det;
+  });
+  const a = { pointsLimit: 3000, sequelae: [], config: {}, detachments: dets };
+  assert.deepEqual(E.armyIssues(a).filter((i) => i.level === 'error').map((i) => i.msg), []);
+  const pts = dets.flatMap((d) => d.slots).filter((s) => s.unit).reduce((t, s) => t + E.unitPoints(s.unit, s), 0);
+  assert.ok(pts > 2900 && pts <= 3000, `${pts} points`);
 });
