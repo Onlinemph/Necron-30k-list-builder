@@ -1,0 +1,21 @@
+{
+ "specialRules": [
+  {
+   "name": "Imperial Warrant",
+   "page": 47,
+   "text": "Lets a Rogue Trader Detachment take units from other Factions. Each Rogue Trader Scion in the army brings one Warrant and each Rogue Trader Primus brings two, chosen from the three below.\n\nWarrant of the Legiones Astartes: name one Legion. The army's Rogue Trader Detachment may fill its Command slots with that Legion's Command units, and each one unlocks an Auxiliary Detachment as normal that only that Legion's units may fill. This Warrant may be taken more than once, naming a different Legion each time.\n\nWarrant of the Imperialis Auxilia: the same, with Command units from the Solar Auxilia and Imperialis Militia army lists. Each unlocks an Auxiliary Detachment filled from its own army list.\n\nWarrant of the Mechanicum: the same, with Command units from the Mechanicum Taghmata and Skitarii Conclaves army lists. Each unlocks an Auxiliary Detachment filled from its own army list.\n\nEach Rogue Trader Scion also allows one Auxiliary Detachment, and the Rogue Trader Primus one Auxiliary or Apex Detachment. Those detachments may only hold units with the Rogue Trader Trait or units from the army lists named by that Rogue Trader's own Warrants."
+  },
+  {
+   "name": "Welcome in Every Court",
+   "page": null,
+   "text": "A model with the Rogue Trader Trait may join a unit whose models have other Faction Traits without the usual penalties for mixing Factions (Age of Darkness rulebook, p.181), and may embark on any friendly Transport whatever that Transport's Faction Trait."
+  }
+ ],
+ "traits": [
+  {
+   "name": "Rogue Trader",
+   "page": null,
+   "text": "Faction Trait of the Rogue Trader Lineage army list. These units aren't tied to a side: each takes the Loyalist or Traitor Trait of the army it joins."
+  }
+ ]
+}

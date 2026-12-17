@@ -1,0 +1,2241 @@
+{
+ "meta": {
+  "id": "rogue-traders",
+  "name": "Rogue Traders",
+  "source": "Rogue Trader Lineage Army List (Horus Heresy 3rd edition)",
+  "version": "printed list",
+  "date": "December 2026",
+  "choice": {
+   "label": "",
+   "options": []
+  },
+  "shared": "bsdata",
+  "faction": "Rogue Traders"
+ },
+ "units": [
+  {
+   "id": "rogue-trader-primus",
+   "name": "Rogue Trader Primus",
+   "role": "High Command",
+   "page": null,
+   "limit": null,
+   "unique": false,
+   "basePoints": 80,
+   "composition": "1 Rogue Trader Primus",
+   "models": [
+    {
+     "name": "Rogue Trader Primus",
+     "min": 1,
+     "max": 1,
+     "costPerExtra": 0,
+     "profile": {
+      "M": 6,
+      "WS": 5,
+      "BS": 5,
+      "S": 3,
+      "T": 3,
+      "W": 4,
+      "I": 4,
+      "A": 4,
+      "LD": 10,
+      "CL": 8,
+      "WP": 8,
+      "IN": 8,
+      "SAV": "3+",
+      "INV": "4+"
+     },
+     "wargear": [
+      "Laspistol",
+      "Charnabal sabre",
+      "Frag grenades",
+      "Krak grenades"
+     ],
+     "unitType": "Infantry (Command)",
+     "specialRules": []
+    }
+   ],
+   "traits": [
+    "Rogue Trader"
+   ],
+   "specialRules": [
+    "Imperial Warrant"
+   ],
+   "unitRules": [],
+   "options": [
+    {
+     "id": "swap-laspistol",
+     "text": "Exchange the laspistol for one item from the Rogue Trader Weapons or Rare Rogue Trader Weapons list.",
+     "kind": "one",
+     "model": "Rogue Trader Primus",
+     "replaces": [
+      "Laspistol"
+     ],
+     "choices": [
+      {
+       "list": "rt-weapons"
+      },
+      {
+       "list": "rt-rare-weapons"
+      }
+     ],
+     "max": null,
+     "requires": null,
+     "excludes": [
+      "swap-sabre",
+      "swap-both"
+     ],
+     "required": null
+    },
+    {
+     "id": "swap-sabre",
+     "text": "Exchange the charnabal sabre for one item from the Rogue Trader Weapons or Rare Rogue Trader Weapons list.",
+     "kind": "one",
+     "model": "Rogue Trader Primus",
+     "replaces": [
+      "Charnabal sabre"
+     ],
+     "choices": [
+      {
+       "list": "rt-weapons"
+      },
+      {
+       "list": "rt-rare-weapons"
+      }
+     ],
+     "max": null,
+     "requires": null,
+     "excludes": [
+      "swap-laspistol",
+      "swap-both"
+     ],
+     "required": null
+    },
+    {
+     "id": "swap-both",
+     "text": "Exchange both the laspistol and the charnabal sabre for one item from the Rogue Trader Weapons or Rare Rogue Trader Weapons list.",
+     "kind": "one",
+     "model": "Rogue Trader Primus",
+     "replaces": [
+      "Laspistol",
+      "Charnabal sabre"
+     ],
+     "choices": [
+      {
+       "list": "rt-weapons"
+      },
+      {
+       "list": "rt-rare-weapons"
+      }
+     ],
+     "max": null,
+     "requires": null,
+     "excludes": [
+      "swap-laspistol",
+      "swap-sabre"
+     ],
+     "required": null
+    },
+    {
+     "id": "extras",
+     "text": "Take any number of items from the Rogue Trader Wargear and Special Rogue Trader Weapons lists.",
+     "kind": "any",
+     "model": "Rogue Trader Primus",
+     "replaces": [],
+     "choices": [
+      {
+       "list": "rt-wargear"
+      },
+      {
+       "list": "rt-special-weapons"
+      }
+     ],
+     "max": null,
+     "requires": null,
+     "excludes": null,
+     "required": null
+    },
+    {
+     "id": "psyker",
+     "text": "Gain the Psyker Trait for +25 points; a Psychic Discipline from the Age of Darkness rulebook must then be chosen.",
+     "kind": "upgrade",
+     "model": "Rogue Trader Primus",
+     "replaces": [],
+     "choices": [
+      {
+       "name": "Psyker",
+       "points": 25
+      }
+     ],
+     "effect": {
+      "grantsTrait": "Psyker"
+     },
+     "max": null,
+     "requires": null,
+     "excludes": null,
+     "required": null
+    },
+    {
+     "id": "discipline",
+     "text": "Psychic Discipline (one, from the Age of Darkness rulebook).",
+     "kind": "one",
+     "model": "Rogue Trader Primus",
+     "replaces": [],
+     "choices": [
+      {
+       "name": "Biomancy",
+       "points": 0
+      },
+      {
+       "name": "Divination",
+       "points": 0
+      },
+      {
+       "name": "Pyromancy",
+       "points": 0
+      },
+      {
+       "name": "Telekinesis",
+       "points": 0
+      },
+      {
+       "name": "Telepathy",
+       "points": 0
+      },
+      {
+       "name": "Thaumaturgy",
+       "points": 0
+      }
+     ],
+     "max": null,
+     "requires": "psyker",
+     "excludes": null,
+     "required": {}
+    },
+    {
+     "id": "master-of-machines",
+     "text": "Gain the Master of Machines and Battlesmith (2) Special Rules for +20 points.",
+     "kind": "upgrade",
+     "model": "Rogue Trader Primus",
+     "replaces": [],
+     "choices": [
+      {
+       "name": "Master of Machines and Battlesmith (2)",
+       "points": 20
+      }
+     ],
+     "max": null,
+     "requires": null,
+     "excludes": null,
+     "required": null
+    },
+    {
+     "id": "warrants",
+     "text": "Imperial Warrants: a Primus brings up to two.",
+     "kind": "any",
+     "model": "Rogue Trader Primus",
+     "replaces": [],
+     "choices": [
+      {
+       "name": "Warrant of the Legiones Astartes (Dark Angels)",
+       "points": 0,
+       "warrant": [
+        "dark-angels"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Legiones Astartes (Emperor's Children)",
+       "points": 0,
+       "warrant": [
+        "emperors-children"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Legiones Astartes (Iron Warriors)",
+       "points": 0,
+       "warrant": [
+        "iron-warriors"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Legiones Astartes (White Scars)",
+       "points": 0,
+       "warrant": [
+        "white-scars"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Legiones Astartes (Space Wolves)",
+       "points": 0,
+       "warrant": [
+        "space-wolves"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Legiones Astartes (Imperial Fists)",
+       "points": 0,
+       "warrant": [
+        "imperial-fists"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Legiones Astartes (Night Lords)",
+       "points": 0,
+       "warrant": [
+        "night-lords"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Legiones Astartes (Blood Angels)",
+       "points": 0,
+       "warrant": [
+        "blood-angels"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Legiones Astartes (Iron Hands)",
+       "points": 0,
+       "warrant": [
+        "iron-hands"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Legiones Astartes (World Eaters)",
+       "points": 0,
+       "warrant": [
+        "world-eaters"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Legiones Astartes (Ultramarines)",
+       "points": 0,
+       "warrant": [
+        "ultramarines"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Legiones Astartes (Death Guard)",
+       "points": 0,
+       "warrant": [
+        "death-guard"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Legiones Astartes (Thousand Sons)",
+       "points": 0,
+       "warrant": [
+        "thousand-sons"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Legiones Astartes (Sons of Horus)",
+       "points": 0,
+       "warrant": [
+        "sons-of-horus"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Legiones Astartes (Word Bearers)",
+       "points": 0,
+       "warrant": [
+        "word-bearers"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Legiones Astartes (Salamanders)",
+       "points": 0,
+       "warrant": [
+        "salamanders"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Legiones Astartes (Raven Guard)",
+       "points": 0,
+       "warrant": [
+        "raven-guard"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Legiones Astartes (Alpha Legion)",
+       "points": 0,
+       "warrant": [
+        "alpha-legion"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Imperialis Auxilia",
+       "points": 0,
+       "warrant": [
+        "solar-auxilia",
+        "imperialis-militia"
+       ]
+      },
+      {
+       "name": "Warrant of the Mechanicum",
+       "points": 0,
+       "warrant": [
+        "mechanicum",
+        "skitarii-conclaves"
+       ]
+      }
+     ],
+     "warrant": true,
+     "max": {
+      "fixed": 2
+     },
+     "requires": null,
+     "excludes": null,
+     "required": null
+    }
+   ],
+   "note": "Printed as an option on the Rogue Trader Scion: the Scion may be replaced with a Primus for +25 points, and the unit then fills a High Command slot. The builder lists it as its own unit at 55 + 25 = 80 points."
+  },
+  {
+   "id": "rogue-trader-scion",
+   "name": "Rogue Trader Scion",
+   "role": "Command",
+   "page": null,
+   "limit": null,
+   "unique": false,
+   "basePoints": 55,
+   "composition": "1 Rogue Trader Scion",
+   "models": [
+    {
+     "name": "Rogue Trader Scion",
+     "min": 1,
+     "max": 1,
+     "costPerExtra": 0,
+     "profile": {
+      "M": 6,
+      "WS": 4,
+      "BS": 4,
+      "S": 3,
+      "T": 3,
+      "W": 3,
+      "I": 4,
+      "A": 3,
+      "LD": 9,
+      "CL": 8,
+      "WP": 8,
+      "IN": 8,
+      "SAV": "4+",
+      "INV": "4+"
+     },
+     "wargear": [
+      "Laspistol",
+      "Charnabal sabre",
+      "Frag grenades",
+      "Krak grenades"
+     ],
+     "unitType": "Infantry (Command)",
+     "specialRules": []
+    }
+   ],
+   "traits": [
+    "Rogue Trader"
+   ],
+   "specialRules": [
+    "Imperial Warrant"
+   ],
+   "unitRules": [],
+   "options": [
+    {
+     "id": "swap-laspistol",
+     "text": "Exchange the laspistol for one item from the Rogue Trader Weapons list.",
+     "kind": "one",
+     "model": "Rogue Trader Scion",
+     "replaces": [
+      "Laspistol"
+     ],
+     "choices": [
+      {
+       "list": "rt-weapons"
+      }
+     ],
+     "max": null,
+     "requires": null,
+     "excludes": [
+      "swap-sabre",
+      "swap-both"
+     ],
+     "required": null
+    },
+    {
+     "id": "swap-sabre",
+     "text": "Exchange the charnabal sabre for one item from the Rogue Trader Weapons list.",
+     "kind": "one",
+     "model": "Rogue Trader Scion",
+     "replaces": [
+      "Charnabal sabre"
+     ],
+     "choices": [
+      {
+       "list": "rt-weapons"
+      }
+     ],
+     "max": null,
+     "requires": null,
+     "excludes": [
+      "swap-laspistol",
+      "swap-both"
+     ],
+     "required": null
+    },
+    {
+     "id": "swap-both",
+     "text": "Exchange both the laspistol and the charnabal sabre for one item from the Rogue Trader Weapons list.",
+     "kind": "one",
+     "model": "Rogue Trader Scion",
+     "replaces": [
+      "Laspistol",
+      "Charnabal sabre"
+     ],
+     "choices": [
+      {
+       "list": "rt-weapons"
+      }
+     ],
+     "max": null,
+     "requires": null,
+     "excludes": [
+      "swap-laspistol",
+      "swap-sabre"
+     ],
+     "required": null
+    },
+    {
+     "id": "extras",
+     "text": "Take any number of items from the Rogue Trader Wargear and Special Rogue Trader Weapons lists.",
+     "kind": "any",
+     "model": "Rogue Trader Scion",
+     "replaces": [],
+     "choices": [
+      {
+       "list": "rt-wargear"
+      },
+      {
+       "list": "rt-special-weapons"
+      }
+     ],
+     "max": null,
+     "requires": null,
+     "excludes": null,
+     "required": null
+    },
+    {
+     "id": "psyker",
+     "text": "Gain the Psyker Trait for +25 points; a Psychic Discipline from the Age of Darkness rulebook must then be chosen.",
+     "kind": "upgrade",
+     "model": "Rogue Trader Scion",
+     "replaces": [],
+     "choices": [
+      {
+       "name": "Psyker",
+       "points": 25
+      }
+     ],
+     "effect": {
+      "grantsTrait": "Psyker"
+     },
+     "max": null,
+     "requires": null,
+     "excludes": null,
+     "required": null
+    },
+    {
+     "id": "discipline",
+     "text": "Psychic Discipline (one, from the Age of Darkness rulebook).",
+     "kind": "one",
+     "model": "Rogue Trader Scion",
+     "replaces": [],
+     "choices": [
+      {
+       "name": "Biomancy",
+       "points": 0
+      },
+      {
+       "name": "Divination",
+       "points": 0
+      },
+      {
+       "name": "Pyromancy",
+       "points": 0
+      },
+      {
+       "name": "Telekinesis",
+       "points": 0
+      },
+      {
+       "name": "Telepathy",
+       "points": 0
+      },
+      {
+       "name": "Thaumaturgy",
+       "points": 0
+      }
+     ],
+     "max": null,
+     "requires": "psyker",
+     "excludes": null,
+     "required": {}
+    },
+    {
+     "id": "master-of-machines",
+     "text": "Gain the Master of Machines and Battlesmith (2) Special Rules for +20 points.",
+     "kind": "upgrade",
+     "model": "Rogue Trader Scion",
+     "replaces": [],
+     "choices": [
+      {
+       "name": "Master of Machines and Battlesmith (2)",
+       "points": 20
+      }
+     ],
+     "max": null,
+     "requires": null,
+     "excludes": null,
+     "required": null
+    },
+    {
+     "id": "warrants",
+     "text": "Imperial Warrant: a Scion brings one.",
+     "kind": "one",
+     "model": "Rogue Trader Scion",
+     "replaces": [],
+     "choices": [
+      {
+       "name": "Warrant of the Legiones Astartes (Dark Angels)",
+       "points": 0,
+       "warrant": [
+        "dark-angels"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Legiones Astartes (Emperor's Children)",
+       "points": 0,
+       "warrant": [
+        "emperors-children"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Legiones Astartes (Iron Warriors)",
+       "points": 0,
+       "warrant": [
+        "iron-warriors"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Legiones Astartes (White Scars)",
+       "points": 0,
+       "warrant": [
+        "white-scars"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Legiones Astartes (Space Wolves)",
+       "points": 0,
+       "warrant": [
+        "space-wolves"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Legiones Astartes (Imperial Fists)",
+       "points": 0,
+       "warrant": [
+        "imperial-fists"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Legiones Astartes (Night Lords)",
+       "points": 0,
+       "warrant": [
+        "night-lords"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Legiones Astartes (Blood Angels)",
+       "points": 0,
+       "warrant": [
+        "blood-angels"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Legiones Astartes (Iron Hands)",
+       "points": 0,
+       "warrant": [
+        "iron-hands"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Legiones Astartes (World Eaters)",
+       "points": 0,
+       "warrant": [
+        "world-eaters"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Legiones Astartes (Ultramarines)",
+       "points": 0,
+       "warrant": [
+        "ultramarines"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Legiones Astartes (Death Guard)",
+       "points": 0,
+       "warrant": [
+        "death-guard"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Legiones Astartes (Thousand Sons)",
+       "points": 0,
+       "warrant": [
+        "thousand-sons"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Legiones Astartes (Sons of Horus)",
+       "points": 0,
+       "warrant": [
+        "sons-of-horus"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Legiones Astartes (Word Bearers)",
+       "points": 0,
+       "warrant": [
+        "word-bearers"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Legiones Astartes (Salamanders)",
+       "points": 0,
+       "warrant": [
+        "salamanders"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Legiones Astartes (Raven Guard)",
+       "points": 0,
+       "warrant": [
+        "raven-guard"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Legiones Astartes (Alpha Legion)",
+       "points": 0,
+       "warrant": [
+        "alpha-legion"
+       ],
+       "faction": "Legiones Astartes"
+      },
+      {
+       "name": "Warrant of the Imperialis Auxilia",
+       "points": 0,
+       "warrant": [
+        "solar-auxilia",
+        "imperialis-militia"
+       ]
+      },
+      {
+       "name": "Warrant of the Mechanicum",
+       "points": 0,
+       "warrant": [
+        "mechanicum",
+        "skitarii-conclaves"
+       ]
+      }
+     ],
+     "warrant": true,
+     "max": null,
+     "requires": null,
+     "excludes": null,
+     "required": null
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "rogue-trader-entourage",
+   "name": "Rogue Trader Entourage",
+   "role": "Retinue",
+   "page": null,
+   "limit": null,
+   "unique": false,
+   "basePoints": 30,
+   "composition": "3 Armsmen",
+   "models": [
+    {
+     "name": "Armsman",
+     "min": 3,
+     "max": 15,
+     "costPerExtra": 7,
+     "profile": {
+      "M": 6,
+      "WS": 4,
+      "BS": 4,
+      "S": 3,
+      "T": 3,
+      "W": 2,
+      "I": 4,
+      "A": 2,
+      "LD": 8,
+      "CL": 8,
+      "WP": 6,
+      "IN": 6,
+      "SAV": "4+",
+      "INV": "5+"
+     },
+     "wargear": [
+      "Lasrifle",
+      "Frag grenades",
+      "Krak grenades"
+     ],
+     "unitType": "Infantry",
+     "specialRules": []
+    },
+    {
+     "name": "Heavy Armsman",
+     "min": 0,
+     "max": 15,
+     "costPerExtra": 0,
+     "profile": {
+      "M": 6,
+      "WS": 4,
+      "BS": 4,
+      "S": 3,
+      "T": 3,
+      "W": 2,
+      "I": 4,
+      "A": 2,
+      "LD": 8,
+      "CL": 8,
+      "WP": 6,
+      "IN": 6,
+      "SAV": "3+",
+      "INV": "5+"
+     },
+     "wargear": [
+      "Lasrifle",
+      "Frag grenades",
+      "Krak grenades"
+     ],
+     "unitType": "Infantry",
+     "specialRules": []
+    },
+    {
+     "name": "Master-at-Arms",
+     "min": 0,
+     "max": 1,
+     "costPerExtra": 0,
+     "profile": {
+      "M": 6,
+      "WS": 4,
+      "BS": 4,
+      "S": 3,
+      "T": 3,
+      "W": 2,
+      "I": 4,
+      "A": 2,
+      "LD": 8,
+      "CL": 9,
+      "WP": 7,
+      "IN": 6,
+      "SAV": "3+",
+      "INV": "5+"
+     },
+     "wargear": [
+      "Lasrifle",
+      "Frag grenades",
+      "Krak grenades",
+      "Augury scanner"
+     ],
+     "unitType": "Infantry (Sergeant)",
+     "specialRules": []
+    },
+    {
+     "name": "Duellist",
+     "min": 0,
+     "max": 1,
+     "costPerExtra": 0,
+     "profile": {
+      "M": 6,
+      "WS": 5,
+      "BS": 4,
+      "S": 3,
+      "T": 3,
+      "W": 2,
+      "I": 5,
+      "A": 3,
+      "LD": 6,
+      "CL": 7,
+      "WP": 7,
+      "IN": 7,
+      "SAV": "4+",
+      "INV": "5+"
+     },
+     "wargear": [
+      "Lasrifle",
+      "Frag grenades",
+      "Krak grenades"
+     ],
+     "unitType": "Infantry (Champion)",
+     "specialRules": []
+    },
+    {
+     "name": "Tech",
+     "min": 0,
+     "max": 1,
+     "costPerExtra": 0,
+     "profile": {
+      "M": 6,
+      "WS": 3,
+      "BS": 3,
+      "S": 3,
+      "T": 3,
+      "W": 2,
+      "I": 3,
+      "A": 1,
+      "LD": 6,
+      "CL": 8,
+      "WP": 6,
+      "IN": 9,
+      "SAV": "4+",
+      "INV": "5+"
+     },
+     "wargear": [
+      "Lasrifle",
+      "Frag grenades",
+      "Krak grenades",
+      "Cognis-signum"
+     ],
+     "unitType": "Infantry",
+     "specialRules": [
+      "Battlesmith (2)"
+     ]
+    },
+    {
+     "name": "Herald",
+     "min": 0,
+     "max": 1,
+     "costPerExtra": 0,
+     "profile": {
+      "M": 6,
+      "WS": 4,
+      "BS": 4,
+      "S": 3,
+      "T": 3,
+      "W": 2,
+      "I": 4,
+      "A": 2,
+      "LD": 8,
+      "CL": 8,
+      "WP": 6,
+      "IN": 6,
+      "SAV": "4+",
+      "INV": "5+"
+     },
+     "wargear": [
+      "Lasrifle",
+      "Frag grenades",
+      "Krak grenades",
+      "Auxilia vexilla"
+     ],
+     "unitType": "Infantry",
+     "specialRules": []
+    },
+    {
+     "name": "Mystic",
+     "min": 0,
+     "max": 1,
+     "costPerExtra": 0,
+     "profile": {
+      "M": 6,
+      "WS": 3,
+      "BS": 3,
+      "S": 3,
+      "T": 3,
+      "W": 2,
+      "I": 3,
+      "A": 2,
+      "LD": 6,
+      "CL": 8,
+      "WP": 8,
+      "IN": 7,
+      "SAV": "4+",
+      "INV": "5+"
+     },
+     "wargear": [
+      "Lasrifle",
+      "Frag grenades",
+      "Krak grenades"
+     ],
+     "unitType": "Infantry",
+     "specialRules": [],
+     "traits": [
+      "Psyker"
+     ]
+    }
+   ],
+   "traits": [
+    "Rogue Trader"
+   ],
+   "specialRules": [],
+   "unitRules": [],
+   "options": [
+    {
+     "id": "heavy",
+     "text": "All Armsmen in the unit may be upgraded to Heavy Armsmen for +4 points a model (every remaining Armsman, or none).",
+     "kind": "swapModel",
+     "model": "Armsman",
+     "replaces": [],
+     "choices": [
+      {
+       "name": "Heavy Armsman",
+       "points": 4
+      }
+     ],
+     "max": null,
+     "allOrNone": true,
+     "requires": null,
+     "excludes": null,
+     "required": null
+    },
+    {
+     "id": "master-at-arms",
+     "text": "One Armsman may be upgraded to a Master-at-Arms for +20 points; the Master-at-Arms gains the Sergeant Sub-Type and an augury scanner.",
+     "kind": "swapModel",
+     "model": "Armsman",
+     "replaces": [],
+     "choices": [
+      {
+       "name": "Master-at-Arms",
+       "points": 20
+      }
+     ],
+     "max": {
+      "fixed": 1
+     },
+     "requires": null,
+     "excludes": null,
+     "required": null
+    },
+    {
+     "id": "duellist",
+     "text": "One Armsman may be upgraded to a Duellist for +30 points; the Duellist gains the Champion Sub-Type and a power weapon.",
+     "kind": "swapModel",
+     "model": "Armsman",
+     "replaces": [],
+     "choices": [
+      {
+       "name": "Duellist",
+       "points": 30
+      }
+     ],
+     "max": {
+      "fixed": 1
+     },
+     "requires": null,
+     "excludes": null,
+     "required": null
+    },
+    {
+     "id": "duellist-weapon",
+     "text": "The Duellist's power weapon.",
+     "kind": "one",
+     "model": "Duellist",
+     "replaces": [],
+     "choices": [
+      {
+       "name": "Power sword",
+       "points": 0
+      },
+      {
+       "name": "Power axe",
+       "points": 0
+      },
+      {
+       "name": "Power maul",
+       "points": 0
+      },
+      {
+       "name": "Power lance",
+       "points": 0
+      }
+     ],
+     "max": null,
+     "requires": "duellist",
+     "excludes": null,
+     "required": {}
+    },
+    {
+     "id": "tech",
+     "text": "One Armsman may be upgraded to a Tech for +10 points; the Tech gains the Battlesmith (2) Special Rule and a cognis-signum.",
+     "kind": "swapModel",
+     "model": "Armsman",
+     "replaces": [],
+     "choices": [
+      {
+       "name": "Tech",
+       "points": 10
+      }
+     ],
+     "max": {
+      "fixed": 1
+     },
+     "requires": null,
+     "excludes": null,
+     "required": null
+    },
+    {
+     "id": "herald",
+     "text": "One Armsman may be upgraded to a Herald for +10 points; the Herald gains an auxilia vexilla.",
+     "kind": "swapModel",
+     "model": "Armsman",
+     "replaces": [],
+     "choices": [
+      {
+       "name": "Herald",
+       "points": 10
+      }
+     ],
+     "max": {
+      "fixed": 1
+     },
+     "requires": null,
+     "excludes": null,
+     "required": null
+    },
+    {
+     "id": "mystic",
+     "text": "One Armsman may be upgraded to a Mystic for +30 points; the Mystic gains the Psyker Trait and may take one Psychic Discipline from the Age of Darkness rulebook.",
+     "kind": "swapModel",
+     "model": "Armsman",
+     "replaces": [],
+     "choices": [
+      {
+       "name": "Mystic",
+       "points": 30
+      }
+     ],
+     "max": {
+      "fixed": 1
+     },
+     "requires": null,
+     "excludes": null,
+     "required": null
+    },
+    {
+     "id": "mystic-discipline",
+     "text": "The Mystic's Psychic Discipline (optional, from the Age of Darkness rulebook).",
+     "kind": "one",
+     "model": "Mystic",
+     "replaces": [],
+     "choices": [
+      {
+       "name": "Biomancy",
+       "points": 0
+      },
+      {
+       "name": "Divination",
+       "points": 0
+      },
+      {
+       "name": "Pyromancy",
+       "points": 0
+      },
+      {
+       "name": "Telekinesis",
+       "points": 0
+      },
+      {
+       "name": "Telepathy",
+       "points": 0
+      },
+      {
+       "name": "Thaumaturgy",
+       "points": 0
+      }
+     ],
+     "max": null,
+     "requires": "mystic",
+     "excludes": null,
+     "required": null
+    },
+    {
+     "id": "lasrifle",
+     "text": "Any model may exchange its lasrifle for one of the following:",
+     "kind": "perModel",
+     "model": null,
+     "replaces": [
+      "Lasrifle"
+     ],
+     "choices": [
+      {
+       "name": "Bolter",
+       "points": 2
+      },
+      {
+       "name": "Volkite charger",
+       "points": 2
+      },
+      {
+       "name": "Astartes shotgun",
+       "points": 0
+      },
+      {
+       "name": "Blast pistol and charnabal sabre",
+       "points": 0
+      },
+      {
+       "name": "Blast pistol and heavy chainsword",
+       "points": 5
+      },
+      {
+       "name": "Blast pistol and heavy chainaxe",
+       "points": 5
+      },
+      {
+       "name": "Bolt pistol and power sword",
+       "points": 10
+      },
+      {
+       "name": "Bolt pistol and power axe",
+       "points": 10
+      },
+      {
+       "name": "Bolt pistol and power maul",
+       "points": 10
+      },
+      {
+       "name": "Bolt pistol and power lance",
+       "points": 10
+      }
+     ],
+     "max": null,
+     "requires": null,
+     "excludes": null,
+     "required": null
+    },
+    {
+     "id": "melta-bombs",
+     "text": "All models in the unit may take melta bombs for +5 points a model.",
+     "kind": "upgrade",
+     "model": null,
+     "replaces": [],
+     "choices": [
+      {
+       "name": "Melta bombs",
+       "points": 0,
+       "perUnitModel": 5
+      }
+     ],
+     "max": null,
+     "requires": null,
+     "excludes": null,
+     "required": null
+    }
+   ],
+   "note": "Heavy Armsmen are Armsmen in heavier armour (3+ save). The Master-at-Arms, Duellist, Tech, Herald and Mystic are each one Armsman upgraded."
+  }
+ ],
+ "lists": [
+  {
+   "id": "rt-weapons",
+   "name": "Rogue Trader Weapons",
+   "page": null,
+   "items": [
+    {
+     "name": "Power sword",
+     "points": 5,
+     "note": "printed as \"Power weapon\""
+    },
+    {
+     "name": "Power axe",
+     "points": 5,
+     "note": "printed as \"Power weapon\""
+    },
+    {
+     "name": "Power maul",
+     "points": 5,
+     "note": "printed as \"Power weapon\""
+    },
+    {
+     "name": "Power lance",
+     "points": 5,
+     "note": "printed as \"Power weapon\""
+    },
+    {
+     "name": "Power fist",
+     "points": 10
+    },
+    {
+     "name": "Lightning claw",
+     "points": 5
+    },
+    {
+     "name": "Chainsword",
+     "points": 0
+    },
+    {
+     "name": "Chainaxe",
+     "points": 0
+    },
+    {
+     "name": "Heavy chainsword",
+     "points": 2
+    },
+    {
+     "name": "Heavy chainaxe",
+     "points": 2
+    },
+    {
+     "name": "Chainfist",
+     "points": 10
+    },
+    {
+     "name": "Thunder hammer",
+     "points": 15
+    },
+    {
+     "name": "Bolt pistol",
+     "points": 5
+    },
+    {
+     "name": "Blast pistol",
+     "points": 3
+    },
+    {
+     "name": "Volkite serpenta",
+     "points": 5
+    },
+    {
+     "name": "Hand flamer",
+     "points": 5
+    },
+    {
+     "name": "Plasma pistol",
+     "points": 5
+    },
+    {
+     "name": "Needle pistol",
+     "points": 5
+    },
+    {
+     "name": "Combat shield",
+     "points": 0
+    },
+    {
+     "name": "Boarding shield",
+     "points": 5
+    }
+   ]
+  },
+  {
+   "id": "rt-rare-weapons",
+   "name": "Rare Rogue Trader Weapons",
+   "page": null,
+   "items": [
+    {
+     "name": "Paragon blade",
+     "points": 15
+    },
+    {
+     "name": "Corposant stave",
+     "points": 10
+    },
+    {
+     "name": "Archaeotech pistol",
+     "points": 15
+    },
+    {
+     "name": "Disintegrator pistol",
+     "points": 15
+    },
+    {
+     "name": "Combi-disintegrator",
+     "points": 15
+    }
+   ]
+  },
+  {
+   "id": "rt-special-weapons",
+   "name": "Special Rogue Trader Weapons",
+   "page": null,
+   "items": [
+    {
+     "name": "Bolter",
+     "points": 5
+    },
+    {
+     "name": "Combi-bolter",
+     "points": 10
+    },
+    {
+     "name": "Combi-flamer",
+     "points": 15
+    },
+    {
+     "name": "Combi-melta",
+     "points": 15
+    },
+    {
+     "name": "Combi-plasma",
+     "points": 15
+    },
+    {
+     "name": "Combi-volkite",
+     "points": 15
+    },
+    {
+     "name": "Combi-grenade",
+     "points": 15
+    },
+    {
+     "name": "Combi-grav",
+     "points": 15
+    },
+    {
+     "name": "Flamer",
+     "points": 10
+    },
+    {
+     "name": "Plasma gun",
+     "points": 15
+    },
+    {
+     "name": "Meltagun",
+     "points": 20
+    }
+   ]
+  },
+  {
+   "id": "rt-wargear",
+   "name": "Rogue Trader Wargear",
+   "page": null,
+   "items": [
+    {
+     "name": "Cortex controller",
+     "points": 10
+    },
+    {
+     "name": "Cyber-familiar",
+     "points": 20
+    },
+    {
+     "name": "Melta bombs",
+     "points": 10
+    },
+    {
+     "name": "Rad grenades",
+     "points": 20
+    },
+    {
+     "name": "Servo-arm",
+     "points": 15
+    }
+   ]
+  }
+ ],
+ "arkana": [],
+ "weapons": {
+  "ranged": [
+   {
+    "name": "Archaeotech pistol",
+    "page": null,
+    "book": null,
+    "specialRules": [
+     "Pistol",
+     "Breaching (3+)"
+    ],
+    "traits": [
+     "Assault"
+    ],
+    "modes": null,
+    "R": 12,
+    "FP": 1,
+    "RS": 6,
+    "AP": 4,
+    "D": 2,
+    "note": "The BSData profile for the Archeotech pistol."
+   }
+  ],
+  "melee": []
+ },
+ "wargear": [],
+ "rules": {
+  "specialRules": [
+   {
+    "name": "Imperial Warrant",
+    "page": 47,
+    "text": "Lets a Rogue Trader Detachment take units from other Factions. Each Rogue Trader Scion in the army brings one Warrant and each Rogue Trader Primus brings two, chosen from the three below.\n\nWarrant of the Legiones Astartes: name one Legion. The army's Rogue Trader Detachment may fill its Command slots with that Legion's Command units, and each one unlocks an Auxiliary Detachment as normal that only that Legion's units may fill. This Warrant may be taken more than once, naming a different Legion each time.\n\nWarrant of the Imperialis Auxilia: the same, with Command units from the Solar Auxilia and Imperialis Militia army lists. Each unlocks an Auxiliary Detachment filled from its own army list.\n\nWarrant of the Mechanicum: the same, with Command units from the Mechanicum Taghmata and Skitarii Conclaves army lists. Each unlocks an Auxiliary Detachment filled from its own army list.\n\nEach Rogue Trader Scion also allows one Auxiliary Detachment, and the Rogue Trader Primus one Auxiliary or Apex Detachment. Those detachments may only hold units with the Rogue Trader Trait or units from the army lists named by that Rogue Trader's own Warrants."
+   },
+   {
+    "name": "Welcome in Every Court",
+    "page": null,
+    "text": "A model with the Rogue Trader Trait may join a unit whose models have other Faction Traits without the usual penalties for mixing Factions (Age of Darkness rulebook, p.181), and may embark on any friendly Transport whatever that Transport's Faction Trait."
+   }
+  ],
+  "reactions": [],
+  "gambits": [],
+  "primeAdvantages": [],
+  "traits": [
+   {
+    "name": "Rogue Trader",
+    "page": null,
+    "text": "Faction Trait of the Rogue Trader Lineage army list. These units aren't tied to a side: each takes the Loyalist or Traitor Trait of the army it joins."
+   }
+  ],
+  "powersOfTheCtan": [],
+  "unitTypes": []
+ },
+ "detachments": [
+  {
+   "id": "rogue-trader-detachment",
+   "name": "Rogue Trader Detachment",
+   "type": "Rogue Trader",
+   "source": "army",
+   "page": null,
+   "allyOnly": true,
+   "rogueTrader": true,
+   "notWith": [
+    "questoris-familia",
+    "legio-custodes"
+   ],
+   "unlock": "1 High Command (Rogue Trader Primus) · 3 Command (1 Prime) · 2 Transport · 1 Retinue · up to one per army",
+   "unlockedBy": null,
+   "requires": [],
+   "restrictions": [
+    "The High Command slot takes only a Rogue Trader Primus.",
+    "Other slots take Rogue Trader units, or Command units from the army lists named by the army's Imperial Warrants (Command slots only).",
+    "Up to one per army. It may be the army's Primary Detachment, or an extra detachment in an army whose Primary Detachment isn't from the Questoris Familia or Legio Custodes army list. As an extra detachment, its units' points don't count toward the Allied Detachment total, and none of its units may share the Primary Detachment's Faction."
+   ],
+   "rules": [],
+   "slots": [
+    {
+     "role": "High Command",
+     "prime": false,
+     "only": [
+      "rogue-trader-primus"
+     ],
+     "onlyLabel": "Rogue Trader Primus only"
+    },
+    {
+     "role": "Command",
+     "prime": true
+    },
+    {
+     "role": "Command",
+     "prime": false
+    },
+    {
+     "role": "Command",
+     "prime": false
+    },
+    {
+     "role": "Transport",
+     "prime": false
+    },
+    {
+     "role": "Transport",
+     "prime": false
+    },
+    {
+     "role": "Retinue",
+     "prime": false
+    }
+   ]
+  },
+  {
+   "id": "core-armoured-fist",
+   "name": "Armoured Fist",
+   "type": "Auxiliary",
+   "source": "core",
+   "slots": [
+    {
+     "role": "Transport"
+    },
+    {
+     "role": "Transport"
+    },
+    {
+     "role": "Transport"
+    },
+    {
+     "role": "Transport"
+    },
+    {
+     "role": "Heavy Transport"
+    },
+    {
+     "role": "Heavy Transport"
+    },
+    {
+     "role": "Heavy Transport"
+    },
+    {
+     "role": "Heavy Transport"
+    }
+   ]
+  },
+  {
+   "id": "core-tactical-support",
+   "name": "Tactical Support",
+   "type": "Auxiliary",
+   "source": "core",
+   "slots": [
+    {
+     "role": "Troops"
+    },
+    {
+     "role": "Troops"
+    },
+    {
+     "role": "Support"
+    },
+    {
+     "role": "Support"
+    }
+   ]
+  },
+  {
+   "id": "core-armoured-support",
+   "name": "Armoured Support",
+   "type": "Auxiliary",
+   "source": "core",
+   "slots": [
+    {
+     "role": "Armour"
+    },
+    {
+     "role": "Armour"
+    },
+    {
+     "role": "Armour"
+    },
+    {
+     "role": "Armour"
+    }
+   ]
+  },
+  {
+   "id": "core-heavy-support",
+   "name": "Heavy Support",
+   "type": "Auxiliary",
+   "source": "core",
+   "slots": [
+    {
+     "role": "War Engine"
+    }
+   ]
+  },
+  {
+   "id": "core-combat-pioneer",
+   "name": "Combat Pioneer",
+   "type": "Auxiliary",
+   "source": "core",
+   "slots": [
+    {
+     "role": "Recon"
+    },
+    {
+     "role": "Recon"
+    }
+   ]
+  },
+  {
+   "id": "core-shock-assault",
+   "name": "Shock Assault",
+   "type": "Auxiliary",
+   "source": "core",
+   "slots": [
+    {
+     "role": "Heavy Assault"
+    },
+    {
+     "role": "Heavy Assault"
+    }
+   ]
+  },
+  {
+   "id": "core-first-strike",
+   "name": "First Strike",
+   "type": "Auxiliary",
+   "source": "core",
+   "slots": [
+    {
+     "role": "Fast Attack"
+    },
+    {
+     "role": "Fast Attack"
+    }
+   ]
+  },
+  {
+   "id": "core-combat-retinue",
+   "name": "Combat Retinue",
+   "type": "Apex",
+   "source": "core",
+   "slots": [
+    {
+     "role": "Retinue",
+     "prime": true
+    },
+    {
+     "role": "Retinue"
+    },
+    {
+     "role": "Retinue"
+    }
+   ]
+  },
+  {
+   "id": "core-officer-cadre",
+   "name": "Officer Cadre",
+   "type": "Apex",
+   "source": "core",
+   "slots": [
+    {
+     "role": "Command",
+     "prime": true
+    },
+    {
+     "role": "Command"
+    }
+   ]
+  },
+  {
+   "id": "core-army-vanguard",
+   "name": "Army Vanguard",
+   "type": "Apex",
+   "source": "core",
+   "slots": [
+    {
+     "role": "Elites",
+     "prime": true
+    },
+    {
+     "role": "Elites"
+    },
+    {
+     "role": "Elites"
+    }
+   ]
+  },
+  {
+   "id": "core-warlord",
+   "name": "Warlord Detachment",
+   "type": "Warlord",
+   "source": "core",
+   "restrictions": [
+    "Must be the same faction as the Primary Detachment.",
+    "May only be selected in a 3,000 point or larger army."
+   ],
+   "minPoints": 3000,
+   "slots": [
+    {
+     "role": "Warlord"
+    },
+    {
+     "role": "Retinue"
+    },
+    {
+     "role": "Heavy Transport"
+    }
+   ]
+  },
+  {
+   "id": "core-lord-of-war",
+   "name": "Lord of War Detachment",
+   "type": "Lord of War",
+   "source": "core",
+   "restrictions": [
+    "The total points value of this Detachment may not exceed 25% of the army total."
+   ],
+   "slots": [
+    {
+     "role": "Lord of War"
+    },
+    {
+     "role": "Lord of War"
+    }
+   ]
+  }
+ ],
+ "sequelae": {
+  "intro": "",
+  "sequelae": []
+ },
+ "faq": [],
+ "baseSizes": [],
+ "forceorg": {
+  "note": "Horus Heresy 3rd edition Crusade Force Organisation Chart and core detachments, from the Warhammer Community army-building summary.",
+  "primary": {
+   "name": "Rogue Trader Detachment",
+   "rogueTrader": true,
+   "onlyArmyAdvantages": false,
+   "slots": [
+    {
+     "role": "High Command",
+     "count": 1,
+     "prime": 0
+    },
+    {
+     "role": "Command",
+     "count": 3,
+     "prime": 1
+    },
+    {
+     "role": "Transport",
+     "count": 2,
+     "prime": 0
+    },
+    {
+     "role": "Retinue",
+     "count": 1,
+     "prime": 0
+    }
+   ],
+   "restrictions": [
+    "The High Command slot takes only a Rogue Trader Primus.",
+    "Other slots take Rogue Trader units, or Command units from the army lists named by the army's Imperial Warrants (Command slots only).",
+    "Up to one per army. It may be the army's Primary Detachment, or an extra detachment in an army whose Primary Detachment isn't from the Questoris Familia or Legio Custodes army list. As an extra detachment, its units' points don't count toward the Allied Detachment total, and none of its units may share the Primary Detachment's Faction."
+   ]
+  },
+  "unlocks": {
+   "auxiliaryPerCommand": 1,
+   "apexFromHighCommand": 1,
+   "text": "For every Command slot filled in the Crusade Primary Detachment the army may include one Auxiliary Detachment. Filling its High Command slot allows one Apex Detachment."
+  },
+  "detachments": [
+   {
+    "id": "core-armoured-fist",
+    "name": "Armoured Fist",
+    "type": "Auxiliary",
+    "source": "core",
+    "slots": [
+     {
+      "role": "Transport"
+     },
+     {
+      "role": "Transport"
+     },
+     {
+      "role": "Transport"
+     },
+     {
+      "role": "Transport"
+     },
+     {
+      "role": "Heavy Transport"
+     },
+     {
+      "role": "Heavy Transport"
+     },
+     {
+      "role": "Heavy Transport"
+     },
+     {
+      "role": "Heavy Transport"
+     }
+    ]
+   },
+   {
+    "id": "core-tactical-support",
+    "name": "Tactical Support",
+    "type": "Auxiliary",
+    "source": "core",
+    "slots": [
+     {
+      "role": "Troops"
+     },
+     {
+      "role": "Troops"
+     },
+     {
+      "role": "Support"
+     },
+     {
+      "role": "Support"
+     }
+    ]
+   },
+   {
+    "id": "core-armoured-support",
+    "name": "Armoured Support",
+    "type": "Auxiliary",
+    "source": "core",
+    "slots": [
+     {
+      "role": "Armour"
+     },
+     {
+      "role": "Armour"
+     },
+     {
+      "role": "Armour"
+     },
+     {
+      "role": "Armour"
+     }
+    ]
+   },
+   {
+    "id": "core-heavy-support",
+    "name": "Heavy Support",
+    "type": "Auxiliary",
+    "source": "core",
+    "slots": [
+     {
+      "role": "War Engine"
+     }
+    ]
+   },
+   {
+    "id": "core-combat-pioneer",
+    "name": "Combat Pioneer",
+    "type": "Auxiliary",
+    "source": "core",
+    "slots": [
+     {
+      "role": "Recon"
+     },
+     {
+      "role": "Recon"
+     }
+    ]
+   },
+   {
+    "id": "core-shock-assault",
+    "name": "Shock Assault",
+    "type": "Auxiliary",
+    "source": "core",
+    "slots": [
+     {
+      "role": "Heavy Assault"
+     },
+     {
+      "role": "Heavy Assault"
+     }
+    ]
+   },
+   {
+    "id": "core-first-strike",
+    "name": "First Strike",
+    "type": "Auxiliary",
+    "source": "core",
+    "slots": [
+     {
+      "role": "Fast Attack"
+     },
+     {
+      "role": "Fast Attack"
+     }
+    ]
+   },
+   {
+    "id": "core-combat-retinue",
+    "name": "Combat Retinue",
+    "type": "Apex",
+    "source": "core",
+    "slots": [
+     {
+      "role": "Retinue",
+      "prime": true
+     },
+     {
+      "role": "Retinue"
+     },
+     {
+      "role": "Retinue"
+     }
+    ]
+   },
+   {
+    "id": "core-officer-cadre",
+    "name": "Officer Cadre",
+    "type": "Apex",
+    "source": "core",
+    "slots": [
+     {
+      "role": "Command",
+      "prime": true
+     },
+     {
+      "role": "Command"
+     }
+    ]
+   },
+   {
+    "id": "core-army-vanguard",
+    "name": "Army Vanguard",
+    "type": "Apex",
+    "source": "core",
+    "slots": [
+     {
+      "role": "Elites",
+      "prime": true
+     },
+     {
+      "role": "Elites"
+     },
+     {
+      "role": "Elites"
+     }
+    ]
+   },
+   {
+    "id": "core-warlord",
+    "name": "Warlord Detachment",
+    "type": "Warlord",
+    "source": "core",
+    "restrictions": [
+     "Must be the same faction as the Primary Detachment.",
+     "May only be selected in a 3,000 point or larger army."
+    ],
+    "minPoints": 3000,
+    "slots": [
+     {
+      "role": "Warlord"
+     },
+     {
+      "role": "Retinue"
+     },
+     {
+      "role": "Heavy Transport"
+     }
+    ]
+   },
+   {
+    "id": "core-lord-of-war",
+    "name": "Lord of War Detachment",
+    "type": "Lord of War",
+    "source": "core",
+    "restrictions": [
+     "The total points value of this Detachment may not exceed 25% of the army total."
+    ],
+    "slots": [
+     {
+      "role": "Lord of War"
+     },
+     {
+      "role": "Lord of War"
+     }
+    ]
+   }
+  ],
+  "primeAdvantages": [
+   {
+    "name": "Master Sergeant",
+    "text": "One model in the unit gains +1 Attacks, +1 Weapon Skill and +1 Leadership, and the Champion sub-type.",
+    "summary": true
+   },
+   {
+    "name": "Combat Veterans",
+    "text": "Models in the unit gain +1 Leadership, Intelligence, Cool and Willpower.",
+    "summary": true
+   },
+   {
+    "name": "Paragon of Battle",
+    "text": "The model gains +1 Attacks, +1 Weapon Skill and +1 Ballistic Skill.",
+    "summary": true
+   },
+   {
+    "name": "Special Assignment",
+    "text": "A Prime Command slot becomes a High Command slot.",
+    "summary": true,
+    "roles": [
+     "Command"
+    ]
+   },
+   {
+    "name": "Logistical Benefit",
+    "text": "Add one slot to the Detachment, of any Battlefield Role other than High Command, Command, Warlord or Lord of War.",
+    "summary": true
+   }
+  ]
+ },
+ "coreRules": {
+  "note": "Rules referenced by the Necron list but defined in the Horus Heresy 3rd edition rulebook, not the codex. The app labels them so players know where to look.",
+  "rules": [
+   "Assault Vehicle",
+   "Battlesmith (X)",
+   "Bulky (X)",
+   "Deep Strike",
+   "Eternal Warrior (X)",
+   "Expendable (X)",
+   "Explodes (X)",
+   "Fast (X)",
+   "Fear (X)",
+   "Firestorm",
+   "Firing Protocols (X)",
+   "Heedless",
+   "Impact (X)",
+   "Implacable Advance",
+   "Infiltrate (X)",
+   "Line (X)",
+   "Move Through Cover",
+   "Outflank",
+   "Split Fire",
+   "Stable",
+   "Support Unit (X)",
+   "Vanguard (X)",
+   "Shrouded (X)",
+   "Precision (X)",
+   "Breaching (X)",
+   "Armourbane",
+   "Blast (X)",
+   "Pinning (X)",
+   "Shock (X)",
+   "Suppressive (X)",
+   "Critical Hit (X)",
+   "Heavy (X)",
+   "Barrage",
+   "Template",
+   "Limited (X)",
+   "Panic (X)",
+   "Rending (X)",
+   "Stun (X)",
+   "Overload (X)",
+   "Rapid Fire",
+   "Pistol",
+   "Assault",
+   "Two-handed",
+   "Officer of the Line (X)",
+   "Sergeant",
+   "Champion",
+   "Command",
+   "Slow and Purposeful",
+   "Feel No Pain (X)",
+   "Medic (X)",
+   "Smokescreen",
+   "Auto-repair (X)",
+   "Light Transport",
+   "Repair Crew (X)",
+   "Hatred (X)",
+   "Rage (X)",
+   "Fearless",
+   "Furious Charge (X)",
+   "Relentless",
+   "Jink",
+   "Skyfire",
+   "Interceptor",
+   "Hover",
+   "Flyer",
+   "Poisoned (X)",
+   "Reinforced Structure (X)",
+   "Shred (X)",
+   "Instant Death",
+   "Sudden Strike (X)",
+   "Skirmish",
+   "Duellist's Edge (X)",
+   "Fleet (X)",
+   "Hit & Run",
+   "Stealth (X)",
+   "Scout"
+  ],
+  "undefinedInCodex": [],
+  "weaponAliases": {}
+ },
+ "sequelaEffects": {
+  "effects": [],
+  "rules": []
+ },
+ "choiceEffects": {
+  "effects": []
+ },
+ "grantedPrimeAdvantages": [],
+ "modifiers": {
+  "modifiers": [
+   {
+    "id": "master-of-machines",
+    "page": null,
+    "text": "A Rogue Trader with this upgrade has the Master of Machines and Battlesmith (2) Special Rules.",
+    "source": {
+     "type": "upgrade",
+     "name": "Master of Machines and Battlesmith (2)"
+    },
+    "appliesTo": {
+     "units": [
+      "rogue-trader-primus",
+      "rogue-trader-scion"
+     ]
+    },
+    "scope": "unit",
+    "stats": {},
+    "addRules": [
+     "Master of Machines",
+     "Battlesmith (2)"
+    ],
+    "removeRules": [],
+    "modifyRules": [],
+    "addTraits": [],
+    "addUnitTypes": [],
+    "condition": null
+   }
+  ]
+ },
+ "armyConfig": {
+  "fixed": [
+   {
+    "name": "Welcome in Every Court",
+    "text": "A model with the Rogue Trader Trait may join a unit whose models have other Faction Traits without the usual penalties for mixing Factions (Age of Darkness rulebook, p.181), and may embark on any friendly Transport whatever that Transport's Faction Trait.",
+    "kind": "rule",
+    "source": "Rogue Trader Lineage"
+   }
+  ],
+  "groups": [
+   {
+    "id": "allegiance",
+    "name": "Allegiance",
+    "min": 1,
+    "max": 1,
+    "choices": [
+     {
+      "name": "Loyalist",
+      "text": "The army fights for the Emperor. Some Prime Advantages and units are only available to one side."
+     },
+     {
+      "name": "Traitor",
+      "text": "The army has sided with Horus. Some Prime Advantages and units are only available to one side."
+     }
+    ]
+   }
+  ]
+ }
+}

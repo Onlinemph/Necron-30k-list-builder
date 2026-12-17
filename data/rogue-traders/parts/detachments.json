@@ -1,0 +1,92 @@
+{
+ "primary": {
+  "name": "Rogue Trader Detachment",
+  "rogueTrader": true,
+  "onlyArmyAdvantages": false,
+  "slots": [
+   {
+    "role": "High Command",
+    "count": 1,
+    "prime": 0
+   },
+   {
+    "role": "Command",
+    "count": 3,
+    "prime": 1
+   },
+   {
+    "role": "Transport",
+    "count": 2,
+    "prime": 0
+   },
+   {
+    "role": "Retinue",
+    "count": 1,
+    "prime": 0
+   }
+  ],
+  "restrictions": [
+   "The High Command slot takes only a Rogue Trader Primus.",
+   "Other slots take Rogue Trader units, or Command units from the army lists named by the army's Imperial Warrants (Command slots only).",
+   "Up to one per army. It may be the army's Primary Detachment, or an extra detachment in an army whose Primary Detachment isn't from the Questoris Familia or Legio Custodes army list. As an extra detachment, its units' points don't count toward the Allied Detachment total, and none of its units may share the Primary Detachment's Faction."
+  ]
+ },
+ "detachments": [
+  {
+   "id": "rogue-trader-detachment",
+   "name": "Rogue Trader Detachment",
+   "type": "Rogue Trader",
+   "source": "army",
+   "page": null,
+   "allyOnly": true,
+   "rogueTrader": true,
+   "notWith": [
+    "questoris-familia",
+    "legio-custodes"
+   ],
+   "unlock": "1 High Command (Rogue Trader Primus) · 3 Command (1 Prime) · 2 Transport · 1 Retinue · up to one per army",
+   "unlockedBy": null,
+   "requires": [],
+   "restrictions": [
+    "The High Command slot takes only a Rogue Trader Primus.",
+    "Other slots take Rogue Trader units, or Command units from the army lists named by the army's Imperial Warrants (Command slots only).",
+    "Up to one per army. It may be the army's Primary Detachment, or an extra detachment in an army whose Primary Detachment isn't from the Questoris Familia or Legio Custodes army list. As an extra detachment, its units' points don't count toward the Allied Detachment total, and none of its units may share the Primary Detachment's Faction."
+   ],
+   "rules": [],
+   "slots": [
+    {
+     "role": "High Command",
+     "prime": false,
+     "only": [
+      "rogue-trader-primus"
+     ],
+     "onlyLabel": "Rogue Trader Primus only"
+    },
+    {
+     "role": "Command",
+     "prime": true
+    },
+    {
+     "role": "Command",
+     "prime": false
+    },
+    {
+     "role": "Command",
+     "prime": false
+    },
+    {
+     "role": "Transport",
+     "prime": false
+    },
+    {
+     "role": "Transport",
+     "prime": false
+    },
+    {
+     "role": "Retinue",
+     "prime": false
+    }
+   ]
+  }
+ ]
+}

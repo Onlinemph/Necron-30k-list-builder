@@ -233,6 +233,8 @@ Mag Fire Groups of five or more dice in the unit's own Shooting Phase after stay
 Within (Feel No Pain (6+) for the unit the Keeper of Names is in), The Watch Answers (+1 Reaction Point with a
 Grauwacht Warlord or High Command) and Glasberg's +6" for Mag weapons other than Pistols; the builder applies the
 other Holds' changes.
+Rogue Trader lists play with their own units. The simulator doesn't load allied armies, so units a Rogue Trader's
+Imperial Warrant brings in from another army list (or any allied detachment) don't come into a battle.
 Profiles, rules and wargear come from the builder's own engine, so Legion rules, war-moons and wargear options
 apply exactly as they do in the app.
 

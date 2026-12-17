@@ -1,0 +1,30 @@
+{
+ "modifiers": [
+  {
+   "id": "master-of-machines",
+   "page": null,
+   "text": "A Rogue Trader with this upgrade has the Master of Machines and Battlesmith (2) Special Rules.",
+   "source": {
+    "type": "upgrade",
+    "name": "Master of Machines and Battlesmith (2)"
+   },
+   "appliesTo": {
+    "units": [
+     "rogue-trader-primus",
+     "rogue-trader-scion"
+    ]
+   },
+   "scope": "unit",
+   "stats": {},
+   "addRules": [
+    "Master of Machines",
+    "Battlesmith (2)"
+   ],
+   "removeRules": [],
+   "modifyRules": [],
+   "addTraits": [],
+   "addUnitTypes": [],
+   "condition": null
+  }
+ ]
+}

@@ -19,7 +19,8 @@
    "sameInDetachment": {
     "exempt": "Freebooters"
    }
-  }
+  },
+  "faction": "Orks"
  },
  "units": [
   {
