@@ -292,19 +292,19 @@
    "defId": "core-armoured-support"
   },
   {
-   "uid": "dmxryzrnihtrxwq",
+   "uid": "dmxscvjsshtiph9",
    "kind": "rogue trader",
    "name": "Rogue Trader Detachment (Rogue Traders)",
    "slots": [
     {
-     "uid": "smxryzrnihuz5ox",
+     "uid": "smxscvjsshulu1f",
      "role": "High Command",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrnii1fiwu",
+      "uid": "umxscvjssi1u3nk",
       "unitId": "rogue-traders:rogue-trader-primus",
       "counts": {
        "Rogue Trader Primus": 1
@@ -322,7 +322,7 @@
      "onlyLabel": "Rogue Trader Primus only"
     },
     {
-     "uid": "smxryzrnihvhk1x",
+     "uid": "smxscvjsshvrou0",
      "role": "Command",
      "prime": true,
      "flexible": false,
@@ -331,7 +331,7 @@
      "unit": null
     },
     {
-     "uid": "smxryzrnihw3jay",
+     "uid": "smxscvjsshwcfkc",
      "role": "Command",
      "prime": false,
      "flexible": false,
@@ -340,7 +340,7 @@
      "unit": null
     },
     {
-     "uid": "smxryzrnihxp2qy",
+     "uid": "smxscvjsshxo89q",
      "role": "Command",
      "prime": false,
      "flexible": false,
@@ -349,7 +349,7 @@
      "unit": null
     },
     {
-     "uid": "smxryzrnihyxgt1",
+     "uid": "smxscvjsshy315h",
      "role": "Transport",
      "prime": false,
      "flexible": false,
@@ -358,7 +358,7 @@
      "unit": null
     },
     {
-     "uid": "smxryzrnihzx8vk",
+     "uid": "smxscvjsshz1yn8",
      "role": "Transport",
      "prime": false,
      "flexible": false,
@@ -367,7 +367,7 @@
      "unit": null
     },
     {
-     "uid": "smxryzrnii0sewn",
+     "uid": "smxscvjssi0flnx",
      "role": "Retinue",
      "prime": false,
      "flexible": false,
@@ -380,19 +380,19 @@
    "ally": "rogue-traders"
   },
   {
-   "uid": "dmxryzrnii2x3oq",
+   "uid": "dmxscvjsti28bej",
    "kind": "auxiliary",
    "name": "First Strike (Imperialis Militia)",
    "slots": [
     {
-     "uid": "smxryzrnii351g2",
+     "uid": "smxscvjsti32rh7",
      "role": "Fast Attack",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrnii5zxav",
+      "uid": "umxscvjsti5um7k",
       "unitId": "imperialis-militia:militia-thunderbolt-heavy-fighter",
       "counts": {
        "Militia Thunderbolt": 1
@@ -402,14 +402,14 @@
      }
     },
     {
-     "uid": "smxryzrnii4y8ng",
+     "uid": "smxscvjsti49kj1",
      "role": "Fast Attack",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrnii62seq",
+      "uid": "umxscvjsti6qomd",
       "unitId": "imperialis-militia:militia-thunderbolt-heavy-fighter",
       "counts": {
        "Militia Thunderbolt": 1

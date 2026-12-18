@@ -254,9 +254,13 @@ function buildUnit(armyId, list, slot, detachment, side, allies = []) {
         ranged, melee, sergeant: /Sergeant|Command|Champion|Alpha/.test(r.unitType || '') || /Alpha|Sergeant|Champion|Exemplar|Prefector|Headsman|Huntmaster/.test(r.name),
         // taken in the Primary Detachment (Sworn Loyalty and Shadow of the Conquerer ask for it)
         primary: detachment.kind === 'primary',
+        // the army list it comes from (Comptroller asks whether a unit mixes Factions)
+        army: own,
       });
     }
   }
+  // the Mechanicum's Taghma Arcana Benefices and Prime Advantages (mechanicum.cjs)
+  require('./mechanicum.cjs').apply(models, { def, sel: s, slot });
   const rules = [...new Set(models.flatMap((m) => m.rules))];
   const unitTraits = [...new Set(models.flatMap((m) => m.traits))];
   const unitType = models[0] ? models[0].unitType : '';

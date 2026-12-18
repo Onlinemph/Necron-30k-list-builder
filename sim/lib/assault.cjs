@@ -319,7 +319,7 @@ function hatredAgainst(m, u, b) {
 // ---------- Challenge Sub-Phase ----------
 // a duellist's strike, with its gambit's effects (expected: D3 counts as 2)
 function strikeProfile(x, y, ex, ey, opts = {}) {
-  const tgt = { models: [y.m], statuses: y.u.statuses, vehicle: false, name: y.m.name, buff: gambitBuff(y, ey) };
+  const tgt = { models: [y.m], statuses: y.u.statuses, vehicle: false, name: y.m.name, buff: gambitBuff(y, ey, x) };
   // Hammerblow (Alexis Polux's gambit): the gambit's weapon profile and no other
   let w = ex.weapon || bestWeapon(x.m, tgt);
   if (ex.extraRules) w = Object.assign({}, w, { specialRules: [...(w.specialRules || []), ...ex.extraRules(w)] });
@@ -356,7 +356,12 @@ function strikeProfile(x, y, ex, ey, opts = {}) {
     return g;
   } };
 }
-function gambitBuff(x, e) {
+function gambitBuff(x, e, y) {
+  // Battle Meditation: Feel No Pain (6+) in a challenge, (5+) against a Weapon Skill as high as its own, unless it has
+  // Feel No Pain already (CONFIRMED)
+  const meditation = has(x.m.rules, 'Battle Meditation') && xOf(x.m.rules, 'Feel No Pain') == null
+    ? (y && num(y.m.p.WS, 0) >= num(x.m.p.WS, 0) ? 5 : 6) : null;
+  if (meditation) e = Object.assign({}, e || {}, { fnp: Math.min((e && e.fnp) || 7, meditation) });
   if (!e || (!e.tough && !e.toughSet && !e.ew && !e.fnp)) return x.u.buff;
   const b = Object.assign({ tough: 0, fnp: 7, shrouded: 7, ew: 0, attacks: 0, str: 0, ws: 0 }, x.u.buff || {});
   // toughExact: the Toughness is replaced, even by a lower value (the Death Guard's gambit)
@@ -651,6 +656,18 @@ function duel(state, c, A, B, challengerSide, tally) {
     // Strike: the side with Challenge Advantage first; the successful Hit Tests against each model are counted for
     // Archein of Wisdom
     const hitsNow = new Map([[A, 0], [B, 0]]);
+    // The Myrmidon's Path: a shot at the opponent before either model attacks (gambits.cjs)
+    for (const x of [adv, other(adv)]) {
+      const y = other(x), ex = effects.get(x);
+      if (!ex || !ex.myrmidonShot || x.m.wounds <= 0 || y.m.wounds <= 0) continue;
+      const pick = gambits.myrmidonShot(x, y);
+      if (!pick.w) continue;
+      const tgtY = { models: [y.m], statuses: y.u.statuses, vehicle: false, name: y.m.name, buff: gambitBuff(y, effects.get(y), x), x: y.u.x, y: y.u.y, r: 0, rules: y.u.rules };
+      const before = y.m.wounds;
+      resolveGroup(rangedGroup(x.m, pick.w, tgtY, { stationary: true }), tgtY, { dice: state.dice, onKill: (m) => state.onCasualty && state.onCasualty(m, y.u, x.u) });
+      inflicted.set(x, inflicted.get(x) + (before - y.m.wounds));
+      state.log(`      ${x.m.name} shoots ${y.m.name} with ${pick.w.name} (The Myrmidon's Path): ${before - y.m.wounds} wounds`);
+    }
     for (const [x, y] of [[adv, other(adv)], [other(adv), adv]]) {
       if (x.m.wounds <= 0 || y.m.wounds <= 0) continue;
       const ex = effects.get(x), ey = effects.get(y);
@@ -658,7 +675,7 @@ function duel(state, c, A, B, challengerSide, tally) {
       // The Breaker (Perturabo): no attacks; a friendly Iron Warriors unit within 12" shoots the opponent instead,
       // Snap Shots, no Blast or Template, every wound on the model in the challenge
       if (ex.breaker) {
-        const tgtY = { models: [y.m], statuses: y.u.statuses, vehicle: false, name: y.m.name, buff: gambitBuff(y, ey), x: y.u.x, y: y.u.y, r: 0, rules: y.u.rules };
+        const tgtY = { models: [y.m], statuses: y.u.statuses, vehicle: false, name: y.m.name, buff: gambitBuff(y, ey, x), x: y.u.x, y: y.u.y, r: 0, rules: y.u.rules };
         const gun = state.units.find((u) => u.side === x.u.side && !u.destroyed && u.arrived && !u.embarkedIn && !u.lockedWith.size && legions.is(u, 'Iron Warriors')
           && alive(u).some((m) => m.ranged.length) && gap(u, y.u) <= 12);
         if (gun) {

@@ -217,7 +217,8 @@ function onShot(state, shooter, target) {
   if (self) {
     const buffOpt = (name, fx, mult, until, extra = 0) => ({ name, unit: target, value: (base - incoming(state, shooter, target, fx)) * mult + extra, apply: () => addBuff(target, fx, until) });
     if (mostTrait(target, 'Smokescreen')) opts.push(buffOpt('Smokescreen', { shrouded: 5 }, 1.3, 'phase'));
-    if (mostTrait(target, 'Shield')) opts.push(buffOpt('Shieldwall!', { tough: 1 }, 1.2, 'phase'));
+    // Wall Breaker: no Shieldwall! against its unit's shooting (CONFIRMED)
+    if (mostTrait(target, 'Shield') && !has(shooter.rules, 'Wall Breaker')) opts.push(buffOpt('Shieldwall!', { tough: 1 }, 1.2, 'phase'));
     // Bestial Savagery (Space Wolves): Feel No Pain (5+) for the phase; after Step 11 a Set-up Move at the shooter, and
     // reaching it counts as a successful charge, with its Morale Sub-Phase checks passed (CONFIRMED)
     // Force Barrier (Telekinesis, a Reaction and Blessing; CONFIRMED, rulebook): the Telekine's unit, shot at, manifests

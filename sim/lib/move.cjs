@@ -524,20 +524,35 @@ function battlesmith(state, side) {
       const x = xOf(m.rules, 'Battlesmith');
       if (!x) continue;
       const repair = x + ((m.items || []).some((i) => /^Servo-arm/i.test(i)) ? 1 : 0);
+      // An Endless Servitude (Lacrymaerta): Battlesmith also heals Infantry, and may Reassemble its Tech-thrall unit
+      // with X more Tech-thralls, once a turn (CONFIRMED)
+      const servitude = has(m.rules, 'An Endless Servitude');
       let best = null;
+      const thralls = servitude && !u.turn.reassembled && (/Tech[- ]Thrall/i.test(u.name) || u.models.some((q) => has(q.rules, 'Tech-thralls')))
+        ? u.models.find((q) => !q.joinedFrom && /Thrall/i.test(q.name)) : null;
+      if (thralls) best = { kind: 'reassemble', v: x * (u.kpPts ?? u.pts) / Math.max(1, u.models.filter((q) => !q.joinedFrom).length), tmpl: thralls };
       for (const t of state.units) {
         if (t.side !== side || t.destroyed || !t.arrived || t.embarkedIn || (t !== u && gap(u, t) > 6)) continue;
         const vpw = t.pts / Math.max(1, t.models.reduce((s, q) => s + q.maxWounds, 0));
         for (const tm of alive(t)) {
-          if (tm === m || !(tm.vehicle || /Automata|Walker/.test(tm.unitType))) continue;
+          if (tm === m || !(tm.vehicle || /Automata|Walker/.test(tm.unitType) || (servitude && /Infantry/.test(tm.unitType)))) continue;
           const heal = Math.min(repair, tm.maxWounds - tm.wounds) * vpw;
           const restore = Math.min(x, t.statuses.size) * t.pts / 6;
           const v = Math.max(heal, restore);
           if (v > 0 && (!best || v > best.v)) best = { t, tm, v, kind: heal >= restore ? 'repair' : 'restore' };
         }
       }
-      if (!best || !check(state, u, 'IN', 0, `Battlesmith on ${best.t.name}`)) continue;
-      if (best.kind === 'repair') {
+      if (!best || !check(state, u, 'IN', 0, `Battlesmith on ${best.t ? best.t.name : u.name}`)) continue;
+      if (best.kind === 'reassemble') {
+        for (let i = 0; i < x; i++) {
+          const fresh = Object.assign({}, best.tmpl, { wounds: best.tmpl.maxWounds, rules: [...best.tmpl.rules] });
+          delete fresh.inChallenge; delete fresh.disgraced; delete fresh.cast;
+          u.models.push(fresh);
+        }
+        u.turn.reassembled = true;
+        u.r = footprint(u);
+        state.log(`  ${m.name} reassembles ${x} Tech-thralls into ${u.name} (An Endless Servitude)`);
+      } else if (best.kind === 'repair') {
         const n = Math.min(repair, best.tm.maxWounds - best.tm.wounds);
         best.tm.wounds += n;
         state.log(`  ${m.name} repairs ${best.tm.name}: ${n} back (Battlesmith)`);

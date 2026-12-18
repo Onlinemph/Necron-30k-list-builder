@@ -239,11 +239,47 @@ Pyroclasts they replaced are the best unit for their points in the field. The Th
 nothing either. The Thunderbolts and the Krios Venators (5% survived) did least.
 
 The screen also found what the simulator didn't play. Now played: Phased Refractor Shields (Castellax, Vorax,
-Scyllax), Irregulars (Militia) and rear-mounted guns, which a vehicle always facing the enemy never fired. Still not
-played, so these units are likely underrated: Cybertheurgy and the Mechanicum sub-faction (Taghma) rules, Independent
-Fire (Malcadors), Armoured Warfare and Tank Commander (Solar Auxilia command tanks), Battle Meditation (Myrmidons),
-Repair Automata, Medic, Shock Ram and the Rapier Section's own rule. The All-Terrain Patrol has no models at its
-smallest size in the data, and the Ordinatus sonic destructor has no profile.
+Scyllax), Irregulars (Militia), rear-mounted guns, which a vehicle always facing the enemy never fired, and the
+Mechanicum's Taghma rules (below). Still not played, so these units may be underrated: Cybertheurgy, Independent
+Fire (Malcadors), Armoured Warfare and Tank Commander (Solar Auxilia command tanks), Repair Automata, Medic, Shock
+Ram and the Rapier Section's own rule. The All-Terrain Patrol has no models at its smallest size in the data, and
+the Ordinatus sonic destructor has no profile.
+
+### Mechanicum Taghma rules
+
+Each Mechanicum unit belongs to one of seven Taghma (a trait fixed on its datasheet, or picked for a Magos or
+Tech-priest), and each Taghma gives Magi and Tech-priests an Arcana Benefice and some units a Prime Advantage
+(`lib/mechanicum.cjs`, CONFIRMED from data/bsdata/common.json). Played: The Engram of Authority (Archimandrite: +1
+Leadership and Cool, and it may join other Factions' units), The Deus Machina (Cybernetica: a unit with such a Magos
+and Automata holds markers), An Endless Servitude (Lacrymaerta: Battlesmith heals Infantry and adds Tech-thralls),
+Protector of Iron (Macrotek: a 6+ Invulnerable Save for a vehicle within 3", picked at the start of every phase),
+The Strength of Ages and The Myrmidon's Path (Myrmidax: +1 Wound, Battle Meditation, Bulky, Heavy; a gambit that
+shoots the opponent before the Strike Step), Wall Breaker (Reductor: +1 Strength against Stationary vehicles and
+Fortifications, no Shieldwall! against it), the Prime Advantages Paragon of Metal, Prime Specimens, Prime Conveyor
+and Thallaxi Principe, and the rules most Magi carry: Comptroller (X) (+X VP on a marker their unit holds, unless the
+unit mixes Factions or is mostly Command), Master of Machines (they join Automata) and Battle Meditation (Feel No
+Pain (6+) in a challenge, (5+) against an equal or better Weapon Skill). Not played: Even the Deathless May Know
+Fear (Malagra), which only touches Mechanicum enemies; the Taghma Apex Detachments, which a Rogue Trader army can't
+take (its High Command slot is the Primus's); and everything that needs Cybertheurgy (Power of the Machine Spirit,
+Theurgika Maximus). The repo has the four Cybertheurgic Statuses' texts but not the Rites that give them; in the
+data only a Tech-priest takes a Rite (one of three), and no Magos has one, so leaving it out costs these lists
+little. The builder shows the four Prime Advantages' names but not their profile changes; the simulator applies
+those itself. A character still won't join a unit that Deep Strikes unless it has Deep Strike too, so a Magos walks
+alone beside Thallax and Ursarax.
+
+With those rules, against the strength field (228 games each):
+
+| List | Score |
+|---|---|
+| Salamanders strength list | 72% |
+| ... its Pyroclasts and Predators traded for a Reductor Magos, seventeen Thallax and seven Ursarax | 48% |
+| ... its Pyroclasts and Predators traded for a Cybernetica Magos and eleven Castellax (the Magos leads the Destructors, so they hold markers) | 39% |
+| No Legion units (above), its Archimandrite Magos now with its Benefice | 24% |
+| A Rogue Trader army on Mechanicum: Arlatax (Paragon of Metal) and Myrmidon Destructors for the Apex, Magi with Castellax and Thallax, Auxilia Lasrifles and Rapiers | 22% |
+
+The Myrmidon Destructors earned their points (323 destroyed a battle for 330, 78% survived), and their Lords use
+The Myrmidon's Path. Nothing else did: Castellax survive (about 70%) but their mauler bolt cannons barely scratch
+power armour, Arlatax died in 62% of battles, and neither list beat the Salamanders units it replaced.
 
 From code:
 

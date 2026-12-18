@@ -274,19 +274,19 @@
    "defId": "core-armoured-support"
   },
   {
-   "uid": "dmxryzrmlgm6qoc",
+   "uid": "dmxscvjrfgmcj3q",
    "kind": "rogue trader",
    "name": "Rogue Trader Detachment (Rogue Traders)",
    "slots": [
     {
-     "uid": "smxryzrmlgnlwcl",
+     "uid": "smxscvjrfgnfmyp",
      "role": "High Command",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrmlguwepl",
+      "uid": "umxscvjrfguop67",
       "unitId": "rogue-traders:rogue-trader-primus",
       "counts": {
        "Rogue Trader Primus": 1
@@ -304,7 +304,7 @@
      "onlyLabel": "Rogue Trader Primus only"
     },
     {
-     "uid": "smxryzrmlgoen9d",
+     "uid": "smxscvjrfgorw9m",
      "role": "Command",
      "prime": true,
      "flexible": false,
@@ -313,7 +313,7 @@
      "unit": null
     },
     {
-     "uid": "smxryzrmlgpkbq0",
+     "uid": "smxscvjrfgp6ts5",
      "role": "Command",
      "prime": false,
      "flexible": false,
@@ -322,7 +322,7 @@
      "unit": null
     },
     {
-     "uid": "smxryzrmlgqcbc2",
+     "uid": "smxscvjrfgq38ae",
      "role": "Command",
      "prime": false,
      "flexible": false,
@@ -331,7 +331,7 @@
      "unit": null
     },
     {
-     "uid": "smxryzrmlgrjf6q",
+     "uid": "smxscvjrfgr6uvf",
      "role": "Transport",
      "prime": false,
      "flexible": false,
@@ -340,7 +340,7 @@
      "unit": null
     },
     {
-     "uid": "smxryzrmlgsyngs",
+     "uid": "smxscvjrfgsf5ud",
      "role": "Transport",
      "prime": false,
      "flexible": false,
@@ -349,7 +349,7 @@
      "unit": null
     },
     {
-     "uid": "smxryzrmlgtldok",
+     "uid": "smxscvjrfgtcbvm",
      "role": "Retinue",
      "prime": false,
      "flexible": false,
@@ -362,19 +362,19 @@
    "ally": "rogue-traders"
   },
   {
-   "uid": "dmxryzrmlgvc7bl",
+   "uid": "dmxscvjrfgvr5j9",
    "kind": "auxiliary",
    "name": "Tactical Support (Solar Auxilia)",
    "slots": [
     {
-     "uid": "smxryzrmlgwuwzy",
+     "uid": "smxscvjrfgwd00x",
      "role": "Troops",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrmlh04d6f",
+      "uid": "umxscvjrfh0w1oj",
       "unitId": "solar-auxilia:lasrifle-section",
       "counts": {
        "Auxilia Sergeant": 1,
@@ -385,14 +385,14 @@
      }
     },
     {
-     "uid": "smxryzrmlgx4ukf",
+     "uid": "smxscvjrfgx4inr",
      "role": "Troops",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrmlh1vtko",
+      "uid": "umxscvjrfh1lwbh",
       "unitId": "solar-auxilia:lasrifle-section",
       "counts": {
        "Auxilia Sergeant": 1,
@@ -403,14 +403,14 @@
      }
     },
     {
-     "uid": "smxryzrmlgyc80q",
+     "uid": "smxscvjrfgypzvz",
      "role": "Support",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrmlh2j4up",
+      "uid": "umxscvjrfh2du6f",
       "unitId": "solar-auxilia:rapier-section",
       "counts": {
        "Rapier Gunner": 4,
@@ -425,14 +425,14 @@
      }
     },
     {
-     "uid": "smxryzrmlgz2hma",
+     "uid": "smxscvjrfgzymfi",
      "role": "Support",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrmlh3nrtg",
+      "uid": "umxscvjrfh3sctc",
       "unitId": "solar-auxilia:rapier-section",
       "counts": {
        "Rapier Gunner": 2,

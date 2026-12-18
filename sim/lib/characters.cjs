@@ -27,7 +27,10 @@ function canJoin(c, h) {
   if (hm.some((m) => /Flyer|Fortification/.test(m.unitType) || m.vehicle)) return false;
   // a character joins units of its own army list (ASSUMPTION: the rulebook allows mixed Factions at a penalty the
   // simulator doesn't play, so it doesn't mix them); a Rogue Trader joins anyone's (Welcome in Every Court, CONFIRMED)
-  if (c.armyId && h.armyId && c.armyId !== h.armyId && !(cm.traits || []).includes('Rogue Trader')) return false;
+  // and so does a model with The Engram of Authority (CONFIRMED)
+  if (c.armyId && h.armyId && c.armyId !== h.armyId && !(cm.traits || []).includes('Rogue Trader') && !cm.engram) return false;
+  // Cortex Corruption: its unit can't be joined (CONFIRMED)
+  if (hm.some((m) => has(m.rules, 'Cortex Corruption'))) return false;
   if (hm.some((m) => has(m.rules, 'Lone Killer')) || has(cm.rules, 'Lone Killer')) return false;
   const malefic = (m) => /Malefic/.test(m.unitType);
   // The Power of the Word (Lorgar), Lord of the Blessed (Erebus): he may join Malefic units as if he were Malefic
@@ -36,8 +39,10 @@ function canJoin(c, h) {
   if (has(h.rules, 'Corax’s Shame') && /^Corvus Corax/.test(cm.name || '')) return false;
   if (has(h.rules, 'Wolf-kin of Russ') && !/^Leman Russ/.test(cm.name || '')) return false;
   // a Paragon joins Infantry; anyone else joins models that move as they do
+  // Master of Machines, Master of Automata: it may also join a unit that includes Automata (CONFIRMED)
+  const automataOK = (has(cm.rules, 'Master of Machines') || has(cm.rules, 'Master of Automata')) && hm.some((m) => /Automata/.test(m.unitType));
   if (kind(cm) === 'Paragon') { if (!hm.some((m) => /Infantry/.test(m.unitType))) return false; }
-  else if (!hm.some((m) => kind(m) === kind(cm))) return false;
+  else if (!hm.some((m) => kind(m) === kind(cm)) && !automataOK) return false;
   if (ALL_OR_NOTHING.some((r) => has(h.rules, r) && !has(cm.rules, r))) return false;
   // Bitter Duty: only with others that have it; Ravening Madmen: joined only by models that have it (CONFIRMED)
   if (has(h.rules, 'Bitter Duty') !== has(cm.rules, 'Bitter Duty')) return false;
@@ -63,6 +68,11 @@ function hostValue(state, c, h, foes) {
   if (alive(h).some((m) => /Line/.test((m.rules || []).join()))) v += 8;
   // don't slow a fast unit down
   if (num(cm.p.M, 6) < Math.min(...alive(h).map((m) => num(m.p.M, 6)))) v -= 15;
+  // The Deus Machina lets Automata hold markers; Comptroller adds to what the unit scores on one (mechanicum.cjs)
+  const mech = require('./mechanicum.cjs');
+  if (cm.deusMachina && alive(h).some((m) => /Automata/.test(m.unitType)) && !mech.deusMachina(alive(h))) v += 30;
+  const ctrl = mech.comptroller([...alive(h), cm]);
+  if (ctrl && !alive(h).some((m) => /Automata/.test(m.unitType) && !cm.deusMachina) && !has(h.rules, 'Heedless')) v += 6 * ctrl;
   // a character without the unit's Legion Trait (a Rogue Trader) switches off its Legion Tactica and Advanced
   // Reaction, which need every model to have it: weighed at a quarter of the unit's points
   if (stripsTactica(c, h)) v -= 0.25 * h.pts;
@@ -123,6 +133,8 @@ function attach(state, c, h) {
   h.pts += c.pts;
   h.psyker = h.psyker || c.psyker;
   h.rules = [...new Set([...h.rules, ...m.rules.filter((r) => !ALL_OR_NOTHING.some((x) => r.startsWith(x)))])];
+  // Wall Breaker: attacks made by the unit it's part of (CONFIRMED)
+  if (has(m.rules, 'Wall Breaker')) for (const x of h.models) if (!has(x.rules, 'Wall Breaker')) x.rules = [...x.rules, 'Wall Breaker'];
   h.traits = [...new Set([...h.traits, ...(m.traits || [])])];
   // Void Commander (Alexis Polux) with a Breacher Squad, Master of the Justaerin (Ezekyle Abaddon) with a Justaerin
   // Terminator Squad: the unit gains Deep Strike (CONFIRMED; the Feel No Pain on arrival is in move.cjs)

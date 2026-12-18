@@ -156,7 +156,8 @@ function fillRequired(E, sel) {
     if (!o.required || sel.options[o.id]) continue;
     const c = [...E.choicesFor(o, sel)].sort((a, b) => (a.points || 0) - (b.points || 0))[0];
     if (!c) continue;
-    sel.options[o.id] = o.kind === 'perModel' ? { [c.name]: E.modelCounts(sel)[o.model] || 1 } : o.kind === 'any' ? [c.name] : c.name;
+    const picks = (o.required && o.required.picks) || o.perModelPicks || 1;
+    sel.options[o.id] = o.kind === 'perModel' ? { [c.name]: (E.modelCounts(sel)[o.model] || 1) * picks } : o.kind === 'any' ? [c.name] : c.name;
   }
   return sel;
 }
@@ -188,6 +189,7 @@ function coalition(name, { warrants, command, dets }) {
       const sel = E.newSelection(`${legion}:${x.id}`);
       Object.assign(sel.options, x.options || {});
       Object.assign(sel.counts, x.counts || {});
+      if (x.primeAdvantage) sel.primeAdvantage = x.primeAdvantage;
       d.slots[i].unit = fillRequired(E, sel);
     });
     army.detachments.push(d);
@@ -363,6 +365,76 @@ out.push(['coalition-terminators-rapiers', coalition('Rogue Trader Coalition (Te
     ['core-shock-assault', 'iron-hands', [['gorgon-terminator-squad'], ['gorgon-terminator-squad']]],
     ['core-shock-assault', 'iron-warriors', [['tyrant-siege-terminator-squad']]],
     ['core-tactical-support', 'solar-auxilia', [null, null, RAPIERS(4), RAPIERS(4)]],
+  ],
+})]);
+// ---------- Mechanicum units with their Taghma rules ----------
+/** A unit made here: { id, options, counts } under the army's prefix, required picks the cheapest. */
+function made(E, armyId, x) {
+  const sel = E.newSelection(`${armyId}:${x.id}`);
+  Object.assign(sel.options, x.options || {});
+  Object.assign(sel.counts, x.counts || {});
+  if (x.primeAdvantage) sel.primeAdvantage = x.primeAdvantage;
+  return fillRequired(E, sel);
+}
+const MAGOS = (taghma) => ({ id: 'magos', options: { 'unit-mechanicum-sub-faction': taghma } });
+/**
+ * The Salamanders strength list with some detachments (drop: defIds) traded for a Rogue Trader Detachment: a
+ * Primus with these Warrants and warrant Command units, and the detachments they unlock ([defId, army, [units]]).
+ */
+function withRogueTrader(name, { drop, warrants, command, dets }) {
+  const allies = [...new Set(['rogue-traders', ...dets.map((d) => d[1]), ...command.map((c) => c[0])])].sort();
+  const { E } = loadArmyData('salamanders', allies);
+  const army = JSON.parse(JSON.stringify(STRONG));
+  army.name = name;
+  for (const d of army.detachments) for (const sl of d.slots) if (sl.unit) sl.unit.options = sl.unit.options || {};
+  army.detachments = army.detachments.filter((d) => !drop.includes(d.defId));
+  const rt = E.detachmentFromDef('rogue-traders:rogue-trader-detachment');
+  rt.slots[0].unit = E.newSelection('rogue-traders:rogue-trader-primus');
+  rt.slots[0].unit.options.warrants = warrants;
+  army.detachments.push(rt);
+  E.setArmy(army);
+  command.forEach(([armyId, x], i) => { rt.slots[1 + i].unit = made(E, armyId, x); });
+  E.setArmy(army);
+  for (const [defId, armyId, units] of dets) {
+    const d = E.detachmentFromDef(defId, { ally: armyId });
+    units.forEach((x, i) => { if (x) d.slots[i].unit = made(E, armyId, x); });
+    army.detachments.push(d);
+  }
+  return { army, pts: check(E, army, name) };
+}
+const CASTELLAX = (n) => ({ id: 'castellax-battle-maniple', counts: { Castellax: n } });
+const DESTRUCTORS = (n) => ({ id: 'castellax-destructor-maniple', counts: { Castellax: n } });
+const THALLAX = (n) => ({ id: 'thallax-cohort', counts: { Thallax: n } });
+const URSARAX = (n) => ({ id: 'ursarax-cohort', counts: { Ursarax: n } });
+// Castellax with a Cybernetica Magos (The Deus Machina lets their unit hold markers; Comptroller adds 2 VP there),
+// for the Pyroclasts and the Predators
+out.push(['salamanders-castellax', withRogueTrader('Salamanders with Castellax', {
+  drop: ['core-shock-assault', 'core-armoured-support'], warrants: [MECH],
+  command: [['mechanicum', MAGOS('Cybernetica')]],
+  dets: [
+    ['core-shock-assault', 'mechanicum', [DESTRUCTORS(3), DESTRUCTORS(3)]],
+    ['core-tactical-support', 'mechanicum', [null, null, CASTELLAX(3), CASTELLAX(2)]],
+  ],
+})]);
+// Thallax with a Reductor Magos (Wall Breaker, Comptroller), and Ursarax, for the Pyroclasts and the Predators
+out.push(['salamanders-thallax', withRogueTrader('Salamanders with Thallax', {
+  drop: ['core-shock-assault', 'core-armoured-support'], warrants: [MECH],
+  command: [['mechanicum', MAGOS('Reductor')]],
+  dets: [
+    ['core-tactical-support', 'mechanicum', [null, null, THALLAX(9), THALLAX(8)]],
+    ['core-shock-assault', 'mechanicum', [URSARAX(7)]],
+  ],
+})]);
+// a Rogue Trader army on Mechanicum: Myrmidons and an Arlatax Paragon of Metal for the Primus's Apex, Magi with
+// Castellax and Thallax, and Auxilia Lasrifles and Rapiers under a Line Command Section to hold markers
+out.push(['mechanicum-rt', coalition('Rogue Trader Mechanicum', {
+  warrants: [MECH, AUX],
+  command: [{ unit: 'mechanicum:magos', options: { 'unit-mechanicum-sub-faction': 'Cybernetica' } }, { unit: 'mechanicum:magos', options: { 'unit-mechanicum-sub-faction': 'Reductor' } }, { unit: 'solar-auxilia:line-command-section' }],
+  dets: [
+    ['core-army-vanguard', 'mechanicum', [{ id: 'arlatax-battle-maniple', primeAdvantage: 'Paragon of Metal', counts: { Arlatax: 4 } }, { id: 'myrmidon-destructor-host', counts: { Destructor: 6 } }, { id: 'myrmidon-destructor-host', counts: { Destructor: 6 } }]],
+    ['core-shock-assault', 'mechanicum', [DESTRUCTORS(6), DESTRUCTORS(6)]],
+    ['core-tactical-support', 'mechanicum', [null, null, THALLAX(9), THALLAX(9)]],
+    ['core-tactical-support', 'solar-auxilia', [LASRIFLES, LASRIFLES, RAPIERS(3), RAPIERS(2)]],
   ],
 })]);
 // The Salamanders strength list trading its four Predators for a Rogue Trader Detachment: a Primus whose Warrant

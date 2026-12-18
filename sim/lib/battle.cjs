@@ -10,6 +10,7 @@ const { makeTable, gap, dist, inside, lineOfSight, W, H } = require('./table.cjs
 const { setupMission, rollMission, fits, touches } = require('./mission.cjs');
 const { buildArmy, footprint } = require('./army.cjs');
 const { alive, check, addStatus, canHold, charOf } = require('./checks.cjs');
+const mechanicum = require('./mechanicum.cjs');
 const { shootingAttack, moraleSubPhase } = require('./shoot.cjs');
 const { reservesSubPhase, moveSubPhase, routSubPhase, moveUnit, canCarry, mustDeepStrike, onMarker, emergencySpot, removeWithin } = require('./move.cjs');
 const { assaultPhase, canReact, unlock } = require('./assault.cjs');
@@ -335,6 +336,8 @@ function playerTurn(state, side) {
   state.reactionsLeft[1 - side] = core.reactionAllotment(state.armies[1 - side].pointsLimit, master) + watchAnswers(state, 1 - side);
   // ---- Start Phase ----
   state.phase = 'start';
+  // Protector of Iron picks its vehicle at the start of every phase (mechanicum.cjs)
+  mechanicum.protector(state);
   startPhase(state, side);
   // Tranquillity, in the Start Phase's Effects Sub-Phase (psychic.cjs)
   psychic.startPhase(state, side);
@@ -342,6 +345,7 @@ function playerTurn(state, side) {
   require('./plan.cjs').update(state, side);
   // ---- Movement Phase ----
   state.phase = 'movement';
+  mechanicum.protector(state);
   // Aerial Reserves and the Flyers on a Combat Assignment follow their own rules (flyers.cjs), so they sit out
   // move.cjs's Reserves and Move Sub-Phases, whose rules don't touch them
   flyers.reservesSubPhase(state, side);
@@ -355,6 +359,7 @@ function playerTurn(state, side) {
   routSubPhase(state, side);
   // ---- Shooting Phase ----
   state.phase = 'shooting';
+  mechanicum.protector(state);
   shootingPhase(state, side);
   moraleSubPhase(state);
   // at the end of the Shooting Phase the Flyers go back to Aerial Reserves (CONFIRMED)
@@ -362,6 +367,7 @@ function playerTurn(state, side) {
   reactions.clearBuffs(state, 'phase');
   // ---- Assault Phase ----
   state.phase = 'assault';
+  mechanicum.protector(state);
   markHeld(state);
   assaultPhase(state, side);
   reactions.clearBuffs(state, 'phase');

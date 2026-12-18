@@ -2,6 +2,7 @@
 // Attack resolution: Hit Tests, Wound Tests or Armour Penetration, saves, Damage Mitigation and damage, for both
 // Shooting Attacks and Strike Groups in combat. Rule wording follows the HH3 texts in data/bsdata/common.json.
 const { num, save, xOf, argOf, has, rel, hitNeedBS, hitNeedWS, woundNeed } = require('./rules.cjs');
+const mechanicum = require('./mechanicum.cjs');
 const core = require('./core.cjs');
 const legions = require('./legions.cjs');
 
@@ -181,7 +182,7 @@ function resolveGroup(g, target, ctx) {
         // a Penetrating Hit may be saved by the vehicle's Invulnerable Save (the Medusa Shroud's 5+ against shooting,
         // Rangdan wargear) or Cover Save, then Shrouded; a Glancing Hit gets no save (CONFIRMED)
         if (pens) {
-          const vinv = Math.min(invSave(victim, g), !g.melee && (victim.items || []).includes('Medusa Shroud') ? 5 : 7, !g.melee && ctx.coverSave ? ctx.coverSave : 7);
+          const vinv = Math.min(invSave(victim, g), target.protected ? 6 : 7, !g.melee && (victim.items || []).includes('Medusa Shroud') ? 5 : 7, !g.melee && ctx.coverSave ? ctx.coverSave : 7);
           if (vinv <= 6 && dice.d6() >= vinv) continue;
           const shr = bloodCrow(g, (ctx.noShrouded ? 7 : Math.min(ctx.shrouded || 7, target.buff?.shrouded || 7, xOf(victim.rules, 'Shrouded') || 7)));
           if (!g.melee && shr <= 6 && dice.d6() >= shr) continue;
@@ -294,6 +295,8 @@ function rangedGroup(model, w, target, opts) {
   // a rule may name two Characteristics ("Ordnance (RS & AP)"); R (Range) is applied in fire.cjs
   if ((stationary || opts.heavyOK) && heavy) for (const c of statsOf(heavy)) { if (c === 'FP') FP += 1; else if (c === 'S' || c === 'RS') S += 1; else if (c === 'D') D += 1; else if (c === 'AP') AP = Math.max(2, AP - 1); else if (c === 'BS') BS += 1; }
   if (stationary && ord) for (const c of statsOf(ord)) { if (c === 'FP') FP *= 2; else if (c === 'S' || c === 'RS') S *= 2; else if (c === 'D') D *= 2; else if (c === 'AP') AP = 2; }
+  // Wall Breaker: +1 Strength at a Building, Fortification or Stationary vehicle (mechanicum.cjs)
+  if (mechanicum.wallBreaker(model, target)) S += 1;
   // a pair or more of the weapon ("Two ... Mounted") multiplies Firepower after Heavy and Ordnance
   FP *= (w.count || 1);
   const aliveN = target.models.filter((m) => m.wounds > 0).length;
@@ -337,6 +340,7 @@ function meleeGroup(model, w, target, opts) {
     for (const x of imps) { if (x === 'A' || x === 'AM' || x === 'Attacks') A += 1; else if (x === 'S' || x === 'SM' || x === 'Strength') S += 1; else if (x === 'WS') ws += 1; }
   }
   if (opts.mods) { A += opts.mods.attacks || 0; S += opts.mods.str || 0; ws += opts.mods.ws || 0; }
+  if (mechanicum.wallBreaker(model, target)) S += 1;
   // Disgraced: the model's Weapon Skill is halved (SHEET)
   if (model.disgraced) ws = Math.floor(ws / 2);
   const reap = Math.max(xOf(model.rules, 'Reaping Blow') || 0, xOf(rules, 'Reaping Blow') || 0);
@@ -363,7 +367,7 @@ function expectedGroup(g, target, ctx = {}) {
     const av = num(t.p.SIDE ?? t.p.FRONT, 10);
     let p = 0; for (let r = 1; r <= 6; r++) if (g.S + r > av || (has(g.rules, 'Armourbane') && g.S + r >= av)) p += 1 / 6; else if (g.S + r === av) p += 0.5 / 6;
     const shr = g.melee ? 7 : Math.min(xOf(t.rules, 'Shrouded') || 7, target.buff?.shrouded || 7);
-    const vinv = Math.min(invSave(t, g), !g.melee && (t.items || []).includes('Medusa Shroud') ? 5 : 7, !g.melee && ctx.coverSave ? ctx.coverSave : 7);
+    const vinv = Math.min(invSave(t, g), target.protected ? 6 : 7, !g.melee && (t.items || []).includes('Medusa Shroud') ? 5 : 7, !g.melee && ctx.coverSave ? ctx.coverSave : 7);
     return g.attacks * pHit * p * Math.min(g.D, num(t.p.HP, 1)) * (shr <= 6 ? (shr - 1) / 6 : 1) * (vinv <= 6 ? (vinv - 1) / 6 : 1);
   }
   const need = woundNeed(g.S - (!g.melee && legions.is(target, 'Iron Hands') ? 1 : 0), majority(target, 'T', 4) + (target.buff?.tough || 0));

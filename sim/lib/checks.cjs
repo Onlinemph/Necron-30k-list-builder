@@ -185,7 +185,9 @@ function canHold(unit) {
   // Irregulars still control or contest a marker while Pinned, Stunned or Suppressed (CONFIRMED; scoring.cjs caps it)
   if (BLOCKING.some((s) => unit.statuses.has(s)) && !irregular(unit)) return false;
   const a = alive(unit);
-  if (!a.length || a.every((m) => num(m.p.M, 0) === 0) || a.some((m) => /Automata/.test(m.unitType))) return false;
+  if (!a.length || a.every((m) => num(m.p.M, 0) === 0)) return false;
+  // Automata hold nothing, unless The Deus Machina lets their unit (mechanicum.cjs)
+  if (a.some((m) => /Automata/.test(m.unitType)) && !require('./mechanicum.cjs').deusMachina(a)) return false;
   return !has(unit.rules, 'Heedless');
 }
 

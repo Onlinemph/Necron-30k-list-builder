@@ -106,6 +106,14 @@ const GAMBITS = [
   },
   // Grauwacht (data-grauwacht.js): +1 Focus and Critical Hit (6+) for a Command or Champion model
   { name: "Officer's Measure", can: (m) => traitOf(m, 'Grauwacht') && /Command|Champion/.test(m.unitType || ''), make: () => ({ focus: 1, crit: 6 }) },
+  // The Myrmidon's Path (Myrmidax, CONFIRMED): an extra Focus die, the highest discarded; in the Strike Step, before
+  // either model attacks, a Shooting Attack with one ranged weapon (no Blast, Template or Barrage) at the opponent, as
+  // if 1" away and in sight (assault.cjs)
+  {
+    name: "The Myrmidon's Path", can: (m) => m.taghma === 'Myrmidax' || has(m.rules, "The Myrmidon's Path"),
+    estimate: (state, me, opp) => ({ focusDice: 'low', myrmidonShot: true, shotWounds: opp ? myrmidonShot(me, opp).wounds : 0 }),
+    make: () => ({ focusDice: 'low', myrmidonShot: true }),
+  },
   // character gambits with plain number effects (data/bsdata/common.json)
   { name: 'Biological Overload', can: (m) => has(m.rules, 'Biological Overload'), make: () => ({ focus: 3, attacks: 3 }) },
   { name: 'Tempered by War', can: (m) => has(m.rules, 'Tempered by War'), make: () => ({ toughSet: 8 }) },
@@ -223,6 +231,18 @@ const GAMBITS = [
   },
 ];
 
+/** The Myrmidon's Path's shot: the ranged weapon that does most to the opponent, and its expected wounds. */
+function myrmidonShot(me, opp) {
+  const { rangedGroup, expectedGroup } = require('./attack.cjs');
+  const tgt = { models: [opp.m], statuses: opp.u.statuses, vehicle: false, name: opp.m.name, rules: opp.u.rules };
+  let best = { w: null, wounds: 0 };
+  for (const w of me.m.ranged || []) {
+    if (['Blast', 'Template', 'Barrage'].some((r) => has(w.specialRules, r))) continue;
+    const wounds = expectedGroup(rangedGroup(me.m, w, tgt, { stationary: true }), tgt);
+    if (wounds > best.wounds) best = { w, wounds };
+  }
+  return best;
+}
 /** The gambits a model may pick (me: {u, m}; round: the challenge round; opp: the opponent {u, m}, when known). */
 const available = (m, me, round = 1, opp = null) => GAMBITS.filter((g) => (!g.first || round === 1) && g.can(m, me, opp));
 /** Expected Focus Roll change from a gambit's effects (an extra die kept high is worth about +1). */
@@ -279,6 +299,8 @@ function value(state, me, opp, duel, opts, g) {
   if (e.noEscape) v += opts.favoured ? 0.15 : -0.4;
   // Dirty Fighter: the extra attack before the Focus Roll (opts.dirty: its expected wounds)
   if (e.dirty) v += opts.dirty || 0;
+  // The Myrmidon's Path: the shot before the Strike Step
+  if (e.myrmidonShot) v += e.shotWounds || 0;
   // Seeker of Atonement: worth most when this model would otherwise fall
   if (e.lastStand) v += opts.wouldFall ? ((7 - e.lastStand) / 6) * 2 : 0.05;
   // Bite of the Betrayed lasts the whole challenge
@@ -289,4 +311,4 @@ function value(state, me, opp, duel, opts, g) {
   return v;
 }
 
-module.exports = { GAMBITS, available, rank, choose, focusShift };
+module.exports = { GAMBITS, available, rank, choose, focusShift, myrmidonShot };

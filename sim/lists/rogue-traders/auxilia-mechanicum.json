@@ -11,19 +11,19 @@
  },
  "detachments": [
   {
-   "uid": "dmxryzrm6fisv50",
+   "uid": "dmxscvjqwfipyfl",
    "kind": "primary",
    "name": "Rogue Trader Detachment",
    "slots": [
     {
-     "uid": "smxryzrm6fjn1tp",
+     "uid": "smxscvjqwfja1mg",
      "role": "High Command",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrm6fq09s8",
+      "uid": "umxscvjqwfqdhml",
       "unitId": "rogue-trader-primus",
       "counts": {
        "Rogue Trader Primus": 1
@@ -38,14 +38,14 @@
      }
     },
     {
-     "uid": "smxryzrm6fkt6fh",
+     "uid": "smxscvjqwfkf7ta",
      "role": "Command",
      "prime": true,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrm6frb0g2",
+      "uid": "umxscvjqwfre1j8",
       "unitId": "solar-auxilia:tactical-command-section",
       "counts": {
        "Auxilia Captain": 1,
@@ -58,14 +58,14 @@
      }
     },
     {
-     "uid": "smxryzrm6flipj1",
+     "uid": "smxscvjqwfln9bn",
      "role": "Command",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrm6fsv3pf",
+      "uid": "umxscvjqwfsurkn",
       "unitId": "solar-auxilia:line-command-section",
       "counts": {
        "Troop Master": 1,
@@ -76,14 +76,14 @@
      }
     },
     {
-     "uid": "smxryzrm6fmkl43",
+     "uid": "smxscvjqwfmygw3",
      "role": "Command",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrm6ft8sgj",
+      "uid": "umxscvjqwft247d",
       "unitId": "mechanicum:magos",
       "counts": {
        "Magos": 1
@@ -97,7 +97,7 @@
      }
     },
     {
-     "uid": "smxryzrm6fnq8pg",
+     "uid": "smxscvjqwfnhsvq",
      "role": "Transport",
      "prime": false,
      "flexible": false,
@@ -106,7 +106,7 @@
      "unit": null
     },
     {
-     "uid": "smxryzrm6fotio2",
+     "uid": "smxscvjqwfo4lct",
      "role": "Transport",
      "prime": false,
      "flexible": false,
@@ -115,7 +115,7 @@
      "unit": null
     },
     {
-     "uid": "smxryzrm6fpbawq",
+     "uid": "smxscvjqwfpdu6k",
      "role": "Retinue",
      "prime": false,
      "flexible": false,
@@ -126,19 +126,19 @@
    ]
   },
   {
-   "uid": "dmxryzrm6fuq7br",
+   "uid": "dmxscvjqxfuy189",
    "kind": "auxiliary",
    "name": "Shock Assault (Solar Auxilia)",
    "slots": [
     {
-     "uid": "smxryzrm6fvjexm",
+     "uid": "smxscvjqxfvohqi",
      "role": "Heavy Assault",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrm6fx6z6h",
+      "uid": "umxscvjqxfxmq4v",
       "unitId": "solar-auxilia:charonite-ogryn-section",
       "counts": {
        "Charonite ogryn": 9
@@ -148,14 +148,14 @@
      }
     },
     {
-     "uid": "smxryzrm6fwtjoh",
+     "uid": "smxscvjqxfw9go1",
      "role": "Heavy Assault",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrm6fynqbl",
+      "uid": "umxscvjqxfynylm",
       "unitId": "solar-auxilia:charonite-ogryn-section",
       "counts": {
        "Charonite ogryn": 9
@@ -169,19 +169,19 @@
    "ally": "solar-auxilia"
   },
   {
-   "uid": "dmxryzrm6fzbm88",
+   "uid": "dmxscvjqxfz27s0",
    "kind": "auxiliary",
    "name": "Shock Assault (Solar Auxilia)",
    "slots": [
     {
-     "uid": "smxryzrm6g03u0t",
+     "uid": "smxscvjqxg07cbm",
      "role": "Heavy Assault",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrm6g2etlk",
+      "uid": "umxscvjqxg22ilb",
       "unitId": "solar-auxilia:charonite-ogryn-section",
       "counts": {
        "Charonite ogryn": 9
@@ -191,14 +191,14 @@
      }
     },
     {
-     "uid": "smxryzrm6g1akw1",
+     "uid": "smxscvjqxg11ua5",
      "role": "Heavy Assault",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrm6g3o9ws",
+      "uid": "umxscvjqxg3v7sn",
       "unitId": "solar-auxilia:charonite-ogryn-section",
       "counts": {
        "Charonite ogryn": 9
@@ -212,19 +212,19 @@
    "ally": "solar-auxilia"
   },
   {
-   "uid": "dmxryzrm6g4153x",
+   "uid": "dmxscvjqxg4bkyv",
    "kind": "auxiliary",
    "name": "Tactical Support (Solar Auxilia)",
    "slots": [
     {
-     "uid": "smxryzrm6g51r5p",
+     "uid": "smxscvjqxg57l3t",
      "role": "Troops",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrm6g90mzb",
+      "uid": "umxscvjqxg97iz9",
       "unitId": "solar-auxilia:lasrifle-section",
       "counts": {
        "Auxilia Sergeant": 1,
@@ -235,14 +235,14 @@
      }
     },
     {
-     "uid": "smxryzrm6g6f60a",
+     "uid": "smxscvjqxg67qf9",
      "role": "Troops",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrm6ga1ney",
+      "uid": "umxscvjqxga7cwf",
       "unitId": "solar-auxilia:lasrifle-section",
       "counts": {
        "Auxilia Sergeant": 1,
@@ -253,14 +253,14 @@
      }
     },
     {
-     "uid": "smxryzrm6g7j0sg",
+     "uid": "smxscvjqxg7zowp",
      "role": "Support",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrm6gbjfuo",
+      "uid": "umxscvjqxgb9ysa",
       "unitId": "solar-auxilia:rapier-section",
       "counts": {
        "Rapier Gunner": 3,
@@ -275,14 +275,14 @@
      }
     },
     {
-     "uid": "smxryzrm6g8y2n8",
+     "uid": "smxscvjqxg819u1",
      "role": "Support",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrm6gcvdsf",
+      "uid": "umxscvjqxgcamai",
       "unitId": "solar-auxilia:rapier-section",
       "counts": {
        "Rapier Gunner": 3,
@@ -301,19 +301,19 @@
    "ally": "solar-auxilia"
   },
   {
-   "uid": "dmxryzrm6gdjkws",
+   "uid": "dmxscvjqxgd44wr",
    "kind": "auxiliary",
    "name": "Armoured Support (Mechanicum)",
    "slots": [
     {
-     "uid": "smxryzrm6ge046v",
+     "uid": "smxscvjqxge2xhe",
      "role": "Armour",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrm6ginevw",
+      "uid": "umxscvjqxgid45r",
       "unitId": "mechanicum:krios-venator",
       "counts": {
        "Krios": 1
@@ -323,14 +323,14 @@
      }
     },
     {
-     "uid": "smxryzrm6gfkg8l",
+     "uid": "smxscvjqxgfcdxz",
      "role": "Armour",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrm6gj2zty",
+      "uid": "umxscvjqxgjw66o",
       "unitId": "mechanicum:krios-venator",
       "counts": {
        "Krios": 1
@@ -340,14 +340,14 @@
      }
     },
     {
-     "uid": "smxryzrm6ggsmn7",
+     "uid": "smxscvjqxggp6hk",
      "role": "Armour",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrm6gkbcdx",
+      "uid": "umxscvjqxgkgw7b",
       "unitId": "mechanicum:krios-venator",
       "counts": {
        "Krios": 1
@@ -357,14 +357,14 @@
      }
     },
     {
-     "uid": "smxryzrm6ghlmja",
+     "uid": "smxscvjqxghvqir",
      "role": "Armour",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrm6gltjcs",
+      "uid": "umxscvjqxglmyji",
       "unitId": "mechanicum:krios-venator",
       "counts": {
        "Krios": 1

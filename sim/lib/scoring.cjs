@@ -64,7 +64,8 @@ function claimControl(state, valueFor = (o) => o.value || 2) {
 function markerVP(u, value) {
   // Irregulars holding a marker while Pinned, Stunned or Suppressed score 1, whatever else applies (CONFIRMED)
   if (irregular(u) && ['Pinned', 'Stunned', 'Suppressed'].some((s) => u.statuses?.has(s))) return 1;
-  let vp = value + (majority(u, 'Line') ? maxX(u, 'Line') : 0);
+  // Comptroller (X) adds X (mechanicum.cjs)
+  let vp = value + (majority(u, 'Line') ? maxX(u, 'Line') : 0) + require('./mechanicum.cjs').comptroller(alive(u));
   if (majority(u, 'Vanguard')) vp = Math.min(vp, 1);
   if (alive(u).some((m) => xOf(m.rules, 'Support Unit') != null)) vp = Math.min(vp, maxX(u, 'Support Unit'));
   return vp;

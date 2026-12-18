@@ -292,19 +292,19 @@
    "defId": "core-armoured-support"
   },
   {
-   "uid": "dmxryzrmxhhe6oj",
+   "uid": "dmxscvjs4hh9y5v",
    "kind": "rogue trader",
    "name": "Rogue Trader Detachment (Rogue Traders)",
    "slots": [
     {
-     "uid": "smxryzrmxhi9rov",
+     "uid": "smxscvjs4hi5ro5",
      "role": "High Command",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrmxhp3nk0",
+      "uid": "umxscvjs4hpexdb",
       "unitId": "rogue-traders:rogue-trader-primus",
       "counts": {
        "Rogue Trader Primus": 1
@@ -322,7 +322,7 @@
      "onlyLabel": "Rogue Trader Primus only"
     },
     {
-     "uid": "smxryzrmxhjtoq8",
+     "uid": "smxscvjs4hj3zg1",
      "role": "Command",
      "prime": true,
      "flexible": false,
@@ -331,7 +331,7 @@
      "unit": null
     },
     {
-     "uid": "smxryzrmxhkuufx",
+     "uid": "smxscvjs4hk77je",
      "role": "Command",
      "prime": false,
      "flexible": false,
@@ -340,7 +340,7 @@
      "unit": null
     },
     {
-     "uid": "smxryzrmxhl1nsq",
+     "uid": "smxscvjs4hl613l",
      "role": "Command",
      "prime": false,
      "flexible": false,
@@ -349,7 +349,7 @@
      "unit": null
     },
     {
-     "uid": "smxryzrmxhmdt35",
+     "uid": "smxscvjs4hmthci",
      "role": "Transport",
      "prime": false,
      "flexible": false,
@@ -358,7 +358,7 @@
      "unit": null
     },
     {
-     "uid": "smxryzrmxhnzt1j",
+     "uid": "smxscvjs4hnialb",
      "role": "Transport",
      "prime": false,
      "flexible": false,
@@ -367,7 +367,7 @@
      "unit": null
     },
     {
-     "uid": "smxryzrmxhocrdj",
+     "uid": "smxscvjs4hocbhe",
      "role": "Retinue",
      "prime": false,
      "flexible": false,
@@ -380,19 +380,19 @@
    "ally": "rogue-traders"
   },
   {
-   "uid": "dmxryzrmxhq5glu",
+   "uid": "dmxscvjs4hqqasw",
    "kind": "auxiliary",
    "name": "Heavy Support (Mechanicum)",
    "slots": [
     {
-     "uid": "smxryzrmxhrha07",
+     "uid": "smxscvjs4hrxk40",
      "role": "War Engine",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrmxhs6bkb",
+      "uid": "umxscvjs4hsnlqn",
       "unitId": "mechanicum:thanatar-siege-maniple",
       "counts": {
        "Thanatar": 1

@@ -11,19 +11,19 @@
  },
  "detachments": [
   {
-   "uid": "dmxryzrlueijyx9",
+   "uid": "dmxscvjqbei3eys",
    "kind": "primary",
    "name": "Rogue Trader Detachment",
    "slots": [
     {
-     "uid": "smxryzrluejwbbi",
+     "uid": "smxscvjqbej4ozz",
      "role": "High Command",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrlueqbxl6",
+      "uid": "umxscvjqbeq88b7",
       "unitId": "rogue-trader-primus",
       "counts": {
        "Rogue Trader Primus": 1
@@ -38,14 +38,14 @@
      }
     },
     {
-     "uid": "smxryzrluekrtxs",
+     "uid": "smxscvjqbek6kpz",
      "role": "Command",
      "prime": true,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrluerru10",
+      "uid": "umxscvjqberzozl",
       "unitId": "iron-hands:centurion",
       "counts": {
        "Centurion": 1
@@ -60,14 +60,14 @@
      }
     },
     {
-     "uid": "smxryzrluel9n4y",
+     "uid": "smxscvjqbelfr71",
      "role": "Command",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrlues5z23",
+      "uid": "umxscvjqbesti6d",
       "unitId": "rogue-trader-scion",
       "counts": {
        "Rogue Trader Scion": 1
@@ -79,14 +79,14 @@
      }
     },
     {
-     "uid": "smxryzrluemgi2k",
+     "uid": "smxscvjqbemn1gj",
      "role": "Command",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrluet2pqf",
+      "uid": "umxscvjqbetyf6h",
       "unitId": "rogue-trader-scion",
       "counts": {
        "Rogue Trader Scion": 1
@@ -98,7 +98,7 @@
      }
     },
     {
-     "uid": "smxryzrluent5gm",
+     "uid": "smxscvjqben1d08",
      "role": "Transport",
      "prime": false,
      "flexible": false,
@@ -107,7 +107,7 @@
      "unit": null
     },
     {
-     "uid": "smxryzrlueo4q40",
+     "uid": "smxscvjqbeowyi6",
      "role": "Transport",
      "prime": false,
      "flexible": false,
@@ -116,7 +116,7 @@
      "unit": null
     },
     {
-     "uid": "smxryzrluep69qk",
+     "uid": "smxscvjqbepvqiw",
      "role": "Retinue",
      "prime": false,
      "flexible": false,
@@ -127,19 +127,19 @@
    ]
   },
   {
-   "uid": "dmxryzrlueukopy",
+   "uid": "dmxscvjqbeufm26",
    "kind": "apex",
    "name": "Army Vanguard (Salamanders)",
    "slots": [
     {
-     "uid": "smxryzrluevfw2b",
+     "uid": "smxscvjqbevbiuh",
      "role": "Elites",
      "prime": true,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrlveyk4f8",
+      "uid": "umxscvjqbeyrhs3",
       "unitId": "salamanders:firedrake-terminator-squad",
       "counts": {
        "Firedrake": 9,
@@ -159,14 +159,14 @@
      }
     },
     {
-     "uid": "smxryzrluewkkz7",
+     "uid": "smxscvjqbewfzhs",
      "role": "Elites",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrlvezm9zf",
+      "uid": "umxscvjqbez7to7",
       "unitId": "salamanders:firedrake-terminator-squad",
       "counts": {
        "Firedrake": 9,
@@ -186,7 +186,7 @@
      }
     },
     {
-     "uid": "smxryzrluex4rpv",
+     "uid": "smxscvjqbex3f5d",
      "role": "Elites",
      "prime": false,
      "flexible": false,
@@ -199,19 +199,19 @@
    "ally": "salamanders"
   },
   {
-   "uid": "dmxryzrlvf01wfb",
+   "uid": "dmxscvjqbf0vmo8",
    "kind": "auxiliary",
    "name": "Shock Assault (Iron Hands)",
    "slots": [
     {
-     "uid": "smxryzrlvf10ab1",
+     "uid": "smxscvjqbf1vaoa",
      "role": "Heavy Assault",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrlvf3qwuu",
+      "uid": "umxscvjqbf39sy8",
       "unitId": "iron-hands:gorgon-terminator-squad",
       "counts": {
        "Gorgon Hammerbearer": 1,
@@ -226,14 +226,14 @@
      }
     },
     {
-     "uid": "smxryzrlvf21ti4",
+     "uid": "smxscvjqbf2etma",
      "role": "Heavy Assault",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrlvf4edw1",
+      "uid": "umxscvjqbf4cyrs",
       "unitId": "iron-hands:gorgon-terminator-squad",
       "counts": {
        "Gorgon Hammerbearer": 1,
@@ -252,19 +252,19 @@
    "ally": "iron-hands"
   },
   {
-   "uid": "dmxryzrlvf5piek",
+   "uid": "dmxscvjqbf5ekfw",
    "kind": "auxiliary",
    "name": "Shock Assault (Solar Auxilia)",
    "slots": [
     {
-     "uid": "smxryzrlvf68m0q",
+     "uid": "smxscvjqbf6n652",
      "role": "Heavy Assault",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrlvf8uy2c",
+      "uid": "umxscvjqcf8px34",
       "unitId": "solar-auxilia:charonite-ogryn-section",
       "counts": {
        "Charonite ogryn": 9
@@ -274,14 +274,14 @@
      }
     },
     {
-     "uid": "smxryzrlvf7u26e",
+     "uid": "smxscvjqbf7loh7",
      "role": "Heavy Assault",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrlvf9b9o6",
+      "uid": "umxscvjqcf9l9p5",
       "unitId": "solar-auxilia:charonite-ogryn-section",
       "counts": {
        "Charonite ogryn": 5
@@ -295,19 +295,19 @@
    "ally": "solar-auxilia"
   },
   {
-   "uid": "dmxryzrlvfa2sdq",
+   "uid": "dmxscvjqcfatgd3",
    "kind": "auxiliary",
    "name": "Tactical Support (Solar Auxilia)",
    "slots": [
     {
-     "uid": "smxryzrlvfb0rv2",
+     "uid": "smxscvjqcfbh8w2",
      "role": "Troops",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrlvffyyjp",
+      "uid": "umxscvjqcff0ixf",
       "unitId": "solar-auxilia:lasrifle-section",
       "counts": {
        "Auxilia Sergeant": 1,
@@ -318,7 +318,7 @@
      }
     },
     {
-     "uid": "smxryzrlvfchz4n",
+     "uid": "smxscvjqcfc2xyr",
      "role": "Troops",
      "prime": false,
      "flexible": false,
@@ -327,14 +327,14 @@
      "unit": null
     },
     {
-     "uid": "smxryzrlvfd5pxi",
+     "uid": "smxscvjqcfdgnus",
      "role": "Support",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrlvfgk8vg",
+      "uid": "umxscvjqcfgs3s6",
       "unitId": "solar-auxilia:rapier-section",
       "counts": {
        "Rapier Gunner": 3,
@@ -349,14 +349,14 @@
      }
     },
     {
-     "uid": "smxryzrlvfeolwy",
+     "uid": "smxscvjqcfedsgv",
      "role": "Support",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrlvfhqwr7",
+      "uid": "umxscvjqcfhz9so",
       "unitId": "solar-auxilia:rapier-section",
       "counts": {
        "Rapier Gunner": 3,

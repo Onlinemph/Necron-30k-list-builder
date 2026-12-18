@@ -292,19 +292,19 @@
    "defId": "core-armoured-support"
   },
   {
-   "uid": "dmxryzrmnh4c42i",
+   "uid": "dmxscvjrhh4k2gz",
    "kind": "rogue trader",
    "name": "Rogue Trader Detachment (Rogue Traders)",
    "slots": [
     {
-     "uid": "smxryzrmnh5h1xa",
+     "uid": "smxscvjrhh5u9m9",
      "role": "High Command",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrmnhcaz48",
+      "uid": "umxscvjrhhcereb",
       "unitId": "rogue-traders:rogue-trader-primus",
       "counts": {
        "Rogue Trader Primus": 1
@@ -322,7 +322,7 @@
      "onlyLabel": "Rogue Trader Primus only"
     },
     {
-     "uid": "smxryzrmnh6q3bc",
+     "uid": "smxscvjrhh6ci0m",
      "role": "Command",
      "prime": true,
      "flexible": false,
@@ -331,7 +331,7 @@
      "unit": null
     },
     {
-     "uid": "smxryzrmnh7p44i",
+     "uid": "smxscvjrhh76u4n",
      "role": "Command",
      "prime": false,
      "flexible": false,
@@ -340,7 +340,7 @@
      "unit": null
     },
     {
-     "uid": "smxryzrmnh836b6",
+     "uid": "smxscvjrhh8xo4b",
      "role": "Command",
      "prime": false,
      "flexible": false,
@@ -349,7 +349,7 @@
      "unit": null
     },
     {
-     "uid": "smxryzrmnh9v30l",
+     "uid": "smxscvjrhh9al58",
      "role": "Transport",
      "prime": false,
      "flexible": false,
@@ -358,7 +358,7 @@
      "unit": null
     },
     {
-     "uid": "smxryzrmnha69c1",
+     "uid": "smxscvjrhha9ieo",
      "role": "Transport",
      "prime": false,
      "flexible": false,
@@ -367,7 +367,7 @@
      "unit": null
     },
     {
-     "uid": "smxryzrmnhbcalw",
+     "uid": "smxscvjrhhb17a2",
      "role": "Retinue",
      "prime": false,
      "flexible": false,
@@ -380,19 +380,19 @@
    "ally": "rogue-traders"
   },
   {
-   "uid": "dmxryzrmnhdxlpk",
+   "uid": "dmxscvjrhhd0jzk",
    "kind": "auxiliary",
    "name": "Shock Assault (Solar Auxilia)",
    "slots": [
     {
-     "uid": "smxryzrmnhedxfl",
+     "uid": "smxscvjrhhen6ew",
      "role": "Heavy Assault",
      "prime": false,
      "flexible": false,
      "exclude": null,
      "advisor": false,
      "unit": {
-      "uid": "umxryzrmnhgyfac",
+      "uid": "umxscvjrhhgytz6",
       "unitId": "solar-auxilia:charonite-ogryn-section",
       "counts": {
        "Charonite ogryn": 6
@@ -402,7 +402,7 @@
      }
     },
     {
-     "uid": "smxryzrmnhfmpyq",
+     "uid": "smxscvjrhhfvsrl",
      "role": "Heavy Assault",
      "prime": false,
      "flexible": false,

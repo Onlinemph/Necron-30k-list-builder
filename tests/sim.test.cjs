@@ -2095,3 +2095,77 @@ test('the unit screen scores and audits an army list', () => {
   const ent = rows.find((r) => r.id === 'rogue-trader-entourage');
   assert.ok(ent.pts === 30 && ent.near > 0 && ent.exch > 0 && Array.isArray(ent.unplayed));
 });
+
+test('Mechanicum Taghma: Arcana Benefices, Prime Advantages, Comptroller and Magi with Automata', () => {
+  const { canJoin, attach } = require('../sim/lib/characters.cjs');
+  const { canHold } = require('../sim/lib/checks.cjs');
+  const { markerVP } = require('../sim/lib/scoring.cjs');
+  const mech = require('../sim/lib/mechanicum.cjs');
+  const SUB = 'unit-mechanicum-sub-faction';
+  const magos = (t, side = 0) => unit('mechanicum', 'magos', { options: { [SUB]: t } }, side);
+  const prime = (id, adv, role) => buildUnit('mechanicum', list('mechanicum'), { role, prime: true, unit: { unitId: id, primeAdvantage: adv } }, { name: 'p', kind: 'primary' }, 0);
+  const st = (units) => ({ units, armies: [{ units: units.filter((u) => u.side === 0) }, { units: [] }], log: () => {} });
+  // The Engram of Authority: +1 Leadership and Cool, and it joins other Factions' units
+  const plain = magos('Cybernetica').models[0], engram = magos('Archimandrite').models[0];
+  assert.deepEqual([engram.p.LD - plain.p.LD, engram.p.CL - plain.p.CL], [1, 1]);
+  const lasrifles = Object.assign(unit('solar-auxilia', 'lasrifle-section'), { armyId: 'solar-auxilia' });
+  assert.ok(canJoin(magos('Archimandrite'), lasrifles) && !canJoin(magos('Cybernetica'), lasrifles));
+  // Master of Machines and The Deus Machina: a Cybernetica Magos joins Castellax, and the unit then holds markers
+  const cast = Object.assign(unit('mechanicum', 'castellax-battle-maniple'), { arrived: true });
+  assert.equal(canHold(cast), false);
+  const cy = magos('Cybernetica');
+  assert.ok(canJoin(cy, cast));
+  attach(st([cy, cast]), cy, cast);
+  assert.equal(canHold(cast), true);
+  const cast2 = Object.assign(unit('mechanicum', 'castellax-battle-maniple'), { arrived: true }), my = magos('Myrmidax');
+  attach(st([my, cast2]), my, cast2);
+  assert.equal(canHold(cast2), false, 'only a Cybernetica Magos');
+  // Paragon of Metal counts for The Deus Machina too
+  const par = Object.assign(prime('castellax-battle-maniple', 'Paragon of Metal', 'Support'), { arrived: true });
+  assert.equal(canHold(par), true);
+  assert.equal(par.models[0].p.LD - cast2.models[0].p.LD, 4);
+  // Comptroller (2): +2 on a marker for the Thallax a Magos joins, not for a lone Magos
+  const thallax = Object.assign(unit('mechanicum', 'thallax-cohort'), { arrived: true }), rd = magos('Reductor');
+  attach(st([rd, thallax]), rd, thallax);
+  assert.equal(markerVP(thallax, 2), 4);
+  assert.equal(markerVP(Object.assign(magos('Reductor'), { arrived: true }), 2), 2, 'most of a lone Magos is Command');
+  // Wall Breaker: +1 Strength for the whole unit against a Stationary vehicle
+  const rhino = unit('sons-of-horus', 'rhino', {}, 1);
+  const w = thallax.models.find((m) => !m.joinedFrom).ranged[0];
+  const s0 = rangedGroup(thallax.models.find((m) => !m.joinedFrom), w, rhino, {}).S;
+  rhino.lastMove = { stationary: true };
+  assert.equal(rangedGroup(thallax.models.find((m) => !m.joinedFrom), w, rhino, {}).S, s0 + 1);
+  // The Strength of Ages: +1 Wound, Battle Meditation, Bulky, the Heavy Sub-Type; and The Myrmidon's Path
+  const mym = magos('Myrmidax').models[0];
+  assert.equal(mym.maxWounds, plain.maxWounds + 1);
+  assert.ok(mym.rules.includes('Battle Meditation') && xOf(mym.rules, 'Bulky') >= 3 && /Heavy/.test(mym.unitType));
+  assert.ok(gambits.available(mym, { u: {}, m: mym }).some((g) => g.name === "The Myrmidon's Path"));
+  // Prime Advantages: Prime Specimens, Thallaxi Principe, Prime Conveyor
+  const urs = unit('mechanicum', 'ursarax-cohort').models[0], ursP = prime('ursarax-cohort', 'Prime Specimens', 'Heavy Assault').models[0];
+  assert.deepEqual([ursP.p.S - urs.p.S, ursP.maxWounds - urs.maxWounds], [2, 1]);
+  assert.equal(prime('thallax-cohort', 'Thallaxi Principe', 'Support').models[0].p.INV, '5+');
+  const krios = unit('mechanicum', 'krios-battle-tank'), kp = prime('krios-battle-tank', 'Prime Conveyor', 'Armour');
+  assert.deepEqual([kp.models[0].p.FRONT - krios.models[0].p.FRONT, kp.models[0].maxWounds - krios.models[0].maxWounds], [1, 2]);
+  // Protector of Iron: a 6+ Invulnerable Save for one vehicle within 3"
+  const mac = Object.assign(magos('Macrotek'), { arrived: true, x: 10, y: 10 });
+  Object.assign(krios, { arrived: true, x: 10 + mac.r + krios.r + 2, y: 10 });
+  mech.protector({ units: [mac, krios] });
+  assert.equal(krios.protected, true);
+  const las = { name: 'Lascannon', base: 'Lascannon', FP: 1, RS: 9, AP: 2, D: 1, specialRules: [] };
+  const open = expectedGroup(rangedGroup({ p: { BS: 4 }, rules: [] }, las, Object.assign({}, krios, { protected: false }), {}), Object.assign({}, krios, { protected: false }));
+  assert.ok(expectedGroup(rangedGroup({ p: { BS: 4 }, rules: [] }, las, krios, {}), krios) < open);
+});
+
+test('An Endless Servitude: a Lacrymaerta Battlesmith reassembles its Tech-thralls', () => {
+  const { attach } = require('../sim/lib/characters.cjs');
+  const { battlesmith } = require('../sim/lib/move.cjs');
+  const lac = unit('mechanicum', 'magos', { options: { 'unit-mechanicum-sub-faction': 'Lacrymaerta' } });
+  const thralls = Object.assign(unit('mechanicum', 'tech-thrall-covenant'), { arrived: true, x: 20, y: 20, turn: {} });
+  const state = { units: [lac, thralls], armies: [{ units: [lac, thralls] }, { units: [] }], dice: scripted([1, 1, 1, 1]), log: () => {}, active: 0, round: 1 };
+  attach(state, lac, thralls);
+  const n = thralls.models.length;
+  battlesmith(state, 0);
+  assert.equal(thralls.models.length, n + 3, 'Battlesmith (3): three more');
+  battlesmith(state, 0);
+  assert.equal(thralls.models.length, n + 3, 'once a turn');
+});
