@@ -1,0 +1,371 @@
+{
+ "version": 2,
+ "faction": "rogue-traders",
+ "name": "Rogue Trader Coalition (Terminators and Rapiers)",
+ "pointsLimit": 3000,
+ "sequelae": [],
+ "config": {
+  "allegiance": [
+   "Loyalist"
+  ]
+ },
+ "detachments": [
+  {
+   "uid": "dmxscvjueixydeq",
+   "kind": "primary",
+   "name": "Rogue Trader Detachment",
+   "slots": [
+    {
+     "uid": "smxscvjueiyteci",
+     "role": "High Command",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjuej5mlrb",
+      "unitId": "rogue-trader-primus",
+      "counts": {
+       "Rogue Trader Primus": 1
+      },
+      "options": {
+       "warrants": [
+        "Warrant of the Legiones Astartes (Salamanders)",
+        "Warrant of the Legiones Astartes (Iron Hands)"
+       ]
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjueiz9s8e",
+     "role": "Command",
+     "prime": true,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjuej6gwy7",
+      "unitId": "iron-hands:centurion",
+      "counts": {
+       "Centurion": 1
+      },
+      "options": {
+       "centurion-options": [
+        "Power sword",
+        "Bolt pistol"
+       ]
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjuej0qgrb",
+     "role": "Command",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjuej7qsb5",
+      "unitId": "rogue-trader-scion",
+      "counts": {
+       "Rogue Trader Scion": 1
+      },
+      "options": {
+       "warrants": "Warrant of the Legiones Astartes (Iron Warriors)"
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjuej1kztj",
+     "role": "Command",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjuej82btn",
+      "unitId": "rogue-trader-scion",
+      "counts": {
+       "Rogue Trader Scion": 1
+      },
+      "options": {
+       "warrants": "Warrant of the Imperialis Auxilia"
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjuej2fcgk",
+     "role": "Transport",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    },
+    {
+     "uid": "smxscvjuej3g57f",
+     "role": "Transport",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    },
+    {
+     "uid": "smxscvjuej4279h",
+     "role": "Retinue",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    }
+   ]
+  },
+  {
+   "uid": "dmxscvjufj9ja9r",
+   "kind": "apex",
+   "name": "Army Vanguard (Salamanders)",
+   "slots": [
+    {
+     "uid": "smxscvjufja9n57",
+     "role": "Elites",
+     "prime": true,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjufjdlipb",
+      "unitId": "salamanders:firedrake-terminator-squad",
+      "counts": {
+       "Firedrake": 9,
+       "Firedrake Master": 1
+      },
+      "options": {
+       "firedrake-forge-crafted-thunder-hammer": {
+        "Forge-crafted thunder hammer": 9
+       },
+       "firedrake-drakenscale": {
+        "Combi-bolter": 9
+       },
+       "firedrake-master-forge-crafted-thunder-h": "Forge-crafted thunder hammer",
+       "firedrake-master-drakenscale": "Drakenscale"
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjufjb386m",
+     "role": "Elites",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjufjemibc",
+      "unitId": "salamanders:firedrake-terminator-squad",
+      "counts": {
+       "Firedrake": 9,
+       "Firedrake Master": 1
+      },
+      "options": {
+       "firedrake-forge-crafted-thunder-hammer": {
+        "Forge-crafted thunder hammer": 9
+       },
+       "firedrake-drakenscale": {
+        "Combi-bolter": 9
+       },
+       "firedrake-master-forge-crafted-thunder-h": "Forge-crafted thunder hammer",
+       "firedrake-master-drakenscale": "Drakenscale"
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjufjcz6y6",
+     "role": "Elites",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    }
+   ],
+   "defId": "core-army-vanguard",
+   "ally": "salamanders"
+  },
+  {
+   "uid": "dmxscvjufjfq9wt",
+   "kind": "auxiliary",
+   "name": "Shock Assault (Iron Hands)",
+   "slots": [
+    {
+     "uid": "smxscvjufjgkzq7",
+     "role": "Heavy Assault",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjufjidwsl",
+      "unitId": "iron-hands:gorgon-terminator-squad",
+      "counts": {
+       "Gorgon Hammerbearer": 1,
+       "Gorgon Terminator": 9
+      },
+      "options": {
+       "gorgon-terminator-options": {
+        "Artificer Power Axe": 9
+       }
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjufjhwklf",
+     "role": "Heavy Assault",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjufjj5g7s",
+      "unitId": "iron-hands:gorgon-terminator-squad",
+      "counts": {
+       "Gorgon Hammerbearer": 1,
+       "Gorgon Terminator": 9
+      },
+      "options": {
+       "gorgon-terminator-options": {
+        "Artificer Power Axe": 9
+       }
+      },
+      "primeAdvantage": null
+     }
+    }
+   ],
+   "defId": "core-shock-assault",
+   "ally": "iron-hands"
+  },
+  {
+   "uid": "dmxscvjufjk1god",
+   "kind": "auxiliary",
+   "name": "Shock Assault (Iron Warriors)",
+   "slots": [
+    {
+     "uid": "smxscvjufjls2gn",
+     "role": "Heavy Assault",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjufjnkgyv",
+      "unitId": "iron-warriors:tyrant-siege-terminator-squad",
+      "counts": {
+       "Siege Master": 1,
+       "Tyrant": 9
+      },
+      "options": {
+       "siege-master-options": [
+        "Power fist",
+        "Combi-bolter"
+       ],
+       "tyrant-options": {
+        "Power fist": 9,
+        "Combi-bolter": 9
+       }
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjufjmknl4",
+     "role": "Heavy Assault",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    }
+   ],
+   "defId": "core-shock-assault",
+   "ally": "iron-warriors"
+  },
+  {
+   "uid": "dmxscvjufjo52j8",
+   "kind": "auxiliary",
+   "name": "Tactical Support (Solar Auxilia)",
+   "slots": [
+    {
+     "uid": "smxscvjufjpk96p",
+     "role": "Troops",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    },
+    {
+     "uid": "smxscvjufjqgme2",
+     "role": "Troops",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    },
+    {
+     "uid": "smxscvjufjrtp3y",
+     "role": "Support",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjufjt2g3b",
+      "unitId": "solar-auxilia:rapier-section",
+      "counts": {
+       "Rapier Gunner": 4,
+       "Rapier Carrier": 0
+      },
+      "options": {
+       "rapier-carrier-exchange-gravis-multi-las": {
+        "Laser destroyer": 4
+       }
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjufjsmz38",
+     "role": "Support",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjufjug402",
+      "unitId": "solar-auxilia:rapier-section",
+      "counts": {
+       "Rapier Gunner": 4,
+       "Rapier Carrier": 0
+      },
+      "options": {
+       "rapier-carrier-exchange-gravis-multi-las": {
+        "Laser destroyer": 4
+       }
+      },
+      "primeAdvantage": null
+     }
+    }
+   ],
+   "defId": "core-tactical-support",
+   "ally": "solar-auxilia"
+  }
+ ]
+}

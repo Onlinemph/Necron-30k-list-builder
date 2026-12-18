@@ -1,0 +1,441 @@
+{
+ "version": 2,
+ "faction": "salamanders",
+ "name": "Salamanders with Thallax",
+ "pointsLimit": 3000,
+ "sequelae": [],
+ "config": {
+  "allegiance": [
+   "Loyalist"
+  ]
+ },
+ "detachments": [
+  {
+   "kind": "primary",
+   "name": "Crusade Primary Detachment",
+   "slots": [
+    {
+     "role": "High Command",
+     "unit": {
+      "unitId": "praetor",
+      "counts": {
+       "Praetor": 1
+      },
+      "options": {
+       "praetor-options": [
+        "Power fist",
+        "Volkite serpenta"
+       ]
+      }
+     }
+    },
+    {
+     "role": "Command",
+     "prime": true,
+     "unit": {
+      "unitId": "centurion",
+      "counts": {
+       "Centurion": 1
+      },
+      "options": {
+       "centurion-options": [
+        "Power sword",
+        "Bolt pistol"
+       ]
+      }
+     }
+    },
+    {
+     "role": "Command",
+     "unit": {
+      "unitId": "centurion",
+      "counts": {
+       "Centurion": 1
+      },
+      "options": {
+       "centurion-options": [
+        "Power sword",
+        "Bolt pistol"
+       ]
+      }
+     }
+    },
+    {
+     "role": "Command",
+     "unit": {
+      "unitId": "centurion",
+      "counts": {
+       "Centurion": 1
+      },
+      "options": {
+       "centurion-options": [
+        "Power fist",
+        "Bolt pistol"
+       ]
+      }
+     }
+    },
+    {
+     "role": "Troops",
+     "prime": true,
+     "unit": {
+      "unitId": "tactical-squad",
+      "counts": {
+       "Legionary": 19,
+       "Sergeant": 1
+      },
+      "options": {}
+     }
+    },
+    {
+     "role": "Troops",
+     "unit": {
+      "unitId": "tactical-squad",
+      "counts": {
+       "Legionary": 9,
+       "Sergeant": 1
+      },
+      "options": {}
+     }
+    },
+    {
+     "role": "Troops",
+     "unit": {
+      "unitId": "tactical-squad",
+      "counts": {
+       "Legionary": 9,
+       "Sergeant": 1
+      },
+      "options": {}
+     }
+    },
+    {
+     "role": "Troops",
+     "unit": {
+      "unitId": "tactical-squad",
+      "counts": {
+       "Legionary": 9,
+       "Sergeant": 1
+      },
+      "options": {}
+     }
+    },
+    {
+     "role": "Transport",
+     "unit": {
+      "unitId": "rhino",
+      "counts": {
+       "Rhino": 1
+      },
+      "options": {
+       "rhino-pintle-1": "Pintle Mounted combi-bolter"
+      }
+     }
+    },
+    {
+     "role": "Transport",
+     "unit": {
+      "unitId": "rhino",
+      "counts": {
+       "Rhino": 1
+      },
+      "options": {
+       "rhino-pintle-1": "Pintle Mounted combi-bolter"
+      }
+     }
+    },
+    {
+     "role": "Transport",
+     "unit": {
+      "unitId": "rhino",
+      "counts": {
+       "Rhino": 1
+      },
+      "options": {
+       "rhino-pintle-1": "Pintle Mounted combi-bolter"
+      }
+     }
+    },
+    {
+     "role": "Transport"
+    }
+   ]
+  },
+  {
+   "kind": "apex",
+   "name": "Army Vanguard",
+   "slots": [
+    {
+     "role": "Elites",
+     "prime": true,
+     "unit": {
+      "unitId": "firedrake-terminator-squad",
+      "counts": {
+       "Firedrake": 9,
+       "Firedrake Master": 1
+      },
+      "options": {
+       "firedrake-forge-crafted-thunder-hammer": {
+        "Forge-crafted thunder hammer": 9
+       },
+       "firedrake-drakenscale": {
+        "Combi-bolter": 9
+       },
+       "firedrake-master-forge-crafted-thunder-h": "Forge-crafted thunder hammer",
+       "firedrake-master-drakenscale": "Drakenscale"
+      }
+     }
+    },
+    {
+     "role": "Elites"
+    },
+    {
+     "role": "Elites"
+    }
+   ],
+   "defId": "core-army-vanguard"
+  },
+  {
+   "kind": "auxiliary",
+   "name": "Tactical Support",
+   "slots": [
+    {
+     "role": "Troops"
+    },
+    {
+     "role": "Troops"
+    },
+    {
+     "role": "Support",
+     "unit": {
+      "unitId": "heavy-support-squad",
+      "counts": {
+       "Sergeant": 1,
+       "Legionary": 8
+      },
+      "options": {
+       "unit-legion-heavy-weapons-list": "Lascannon"
+      }
+     }
+    },
+    {
+     "role": "Support",
+     "unit": {
+      "unitId": "heavy-support-squad",
+      "counts": {
+       "Sergeant": 1,
+       "Legionary": 8
+      },
+      "options": {
+       "unit-legion-heavy-weapons-list": "Lascannon"
+      }
+     }
+    }
+   ],
+   "defId": "core-tactical-support"
+  },
+  {
+   "uid": "dmxscvjuokhgjm7",
+   "kind": "rogue trader",
+   "name": "Rogue Trader Detachment (Rogue Traders)",
+   "slots": [
+    {
+     "uid": "smxscvjuoki7ymz",
+     "role": "High Command",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjupkpk6br",
+      "unitId": "rogue-traders:rogue-trader-primus",
+      "counts": {
+       "Rogue Trader Primus": 1
+      },
+      "options": {
+       "warrants": [
+        "Warrant of the Mechanicum"
+       ]
+      },
+      "primeAdvantage": null
+     },
+     "only": [
+      "rogue-traders:rogue-trader-primus"
+     ],
+     "onlyLabel": "Rogue Trader Primus only"
+    },
+    {
+     "uid": "smxscvjuokjnpry",
+     "role": "Command",
+     "prime": true,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjupkq86ag",
+      "unitId": "mechanicum:magos",
+      "counts": {
+       "Magos": 1
+      },
+      "options": {
+       "unit-mechanicum-sub-faction": "Reductor",
+       "unit-mechanicum-melee-weapons": "Chainaxe",
+       "unit-mechanicum-pistols": "Bolt pistol"
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjuokkdlse",
+     "role": "Command",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    },
+    {
+     "uid": "smxscvjuokljwlb",
+     "role": "Command",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    },
+    {
+     "uid": "smxscvjuokmdmmo",
+     "role": "Transport",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    },
+    {
+     "uid": "smxscvjuoknrmip",
+     "role": "Transport",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    },
+    {
+     "uid": "smxscvjuokotk5v",
+     "role": "Retinue",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    }
+   ],
+   "defId": "rogue-traders:rogue-trader-detachment",
+   "ally": "rogue-traders"
+  },
+  {
+   "uid": "dmxscvjupkr0y4l",
+   "kind": "auxiliary",
+   "name": "Tactical Support (Mechanicum)",
+   "slots": [
+    {
+     "uid": "smxscvjupksmeen",
+     "role": "Troops",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    },
+    {
+     "uid": "smxscvjupkttydh",
+     "role": "Troops",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    },
+    {
+     "uid": "smxscvjupku757d",
+     "role": "Support",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjupkwbaok",
+      "unitId": "mechanicum:thallax-cohort",
+      "counts": {
+       "Thallax Praetorian": 0,
+       "Thallax": 9
+      },
+      "options": {
+       "thallax-praetorian-weapon": "Lightning gun"
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjupkvzybx",
+     "role": "Support",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjupkxttvq",
+      "unitId": "mechanicum:thallax-cohort",
+      "counts": {
+       "Thallax Praetorian": 0,
+       "Thallax": 8
+      },
+      "options": {
+       "thallax-praetorian-weapon": "Lightning gun"
+      },
+      "primeAdvantage": null
+     }
+    }
+   ],
+   "defId": "core-tactical-support",
+   "ally": "mechanicum"
+  },
+  {
+   "uid": "dmxscvjupkyjhge",
+   "kind": "auxiliary",
+   "name": "Shock Assault (Mechanicum)",
+   "slots": [
+    {
+     "uid": "smxscvjupkz100s",
+     "role": "Heavy Assault",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjupl1l5is",
+      "unitId": "mechanicum:ursarax-cohort",
+      "counts": {
+       "Ursarax": 7,
+       "Ursarax Alpha": 0
+      },
+      "options": {},
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjupl0woyl",
+     "role": "Heavy Assault",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    }
+   ],
+   "defId": "core-shock-assault",
+   "ally": "mechanicum"
+  }
+ ]
+}

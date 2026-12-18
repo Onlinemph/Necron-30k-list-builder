@@ -1,0 +1,56 @@
+{
+ "specialRules": [
+  {
+   "name": "Sealed Plate",
+   "page": null,
+   "text": "No one in the Sealed Holds has breathed open air for five thousand years. The masks never come off, and what frightens or chokes other soldiers doesn't reach the face behind them.\n\nModels with this Special Rule are not affected by the Fear (X) Special Rule. When a Unit that includes only Models with this Special Rule makes a Leadership Check caused by the Panic (X) Special Rule, the value of X is not applied as a modifier. Hits with the Poisoned (X) Special Rule never wound a Model with this Special Rule automatically; they may still wound it by passing a Wound Test as normal."
+  },
+  {
+   "name": "Volley Drill",
+   "page": null,
+   "text": "The Grauwacht drill their lines until the volley is a single motion: aim, breathe through the filter, fire on the count.\n\nWhen a Unit that only includes Models with this Special Rule makes a Shooting Attack in its Controlling Player's Shooting Phase, having remained Stationary in the preceding Movement Phase, add +1 to the result of Hit Tests made for attacks in any Fire Group that includes five or more Dice or attacks and whose Weapons have the Mag Trait."
+  },
+  {
+   "name": "The Names Within",
+   "page": null,
+   "text": "Before every battle the Keeper reads aloud the names cut into each collar ring of the squad he marches with. Nobody wants to be the wearer who lets the plate fall.\n\nWhile a Model with this Special Rule is part of a Unit, every Model in that Unit has the Feel No Pain (6+) Special Rule. If a Model already has a Feel No Pain (X) Special Rule, it uses whichever is better."
+  },
+  {
+   "name": "Every Name Answered",
+   "page": null,
+   "text": "Vantorr has buried two husbands and three Holds' worth of soldiers, and she reads the names in every collar before a battle. Her lines advance and fire as if they had never moved.\n\nFriendly Units with the Grauwacht Trait and the Volley Drill Special Rule that have any Model within 12\" of Ilse Vantorr count as having remained Stationary for the purposes of the Volley Drill Special Rule, unless they Rushed in the preceding Movement Phase."
+  }
+ ],
+ "reactions": [
+  {
+   "name": "Interlocking Fire",
+   "page": null,
+   "text": "Grauwacht squads are drilled to cover each other's front. A charge at one line runs across the guns of the next.\n\nTrigger: The Reactive Player may declare an Interlocking Fire Advanced Reaction in the Assault Phase, at the end of Step 2 of the Charge sequence, when an enemy Unit declares a Charge against a friendly Unit that only includes Models with the Grauwacht Trait and the Infantry Type.\n\nCost: 1 Reaction Point.\n\nTarget: The Reacting Unit must be a different friendly Unit that only includes Models with the Grauwacht Trait, has any Model within 12\" of the target of the Charge and can draw Line of Sight to the charging Unit. It may not be Locked in Combat.\n\nEffect: The Reacting Unit makes a Shooting Attack against the charging Unit. This attack is made as a Reaction, before the charging Unit makes its Charge Roll."
+  }
+ ],
+ "gambits": [
+  {
+   "name": "Officer's Measure",
+   "page": null,
+   "text": "When selecting a Gambit, the Controlling Player of a Model with the Grauwacht Trait and the Command or Champion Sub-Type can select Officer's Measure instead of any others available to that Model.\n\nIf this Gambit is selected, the Controlling Player adds +1 to the Focus Roll for this round of the Challenge, and the Model's Melee Attacks gain the Critical Hit (6+) Special Rule until the end of the round."
+  }
+ ],
+ "primeAdvantages": [],
+ "traits": [
+  {
+   "name": "Grauwacht",
+   "page": null,
+   "text": "A soldier, machine or officer of the Grauwacht, the army of the Sealed Holds."
+  },
+  {
+   "name": "Hardsuit",
+   "page": null,
+   "text": "A piloted exosuit of the Holds, or a machine built from one."
+  },
+  {
+   "name": "Mag",
+   "page": null,
+   "text": "A magnetic accelerator weapon, the Holds' standard pattern."
+  }
+ ]
+}

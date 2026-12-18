@@ -1,0 +1,27 @@
+{
+ "grantedPrimeAdvantages": [
+  {
+   "name": "Line of Iron",
+   "page": null,
+   "eligible": {
+    "units": [
+     "grenadier-squad"
+    ],
+    "roles": [
+     "Troops"
+    ]
+   },
+   "extraSlot": false,
+   "text": "If a Grenadier Squad is selected to fill a Prime Troops Slot, the following Prime Advantage can be selected: Line of Iron. The Unit increases the value of its Line (X) Special Rule by 1, and every Model in it increases its Leadership Characteristic by 1."
+  },
+  {
+   "name": "Forged Lance",
+   "page": null,
+   "eligible": {
+    "trait": "Hardsuit"
+   },
+   "extraSlot": false,
+   "text": "If a Unit that only includes Models with the Hardsuit Trait is selected to fill a Prime Force Organisation Slot, the following Prime Advantage can be selected: Forged Lance. Every Model in the Unit increases its Wounds Characteristic by 1."
+  }
+ ]
+}

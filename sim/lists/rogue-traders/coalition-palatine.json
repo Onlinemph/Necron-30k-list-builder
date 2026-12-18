@@ -1,0 +1,357 @@
+{
+ "version": 2,
+ "faction": "rogue-traders",
+ "name": "Rogue Trader Coalition (Palatine Blades)",
+ "pointsLimit": 3000,
+ "sequelae": [],
+ "config": {
+  "allegiance": [
+   "Loyalist"
+  ]
+ },
+ "detachments": [
+  {
+   "uid": "dmxscvjk39u40n4",
+   "kind": "primary",
+   "name": "Rogue Trader Detachment",
+   "slots": [
+    {
+     "uid": "smxscvjk39varsz",
+     "role": "High Command",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjk3a2z3y4",
+      "unitId": "rogue-trader-primus",
+      "counts": {
+       "Rogue Trader Primus": 1
+      },
+      "options": {
+       "warrants": [
+        "Warrant of the Legiones Astartes (Salamanders)",
+        "Warrant of the Legiones Astartes (Emperor's Children)"
+       ]
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjk39ww9ct",
+     "role": "Command",
+     "prime": true,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjk4a3s1vp",
+      "unitId": "salamanders:centurion",
+      "counts": {
+       "Centurion": 1
+      },
+      "options": {
+       "centurion-options": [
+        "Power sword",
+        "Bolt pistol"
+       ]
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjk39x0i9j",
+     "role": "Command",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjk4a41hxx",
+      "unitId": "salamanders:centurion",
+      "counts": {
+       "Centurion": 1
+      },
+      "options": {
+       "centurion-options": [
+        "Power sword",
+        "Bolt pistol"
+       ]
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjk39yh9wu",
+     "role": "Command",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjk4a5nmw9",
+      "unitId": "rogue-trader-scion",
+      "counts": {
+       "Rogue Trader Scion": 1
+      },
+      "options": {
+       "warrants": "Warrant of the Legiones Astartes (Iron Hands)"
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjk39znewo",
+     "role": "Transport",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    },
+    {
+     "uid": "smxscvjk3a01en2",
+     "role": "Transport",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    },
+    {
+     "uid": "smxscvjk3a1i0di",
+     "role": "Retinue",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    }
+   ]
+  },
+  {
+   "uid": "dmxscvjk4a63yt1",
+   "kind": "apex",
+   "name": "Army Vanguard (Emperor's Children)",
+   "slots": [
+    {
+     "uid": "smxscvjk4a78l2s",
+     "role": "Elites",
+     "prime": true,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjk4aalgid",
+      "unitId": "emperors-children:palatine-blade-squad",
+      "counts": {
+       "Palatine Prefector": 1,
+       "Palatine Warrior": 9
+      },
+      "options": {},
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjk4a8dvgw",
+     "role": "Elites",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjk4ab3teq",
+      "unitId": "emperors-children:palatine-blade-squad",
+      "counts": {
+       "Palatine Prefector": 1,
+       "Palatine Warrior": 9
+      },
+      "options": {},
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjk4a9mi54",
+     "role": "Elites",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    }
+   ],
+   "defId": "core-army-vanguard",
+   "ally": "emperors-children"
+  },
+  {
+   "uid": "dmxscvjk4aco98b",
+   "kind": "auxiliary",
+   "name": "Shock Assault (Salamanders)",
+   "slots": [
+    {
+     "uid": "smxscvjk4adtl53",
+     "role": "Heavy Assault",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjk4afqq5g",
+      "unitId": "salamanders:pyroclast-squad",
+      "counts": {
+       "Pyroclast": 9,
+       "Pyroclast Warden": 1
+      },
+      "options": {},
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjk4aekt1o",
+     "role": "Heavy Assault",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjk5agz8i4",
+      "unitId": "salamanders:pyroclast-squad",
+      "counts": {
+       "Pyroclast": 9,
+       "Pyroclast Warden": 1
+      },
+      "options": {},
+      "primeAdvantage": null
+     }
+    }
+   ],
+   "defId": "core-shock-assault",
+   "ally": "salamanders"
+  },
+  {
+   "uid": "dmxscvjk5ah2540",
+   "kind": "auxiliary",
+   "name": "Tactical Support (Salamanders)",
+   "slots": [
+    {
+     "uid": "smxscvjk5ai8yip",
+     "role": "Troops",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjk5amgqoo",
+      "unitId": "salamanders:tactical-squad",
+      "counts": {
+       "Legionary": 19,
+       "Sergeant": 1
+      },
+      "options": {},
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjk5ajzjun",
+     "role": "Troops",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjk5anwmgo",
+      "unitId": "salamanders:tactical-squad",
+      "counts": {
+       "Legionary": 19,
+       "Sergeant": 1
+      },
+      "options": {},
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjk5akq6qa",
+     "role": "Support",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjk5aok759",
+      "unitId": "salamanders:heavy-support-squad",
+      "counts": {
+       "Sergeant": 1,
+       "Legionary": 8
+      },
+      "options": {
+       "unit-legion-heavy-weapons-list": "Lascannon"
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjk5alz9my",
+     "role": "Support",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjk5apiae6",
+      "unitId": "salamanders:heavy-support-squad",
+      "counts": {
+       "Sergeant": 1,
+       "Legionary": 8
+      },
+      "options": {
+       "unit-legion-heavy-weapons-list": "Lascannon"
+      },
+      "primeAdvantage": null
+     }
+    }
+   ],
+   "defId": "core-tactical-support",
+   "ally": "salamanders"
+  },
+  {
+   "uid": "dmxscvjk5aq3udg",
+   "kind": "auxiliary",
+   "name": "Shock Assault (Iron Hands)",
+   "slots": [
+    {
+     "uid": "smxscvjk5ark44z",
+     "role": "Heavy Assault",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjk5at9ohk",
+      "unitId": "iron-hands:gorgon-terminator-squad",
+      "counts": {
+       "Gorgon Hammerbearer": 1,
+       "Gorgon Terminator": 9
+      },
+      "options": {
+       "gorgon-terminator-options": {
+        "Artificer Power Axe": 9
+       }
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjk5asj6rd",
+     "role": "Heavy Assault",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    }
+   ],
+   "defId": "core-shock-assault",
+   "ally": "iron-hands"
+  }
+ ]
+}

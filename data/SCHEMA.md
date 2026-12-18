@@ -123,6 +123,13 @@ selection, as BSData prices it. It may be negative when a choice is cheaper than
 Crypto-Arkana lists: for Crypteks use `{ "list": "arkana-weapons" }` and
 `{ "list": "techno-arkana" }`; the app resolves them against the arkana chosen for the unit.
 
+Other fields used by the Rogue Traders (any army may use them):
+
+- a model's `traits` are extra traits for that model type only (an Entourage's Mystic is a Psyker);
+- a `swapModel` option with `allOrNone: true` must swap every remaining model of its type, or none ("All Armsmen may be upgraded");
+- an option with `warrant: true` is an Imperial Warrant: each choice's `warrant` lists the army ids whose units it brings in as allies, and whose Command units may fill a Rogue Trader Detachment's Command slots;
+- a detachment (or an army's own `primary`) with `rogueTrader: true` is a Rogue Trader Detachment, `notWith` lists armies it can't join, and `primary.restrictions` are shown under the Primary Detachment. An army's `allyOnly` detachment with `source: "army"` goes into `js/armies.js` as `joinsAs`, and the allies picker adds it instead of an Allied Detachment.
+
 ## lists.json  →  `{ "lists": [ { "id", "name", "page", "items": [ { "name", "points" } ] } ] }`
 
 Shared wargear lists. Known ids: `nobility-melee`, `nobility-wargear`, `necron-cannons`,

@@ -1,0 +1,334 @@
+{
+ "version": 2,
+ "faction": "rogue-traders",
+ "name": "Rogue Trader Coalition (Terminators and Ogryns)",
+ "pointsLimit": 3000,
+ "sequelae": [],
+ "config": {
+  "allegiance": [
+   "Loyalist"
+  ]
+ },
+ "detachments": [
+  {
+   "uid": "dmxscvjpjdmb6sf",
+   "kind": "primary",
+   "name": "Rogue Trader Detachment",
+   "slots": [
+    {
+     "uid": "smxscvjpjdn751n",
+     "role": "High Command",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjpjduzvlv",
+      "unitId": "rogue-trader-primus",
+      "counts": {
+       "Rogue Trader Primus": 1
+      },
+      "options": {
+       "warrants": [
+        "Warrant of the Legiones Astartes (Salamanders)",
+        "Warrant of the Legiones Astartes (Iron Hands)"
+       ]
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjpjdoms47",
+     "role": "Command",
+     "prime": true,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjpjdvfykv",
+      "unitId": "iron-hands:centurion",
+      "counts": {
+       "Centurion": 1
+      },
+      "options": {
+       "centurion-options": [
+        "Power sword",
+        "Bolt pistol"
+       ]
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjpjdp03is",
+     "role": "Command",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjpkdwreut",
+      "unitId": "rogue-trader-scion",
+      "counts": {
+       "Rogue Trader Scion": 1
+      },
+      "options": {
+       "warrants": "Warrant of the Imperialis Auxilia"
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjpjdqmi6y",
+     "role": "Command",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjpkdxom48",
+      "unitId": "rogue-trader-scion",
+      "counts": {
+       "Rogue Trader Scion": 1
+      },
+      "options": {
+       "warrants": "Warrant of the Legiones Astartes (Death Guard)"
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjpjdrv97i",
+     "role": "Transport",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    },
+    {
+     "uid": "smxscvjpjdsz2qk",
+     "role": "Transport",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    },
+    {
+     "uid": "smxscvjpjdt19bb",
+     "role": "Retinue",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    }
+   ]
+  },
+  {
+   "uid": "dmxscvjpkdy7ifz",
+   "kind": "apex",
+   "name": "Army Vanguard (Salamanders)",
+   "slots": [
+    {
+     "uid": "smxscvjpkdz06c2",
+     "role": "Elites",
+     "prime": true,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjpke2dj34",
+      "unitId": "salamanders:firedrake-terminator-squad",
+      "counts": {
+       "Firedrake": 9,
+       "Firedrake Master": 1
+      },
+      "options": {
+       "firedrake-forge-crafted-thunder-hammer": {
+        "Forge-crafted thunder hammer": 9
+       },
+       "firedrake-drakenscale": {
+        "Combi-bolter": 9
+       },
+       "firedrake-master-forge-crafted-thunder-h": "Forge-crafted thunder hammer",
+       "firedrake-master-drakenscale": "Drakenscale"
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjpke0bnrs",
+     "role": "Elites",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjpke3p0ut",
+      "unitId": "salamanders:firedrake-terminator-squad",
+      "counts": {
+       "Firedrake": 9,
+       "Firedrake Master": 1
+      },
+      "options": {
+       "firedrake-forge-crafted-thunder-hammer": {
+        "Forge-crafted thunder hammer": 9
+       },
+       "firedrake-drakenscale": {
+        "Combi-bolter": 9
+       },
+       "firedrake-master-forge-crafted-thunder-h": "Forge-crafted thunder hammer",
+       "firedrake-master-drakenscale": "Drakenscale"
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjpke165sc",
+     "role": "Elites",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    }
+   ],
+   "defId": "core-army-vanguard",
+   "ally": "salamanders"
+  },
+  {
+   "uid": "dmxscvjpke4xh6c",
+   "kind": "auxiliary",
+   "name": "Shock Assault (Iron Hands)",
+   "slots": [
+    {
+     "uid": "smxscvjpke5uodb",
+     "role": "Heavy Assault",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjpke753dx",
+      "unitId": "iron-hands:gorgon-terminator-squad",
+      "counts": {
+       "Gorgon Hammerbearer": 1,
+       "Gorgon Terminator": 9
+      },
+      "options": {
+       "gorgon-terminator-options": {
+        "Artificer Power Axe": 9
+       }
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjpke6o1xt",
+     "role": "Heavy Assault",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjpke8l4oi",
+      "unitId": "iron-hands:gorgon-terminator-squad",
+      "counts": {
+       "Gorgon Hammerbearer": 1,
+       "Gorgon Terminator": 9
+      },
+      "options": {
+       "gorgon-terminator-options": {
+        "Artificer Power Axe": 9
+       }
+      },
+      "primeAdvantage": null
+     }
+    }
+   ],
+   "defId": "core-shock-assault",
+   "ally": "iron-hands"
+  },
+  {
+   "uid": "dmxscvjpke97p9h",
+   "kind": "auxiliary",
+   "name": "Shock Assault (Solar Auxilia)",
+   "slots": [
+    {
+     "uid": "smxscvjpkeaemc3",
+     "role": "Heavy Assault",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjpkech3ho",
+      "unitId": "solar-auxilia:charonite-ogryn-section",
+      "counts": {
+       "Charonite ogryn": 9
+      },
+      "options": {},
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjpkebht1w",
+     "role": "Heavy Assault",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjpkedbdl7",
+      "unitId": "solar-auxilia:charonite-ogryn-section",
+      "counts": {
+       "Charonite ogryn": 5
+      },
+      "options": {},
+      "primeAdvantage": null
+     }
+    }
+   ],
+   "defId": "core-shock-assault",
+   "ally": "solar-auxilia"
+  },
+  {
+   "uid": "dmxscvjpkeeunjo",
+   "kind": "auxiliary",
+   "name": "Shock Assault (Death Guard)",
+   "slots": [
+    {
+     "uid": "smxscvjpkef3w9u",
+     "role": "Heavy Assault",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjpkehz9le",
+      "unitId": "death-guard:grave-warden-terminator-squad",
+      "counts": {
+       "Chem-master": 1,
+       "Grave Warden": 9
+      },
+      "options": {},
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjpkeg8kb9",
+     "role": "Heavy Assault",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    }
+   ],
+   "defId": "core-shock-assault",
+   "ally": "death-guard"
+  }
+ ]
+}

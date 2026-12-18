@@ -1,0 +1,478 @@
+{
+ "version": 2,
+ "faction": "salamanders",
+ "name": "Salamanders with a Rapier line",
+ "pointsLimit": 3000,
+ "sequelae": [],
+ "config": {
+  "allegiance": [
+   "Loyalist"
+  ]
+ },
+ "detachments": [
+  {
+   "kind": "primary",
+   "name": "Crusade Primary Detachment",
+   "slots": [
+    {
+     "role": "High Command",
+     "unit": {
+      "unitId": "praetor",
+      "counts": {
+       "Praetor": 1
+      },
+      "options": {
+       "praetor-options": [
+        "Power fist",
+        "Volkite serpenta"
+       ]
+      }
+     }
+    },
+    {
+     "role": "Command",
+     "prime": true,
+     "unit": {
+      "unitId": "centurion",
+      "counts": {
+       "Centurion": 1
+      },
+      "options": {
+       "centurion-options": [
+        "Power sword",
+        "Bolt pistol"
+       ]
+      }
+     }
+    },
+    {
+     "role": "Command",
+     "unit": {
+      "unitId": "centurion",
+      "counts": {
+       "Centurion": 1
+      },
+      "options": {
+       "centurion-options": [
+        "Power sword",
+        "Bolt pistol"
+       ]
+      }
+     }
+    },
+    {
+     "role": "Command",
+     "unit": {
+      "unitId": "centurion",
+      "counts": {
+       "Centurion": 1
+      },
+      "options": {
+       "centurion-options": [
+        "Power fist",
+        "Bolt pistol"
+       ]
+      }
+     }
+    },
+    {
+     "role": "Troops",
+     "prime": true,
+     "unit": {
+      "unitId": "tactical-squad",
+      "counts": {
+       "Legionary": 19,
+       "Sergeant": 1
+      },
+      "options": {}
+     }
+    },
+    {
+     "role": "Troops",
+     "unit": {
+      "unitId": "tactical-squad",
+      "counts": {
+       "Legionary": 9,
+       "Sergeant": 1
+      },
+      "options": {}
+     }
+    },
+    {
+     "role": "Troops",
+     "unit": {
+      "unitId": "tactical-squad",
+      "counts": {
+       "Legionary": 9,
+       "Sergeant": 1
+      },
+      "options": {}
+     }
+    },
+    {
+     "role": "Troops",
+     "unit": {
+      "unitId": "tactical-squad",
+      "counts": {
+       "Legionary": 9,
+       "Sergeant": 1
+      },
+      "options": {}
+     }
+    },
+    {
+     "role": "Transport",
+     "unit": {
+      "unitId": "rhino",
+      "counts": {
+       "Rhino": 1
+      },
+      "options": {
+       "rhino-pintle-1": "Pintle Mounted combi-bolter"
+      }
+     }
+    },
+    {
+     "role": "Transport",
+     "unit": {
+      "unitId": "rhino",
+      "counts": {
+       "Rhino": 1
+      },
+      "options": {
+       "rhino-pintle-1": "Pintle Mounted combi-bolter"
+      }
+     }
+    },
+    {
+     "role": "Transport",
+     "unit": {
+      "unitId": "rhino",
+      "counts": {
+       "Rhino": 1
+      },
+      "options": {
+       "rhino-pintle-1": "Pintle Mounted combi-bolter"
+      }
+     }
+    },
+    {
+     "role": "Transport"
+    }
+   ]
+  },
+  {
+   "kind": "apex",
+   "name": "Army Vanguard",
+   "slots": [
+    {
+     "role": "Elites",
+     "prime": true,
+     "unit": {
+      "unitId": "firedrake-terminator-squad",
+      "counts": {
+       "Firedrake": 9,
+       "Firedrake Master": 1
+      },
+      "options": {
+       "firedrake-forge-crafted-thunder-hammer": {
+        "Forge-crafted thunder hammer": 9
+       },
+       "firedrake-drakenscale": {
+        "Combi-bolter": 9
+       },
+       "firedrake-master-forge-crafted-thunder-h": "Forge-crafted thunder hammer",
+       "firedrake-master-drakenscale": "Drakenscale"
+      }
+     }
+    },
+    {
+     "role": "Elites"
+    },
+    {
+     "role": "Elites"
+    }
+   ],
+   "defId": "core-army-vanguard"
+  },
+  {
+   "kind": "auxiliary",
+   "name": "Shock Assault",
+   "slots": [
+    {
+     "role": "Heavy Assault",
+     "unit": {
+      "unitId": "pyroclast-squad",
+      "counts": {
+       "Pyroclast": 9,
+       "Pyroclast Warden": 1
+      },
+      "options": {}
+     }
+    },
+    {
+     "role": "Heavy Assault"
+    }
+   ],
+   "defId": "core-shock-assault"
+  },
+  {
+   "uid": "dmxscvjsvi7u8x0",
+   "kind": "rogue trader",
+   "name": "Rogue Trader Detachment (Rogue Traders)",
+   "slots": [
+    {
+     "uid": "smxscvjsvi86rub",
+     "role": "High Command",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjsvif5m99",
+      "unitId": "rogue-traders:rogue-trader-primus",
+      "counts": {
+       "Rogue Trader Primus": 1
+      },
+      "options": {
+       "warrants": [
+        "Warrant of the Imperialis Auxilia"
+       ]
+      },
+      "primeAdvantage": null
+     },
+     "only": [
+      "rogue-traders:rogue-trader-primus"
+     ],
+     "onlyLabel": "Rogue Trader Primus only"
+    },
+    {
+     "uid": "smxscvjsvi9bez0",
+     "role": "Command",
+     "prime": true,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjtjipqxio",
+      "unitId": "rogue-traders:rogue-trader-scion",
+      "counts": {
+       "Rogue Trader Scion": 1
+      },
+      "options": {
+       "warrants": "Warrant of the Imperialis Auxilia"
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjsviaz03n",
+     "role": "Command",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    },
+    {
+     "uid": "smxscvjsvibrlkf",
+     "role": "Command",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    },
+    {
+     "uid": "smxscvjsvicd1ie",
+     "role": "Transport",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    },
+    {
+     "uid": "smxscvjsvidakzj",
+     "role": "Transport",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    },
+    {
+     "uid": "smxscvjsviejq0m",
+     "role": "Retinue",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    }
+   ],
+   "defId": "rogue-traders:rogue-trader-detachment",
+   "ally": "rogue-traders"
+  },
+  {
+   "uid": "dmxscvjsvig2c7y",
+   "kind": "auxiliary",
+   "name": "Tactical Support (Solar Auxilia)",
+   "slots": [
+    {
+     "uid": "smxscvjsvihpkpg",
+     "role": "Troops",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjsvilmgd2",
+      "unitId": "solar-auxilia:lasrifle-section",
+      "counts": {
+       "Auxilia Sergeant": 1,
+       "Auxiliary": 19
+      },
+      "options": {},
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjsvii0jhg",
+     "role": "Troops",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjsvims892",
+      "unitId": "solar-auxilia:lasrifle-section",
+      "counts": {
+       "Auxilia Sergeant": 1,
+       "Auxiliary": 19
+      },
+      "options": {},
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjsvijlmqd",
+     "role": "Support",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjsvinnkd4",
+      "unitId": "solar-auxilia:rapier-section",
+      "counts": {
+       "Rapier Gunner": 4,
+       "Rapier Carrier": 0
+      },
+      "options": {
+       "rapier-carrier-exchange-gravis-multi-las": {
+        "Laser destroyer": 4
+       }
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjsvikypnj",
+     "role": "Support",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjsvio9ygu",
+      "unitId": "solar-auxilia:rapier-section",
+      "counts": {
+       "Rapier Gunner": 2,
+       "Rapier Carrier": 0
+      },
+      "options": {
+       "rapier-carrier-exchange-gravis-multi-las": {
+        "Laser destroyer": 2
+       }
+      },
+      "primeAdvantage": null
+     }
+    }
+   ],
+   "defId": "core-tactical-support",
+   "ally": "solar-auxilia"
+  },
+  {
+   "uid": "dmxscvjtjiqsyj7",
+   "kind": "auxiliary",
+   "name": "Tactical Support (Solar Auxilia)",
+   "slots": [
+    {
+     "uid": "smxscvjtjiryaf6",
+     "role": "Troops",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    },
+    {
+     "uid": "smxscvjtjisl3o1",
+     "role": "Troops",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    },
+    {
+     "uid": "smxscvjtjite5lt",
+     "role": "Support",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjtjiv50g0",
+      "unitId": "solar-auxilia:rapier-section",
+      "counts": {
+       "Rapier Gunner": 4,
+       "Rapier Carrier": 0
+      },
+      "options": {
+       "rapier-carrier-exchange-gravis-multi-las": {
+        "Laser destroyer": 4
+       }
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjtjiuqd96",
+     "role": "Support",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjtjiwc6aw",
+      "unitId": "solar-auxilia:rapier-section",
+      "counts": {
+       "Rapier Gunner": 3,
+       "Rapier Carrier": 0
+      },
+      "options": {
+       "rapier-carrier-exchange-gravis-multi-las": {
+        "Laser destroyer": 3
+       }
+      },
+      "primeAdvantage": null
+     }
+    }
+   ],
+   "defId": "core-tactical-support",
+   "ally": "solar-auxilia"
+  }
+ ]
+}

@@ -1,0 +1,381 @@
+{
+ "version": 2,
+ "faction": "rogue-traders",
+ "name": "Rogue Trader Auxilia and Mechanicum",
+ "pointsLimit": 3000,
+ "sequelae": [],
+ "config": {
+  "allegiance": [
+   "Loyalist"
+  ]
+ },
+ "detachments": [
+  {
+   "uid": "dmxscvjqwfipyfl",
+   "kind": "primary",
+   "name": "Rogue Trader Detachment",
+   "slots": [
+    {
+     "uid": "smxscvjqwfja1mg",
+     "role": "High Command",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjqwfqdhml",
+      "unitId": "rogue-trader-primus",
+      "counts": {
+       "Rogue Trader Primus": 1
+      },
+      "options": {
+       "warrants": [
+        "Warrant of the Imperialis Auxilia",
+        "Warrant of the Mechanicum"
+       ]
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjqwfkf7ta",
+     "role": "Command",
+     "prime": true,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjqwfre1j8",
+      "unitId": "solar-auxilia:tactical-command-section",
+      "counts": {
+       "Auxilia Captain": 1,
+       "Companion": 4
+      },
+      "options": {
+       "auxilia-captain-may-exchange-its-laspist": "Laspistol"
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjqwfln9bn",
+     "role": "Command",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjqwfsurkn",
+      "unitId": "solar-auxilia:line-command-section",
+      "counts": {
+       "Troop Master": 1,
+       "Veteran": 4
+      },
+      "options": {},
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjqwfmygw3",
+     "role": "Command",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjqwft247d",
+      "unitId": "mechanicum:magos",
+      "counts": {
+       "Magos": 1
+      },
+      "options": {
+       "unit-mechanicum-melee-weapons": "Chainaxe",
+       "unit-mechanicum-pistols": "Bolt pistol",
+       "unit-mechanicum-sub-faction": "Archimandrite"
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjqwfnhsvq",
+     "role": "Transport",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    },
+    {
+     "uid": "smxscvjqwfo4lct",
+     "role": "Transport",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    },
+    {
+     "uid": "smxscvjqwfpdu6k",
+     "role": "Retinue",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    }
+   ]
+  },
+  {
+   "uid": "dmxscvjqxfuy189",
+   "kind": "auxiliary",
+   "name": "Shock Assault (Solar Auxilia)",
+   "slots": [
+    {
+     "uid": "smxscvjqxfvohqi",
+     "role": "Heavy Assault",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjqxfxmq4v",
+      "unitId": "solar-auxilia:charonite-ogryn-section",
+      "counts": {
+       "Charonite ogryn": 9
+      },
+      "options": {},
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjqxfw9go1",
+     "role": "Heavy Assault",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjqxfynylm",
+      "unitId": "solar-auxilia:charonite-ogryn-section",
+      "counts": {
+       "Charonite ogryn": 9
+      },
+      "options": {},
+      "primeAdvantage": null
+     }
+    }
+   ],
+   "defId": "core-shock-assault",
+   "ally": "solar-auxilia"
+  },
+  {
+   "uid": "dmxscvjqxfz27s0",
+   "kind": "auxiliary",
+   "name": "Shock Assault (Solar Auxilia)",
+   "slots": [
+    {
+     "uid": "smxscvjqxg07cbm",
+     "role": "Heavy Assault",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjqxg22ilb",
+      "unitId": "solar-auxilia:charonite-ogryn-section",
+      "counts": {
+       "Charonite ogryn": 9
+      },
+      "options": {},
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjqxg11ua5",
+     "role": "Heavy Assault",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjqxg3v7sn",
+      "unitId": "solar-auxilia:charonite-ogryn-section",
+      "counts": {
+       "Charonite ogryn": 9
+      },
+      "options": {},
+      "primeAdvantage": null
+     }
+    }
+   ],
+   "defId": "core-shock-assault",
+   "ally": "solar-auxilia"
+  },
+  {
+   "uid": "dmxscvjqxg4bkyv",
+   "kind": "auxiliary",
+   "name": "Tactical Support (Solar Auxilia)",
+   "slots": [
+    {
+     "uid": "smxscvjqxg57l3t",
+     "role": "Troops",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjqxg97iz9",
+      "unitId": "solar-auxilia:lasrifle-section",
+      "counts": {
+       "Auxilia Sergeant": 1,
+       "Auxiliary": 19
+      },
+      "options": {},
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjqxg67qf9",
+     "role": "Troops",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjqxga7cwf",
+      "unitId": "solar-auxilia:lasrifle-section",
+      "counts": {
+       "Auxilia Sergeant": 1,
+       "Auxiliary": 19
+      },
+      "options": {},
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjqxg7zowp",
+     "role": "Support",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjqxgb9ysa",
+      "unitId": "solar-auxilia:rapier-section",
+      "counts": {
+       "Rapier Gunner": 3,
+       "Rapier Carrier": 0
+      },
+      "options": {
+       "rapier-carrier-exchange-gravis-multi-las": {
+        "Laser destroyer": 3
+       }
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjqxg819u1",
+     "role": "Support",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjqxgcamai",
+      "unitId": "solar-auxilia:rapier-section",
+      "counts": {
+       "Rapier Gunner": 3,
+       "Rapier Carrier": 0
+      },
+      "options": {
+       "rapier-carrier-exchange-gravis-multi-las": {
+        "Laser destroyer": 3
+       }
+      },
+      "primeAdvantage": null
+     }
+    }
+   ],
+   "defId": "core-tactical-support",
+   "ally": "solar-auxilia"
+  },
+  {
+   "uid": "dmxscvjqxgd44wr",
+   "kind": "auxiliary",
+   "name": "Armoured Support (Mechanicum)",
+   "slots": [
+    {
+     "uid": "smxscvjqxge2xhe",
+     "role": "Armour",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjqxgid45r",
+      "unitId": "mechanicum:krios-venator",
+      "counts": {
+       "Krios": 1
+      },
+      "options": {},
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjqxgfcdxz",
+     "role": "Armour",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjqxgjw66o",
+      "unitId": "mechanicum:krios-venator",
+      "counts": {
+       "Krios": 1
+      },
+      "options": {},
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjqxggp6hk",
+     "role": "Armour",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjqxgkgw7b",
+      "unitId": "mechanicum:krios-venator",
+      "counts": {
+       "Krios": 1
+      },
+      "options": {},
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjqxghvqir",
+     "role": "Armour",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjqxglmyji",
+      "unitId": "mechanicum:krios-venator",
+      "counts": {
+       "Krios": 1
+      },
+      "options": {},
+      "primeAdvantage": null
+     }
+    }
+   ],
+   "defId": "core-armoured-support",
+   "ally": "mechanicum"
+  }
+ ]
+}

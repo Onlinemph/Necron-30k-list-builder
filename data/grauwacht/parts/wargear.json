@@ -1,0 +1,19 @@
+{
+ "wargear": [
+  {
+   "name": "Seal-ward",
+   "page": null,
+   "text": "A shield-field generator built into the collar ring of an officer's plate. A Model with a Seal-ward has a 5+ Invulnerable Save. This is already included in the Invulnerable Save Characteristic of every Model that has one as standard wargear."
+  },
+  {
+   "name": "Hold-ward",
+   "page": null,
+   "text": "The heavier ward of the Holds' commanders and honour guards. A Model with a Hold-ward has a 4+ Invulnerable Save. This is already included in the Invulnerable Save Characteristic of every Model that has one as standard wargear."
+  },
+  {
+   "name": "Hold colours",
+   "page": null,
+   "text": "The colours of the Hold the squad was raised in, carried on a pole above the line. Every Model in a Unit with Hold colours increases its Leadership Characteristic by 1."
+  }
+ ]
+}

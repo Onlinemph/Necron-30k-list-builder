@@ -1,0 +1,30 @@
+{
+ "armyConfig": {
+  "fixed": [
+   {
+    "name": "Welcome in Every Court",
+    "text": "A model with the Rogue Trader Trait may join a unit whose models have other Faction Traits without the usual penalties for mixing Factions (Age of Darkness rulebook, p.181), and may embark on any friendly Transport whatever that Transport's Faction Trait.",
+    "kind": "rule",
+    "source": "Rogue Trader Lineage"
+   }
+  ],
+  "groups": [
+   {
+    "id": "allegiance",
+    "name": "Allegiance",
+    "min": 1,
+    "max": 1,
+    "choices": [
+     {
+      "name": "Loyalist",
+      "text": "The army fights for the Emperor. Some Prime Advantages and units are only available to one side."
+     },
+     {
+      "name": "Traitor",
+      "text": "The army has sided with Horus. Some Prime Advantages and units are only available to one side."
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,437 @@
+{
+ "version": 2,
+ "faction": "world-eaters",
+ "name": "World Eaters: the Butcher's Due",
+ "pointsLimit": 3000,
+ "sequelae": [],
+ "config": {
+  "allegiance": [
+   "Traitor"
+  ],
+  "rite-of-war": [
+   "Legiones Astartes World Eaters"
+  ]
+ },
+ "detachments": [
+  {
+   "kind": "primary",
+   "name": "Crusade Primary Detachment",
+   "slots": [
+    {
+     "role": "High Command",
+     "unit": {
+      "unitId": "praetor",
+      "counts": {
+       "Praetor": 1
+      },
+      "options": {
+       "praetor-options": [
+        "Power fist",
+        "Volkite serpenta"
+       ]
+      }
+     }
+    },
+    {
+     "role": "Command",
+     "prime": true,
+     "unit": {
+      "unitId": "centurion",
+      "counts": {
+       "Centurion": 1
+      },
+      "options": {
+       "centurion-options": [
+        "Power sword",
+        "Bolt pistol"
+       ]
+      }
+     }
+    },
+    {
+     "role": "Command",
+     "unit": {
+      "unitId": "centurion",
+      "counts": {
+       "Centurion": 1
+      },
+      "options": {
+       "centurion-options": [
+        "Power sword",
+        "Bolt pistol"
+       ]
+      }
+     }
+    },
+    {
+     "role": "Command",
+     "unit": {
+      "unitId": "centurion",
+      "counts": {
+       "Centurion": 1
+      },
+      "options": {
+       "centurion-options": [
+        "Power fist",
+        "Bolt pistol"
+       ]
+      }
+     }
+    },
+    {
+     "role": "Troops",
+     "prime": true,
+     "unit": {
+      "unitId": "despoiler-squad",
+      "counts": {
+       "Legionary": 10,
+       "Sergeant": 1
+      },
+      "options": {
+       "legionary-melee": {
+        "Chainaxe": 10
+       },
+       "legionary-pistol": {
+        "Bolt pistol": 10
+       },
+       "sergeant-options": [
+        "Bolt pistol",
+        "Power fist"
+       ]
+      }
+     }
+    },
+    {
+     "role": "Troops",
+     "unit": {
+      "unitId": "despoiler-squad",
+      "counts": {
+       "Legionary": 10,
+       "Sergeant": 1
+      },
+      "options": {
+       "legionary-melee": {
+        "Chainaxe": 10
+       },
+       "legionary-pistol": {
+        "Bolt pistol": 10
+       },
+       "sergeant-options": [
+        "Bolt pistol",
+        "Power fist"
+       ]
+      }
+     }
+    },
+    {
+     "role": "Troops",
+     "unit": {
+      "unitId": "despoiler-squad",
+      "counts": {
+       "Legionary": 10,
+       "Sergeant": 1
+      },
+      "options": {
+       "legionary-melee": {
+        "Chainaxe": 10
+       },
+       "legionary-pistol": {
+        "Bolt pistol": 10
+       },
+       "sergeant-options": [
+        "Bolt pistol",
+        "Power fist"
+       ]
+      }
+     }
+    },
+    {
+     "role": "Troops",
+     "unit": {
+      "unitId": "despoiler-squad",
+      "counts": {
+       "Legionary": 10,
+       "Sergeant": 1
+      },
+      "options": {
+       "legionary-melee": {
+        "Chainaxe": 10
+       },
+       "legionary-pistol": {
+        "Bolt pistol": 10
+       },
+       "sergeant-options": [
+        "Bolt pistol",
+        "Power fist"
+       ]
+      }
+     }
+    },
+    {
+     "role": "Transport",
+     "unit": {
+      "unitId": "rhino",
+      "counts": {
+       "Rhino": 1
+      },
+      "options": {
+       "rhino-pintle-1": "Pintle Mounted combi-bolter"
+      }
+     }
+    },
+    {
+     "role": "Transport",
+     "unit": {
+      "unitId": "rhino",
+      "counts": {
+       "Rhino": 1
+      },
+      "options": {
+       "rhino-pintle-1": "Pintle Mounted combi-bolter"
+      }
+     }
+    },
+    {
+     "role": "Transport",
+     "unit": {
+      "unitId": "rhino",
+      "counts": {
+       "Rhino": 1
+      },
+      "options": {
+       "rhino-pintle-1": "Pintle Mounted combi-bolter"
+      }
+     }
+    },
+    {
+     "role": "Transport",
+     "unit": {
+      "unitId": "rhino",
+      "counts": {
+       "Rhino": 1
+      },
+      "options": {
+       "rhino-pintle-1": "Pintle Mounted combi-bolter"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "auxiliary",
+   "name": "Tactical Support",
+   "slots": [
+    {
+     "role": "Troops",
+     "unit": {
+      "unitId": "despoiler-squad",
+      "counts": {
+       "Legionary": 10,
+       "Sergeant": 1
+      },
+      "options": {
+       "legionary-melee": {
+        "Chainaxe": 10
+       },
+       "legionary-pistol": {
+        "Bolt pistol": 10
+       },
+       "sergeant-options": [
+        "Bolt pistol",
+        "Power fist"
+       ]
+      }
+     }
+    },
+    {
+     "role": "Troops",
+     "unit": {
+      "unitId": "despoiler-squad",
+      "counts": {
+       "Legionary": 10,
+       "Sergeant": 1
+      },
+      "options": {
+       "legionary-melee": {
+        "Chainaxe": 10
+       },
+       "legionary-pistol": {
+        "Bolt pistol": 10
+       },
+       "sergeant-options": [
+        "Bolt pistol",
+        "Power fist"
+       ]
+      }
+     }
+    },
+    {
+     "role": "Support",
+     "unit": {
+      "unitId": "heavy-support-squad",
+      "counts": {
+       "Sergeant": 1,
+       "Legionary": 9
+      },
+      "options": {
+       "unit-legion-heavy-weapons-list": "Lascannon"
+      }
+     }
+    },
+    {
+     "role": "Support",
+     "unit": {
+      "unitId": "heavy-support-squad",
+      "counts": {
+       "Sergeant": 1,
+       "Legionary": 9
+      },
+      "options": {
+       "unit-legion-heavy-weapons-list": "Lascannon"
+      }
+     }
+    }
+   ],
+   "defId": "core-tactical-support"
+  },
+  {
+   "kind": "auxiliary",
+   "name": "Armoured Fist",
+   "slots": [
+    {
+     "role": "Transport",
+     "unit": {
+      "unitId": "rhino",
+      "counts": {
+       "Rhino": 1
+      },
+      "options": {
+       "rhino-pintle-1": "Pintle Mounted combi-bolter"
+      }
+     }
+    },
+    {
+     "role": "Transport",
+     "unit": {
+      "unitId": "rhino",
+      "counts": {
+       "Rhino": 1
+      },
+      "options": {
+       "rhino-pintle-1": "Pintle Mounted combi-bolter"
+      }
+     }
+    },
+    {
+     "role": "Transport"
+    },
+    {
+     "role": "Transport"
+    },
+    {
+     "role": "Heavy Transport"
+    },
+    {
+     "role": "Heavy Transport"
+    },
+    {
+     "role": "Heavy Transport"
+    },
+    {
+     "role": "Heavy Transport"
+    }
+   ],
+   "defId": "core-armoured-fist"
+  },
+  {
+   "kind": "auxiliary",
+   "name": "Armoured Support",
+   "slots": [
+    {
+     "role": "Armour",
+     "unit": {
+      "unitId": "predator",
+      "counts": {
+       "Predator": 1
+      },
+      "options": {
+       "predator-legion-sponson-weapons": "Lascannon",
+       "predator-turret": "Twin lascannon"
+      }
+     }
+    },
+    {
+     "role": "Armour",
+     "unit": {
+      "unitId": "predator",
+      "counts": {
+       "Predator": 1
+      },
+      "options": {
+       "predator-legion-sponson-weapons": "Lascannon",
+       "predator-turret": "Twin lascannon"
+      }
+     }
+    },
+    {
+     "role": "Armour",
+     "unit": {
+      "unitId": "predator",
+      "counts": {
+       "Predator": 1
+      },
+      "options": {
+       "predator-legion-sponson-weapons": "Lascannon",
+       "predator-turret": "Twin lascannon"
+      }
+     }
+    },
+    {
+     "role": "Armour",
+     "unit": {
+      "unitId": "predator",
+      "counts": {
+       "Predator": 1
+      },
+      "options": {
+       "predator-legion-sponson-weapons": "Lascannon",
+       "predator-turret": "Twin lascannon"
+      }
+     }
+    }
+   ],
+   "defId": "core-armoured-support"
+  },
+  {
+   "kind": "apex",
+   "name": "Army Vanguard",
+   "slots": [
+    {
+     "role": "Elites",
+     "prime": true,
+     "unit": {
+      "unitId": "veteran-tactical-squad",
+      "counts": {
+       "Veteran Legionary": 6,
+       "Veteran Sergeant": 1
+      }
+     }
+    },
+    {
+     "role": "Elites",
+     "unit": {
+      "unitId": "veteran-tactical-squad",
+      "counts": {
+       "Veteran Legionary": 5,
+       "Veteran Sergeant": 1
+      }
+     }
+    },
+    {
+     "role": "Elites"
+    }
+   ],
+   "defId": "core-army-vanguard"
+  }
+ ]
+}

@@ -7,7 +7,7 @@ const vm = require('node:vm');
 const { createEngine } = require('../js/engine.js');
 
 const load = (file) => { const window = {}; vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'js', file), 'utf8'), { window }); return window; };
-const index = load('armies.js').ARMY_INDEX.filter((a) => a.group !== 'Xenos (fan codexes)');
+const index = load('armies.js').ARMY_INDEX.filter((a) => !/\(fan codexes\)$/.test(a.group));
 const common = load('data-common.js').ARMY_COMMON;
 
 test('BSData armies are listed', () => {

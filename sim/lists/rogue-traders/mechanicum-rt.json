@@ -1,0 +1,395 @@
+{
+ "version": 2,
+ "faction": "rogue-traders",
+ "name": "Rogue Trader Mechanicum",
+ "pointsLimit": 3000,
+ "sequelae": [],
+ "config": {
+  "allegiance": [
+   "Loyalist"
+  ]
+ },
+ "detachments": [
+  {
+   "uid": "dmxscvjuql2eyjl",
+   "kind": "primary",
+   "name": "Rogue Trader Detachment",
+   "slots": [
+    {
+     "uid": "smxscvjuql3kbc3",
+     "role": "High Command",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjuqlampdh",
+      "unitId": "rogue-trader-primus",
+      "counts": {
+       "Rogue Trader Primus": 1
+      },
+      "options": {
+       "warrants": [
+        "Warrant of the Mechanicum",
+        "Warrant of the Imperialis Auxilia"
+       ]
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjuql48n9b",
+     "role": "Command",
+     "prime": true,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjuqlbeluh",
+      "unitId": "mechanicum:magos",
+      "counts": {
+       "Magos": 1
+      },
+      "options": {
+       "unit-mechanicum-sub-faction": "Cybernetica",
+       "unit-mechanicum-melee-weapons": "Chainaxe",
+       "unit-mechanicum-pistols": "Bolt pistol"
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjuql5opeb",
+     "role": "Command",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjuqlcygmu",
+      "unitId": "mechanicum:magos",
+      "counts": {
+       "Magos": 1
+      },
+      "options": {
+       "unit-mechanicum-sub-faction": "Reductor",
+       "unit-mechanicum-melee-weapons": "Chainaxe",
+       "unit-mechanicum-pistols": "Bolt pistol"
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjuql6oakj",
+     "role": "Command",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjuqldlzo9",
+      "unitId": "solar-auxilia:line-command-section",
+      "counts": {
+       "Troop Master": 1,
+       "Veteran": 4
+      },
+      "options": {},
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjuql7ysci",
+     "role": "Transport",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    },
+    {
+     "uid": "smxscvjuql8i7xr",
+     "role": "Transport",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    },
+    {
+     "uid": "smxscvjuql96sfi",
+     "role": "Retinue",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    }
+   ]
+  },
+  {
+   "uid": "dmxscvjuqle4ili",
+   "kind": "apex",
+   "name": "Army Vanguard (Mechanicum)",
+   "slots": [
+    {
+     "uid": "smxscvjuqlfcr79",
+     "role": "Elites",
+     "prime": true,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjuqli522i",
+      "unitId": "mechanicum:arlatax-battle-maniple",
+      "counts": {
+       "Arlatax": 4
+      },
+      "options": {
+       "arlatax-must-select-one-of": {
+        "Pair of Power blades and Paired light autocannons": 4
+       }
+      },
+      "primeAdvantage": "Paragon of Metal"
+     }
+    },
+    {
+     "uid": "smxscvjuqlgjgj7",
+     "role": "Elites",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjuqljb0gj",
+      "unitId": "mechanicum:myrmidon-destructor-host",
+      "counts": {
+       "Destructor": 6,
+       "Destructor Lord": 1
+      },
+      "options": {},
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjuqlh526l",
+     "role": "Elites",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjuqlksj1w",
+      "unitId": "mechanicum:myrmidon-destructor-host",
+      "counts": {
+       "Destructor": 6,
+       "Destructor Lord": 1
+      },
+      "options": {},
+      "primeAdvantage": null
+     }
+    }
+   ],
+   "defId": "core-army-vanguard",
+   "ally": "mechanicum"
+  },
+  {
+   "uid": "dmxscvjuqll7cow",
+   "kind": "auxiliary",
+   "name": "Shock Assault (Mechanicum)",
+   "slots": [
+    {
+     "uid": "smxscvjuqlm5fr1",
+     "role": "Heavy Assault",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjuqlo632m",
+      "unitId": "mechanicum:castellax-destructor-maniple",
+      "counts": {
+       "Castellax": 6
+      },
+      "options": {},
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjuqlnhg45",
+     "role": "Heavy Assault",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjuqlpc4ne",
+      "unitId": "mechanicum:castellax-destructor-maniple",
+      "counts": {
+       "Castellax": 6
+      },
+      "options": {},
+      "primeAdvantage": null
+     }
+    }
+   ],
+   "defId": "core-shock-assault",
+   "ally": "mechanicum"
+  },
+  {
+   "uid": "dmxscvjuqlqrb1i",
+   "kind": "auxiliary",
+   "name": "Tactical Support (Mechanicum)",
+   "slots": [
+    {
+     "uid": "smxscvjuqlrx98c",
+     "role": "Troops",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    },
+    {
+     "uid": "smxscvjuqlsqzgv",
+     "role": "Troops",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": null
+    },
+    {
+     "uid": "smxscvjuqlt8moz",
+     "role": "Support",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjuqlvufra",
+      "unitId": "mechanicum:thallax-cohort",
+      "counts": {
+       "Thallax Praetorian": 0,
+       "Thallax": 9
+      },
+      "options": {
+       "thallax-praetorian-weapon": "Lightning gun"
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjuqluvvfe",
+     "role": "Support",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjuqlwcr4v",
+      "unitId": "mechanicum:thallax-cohort",
+      "counts": {
+       "Thallax Praetorian": 0,
+       "Thallax": 9
+      },
+      "options": {
+       "thallax-praetorian-weapon": "Lightning gun"
+      },
+      "primeAdvantage": null
+     }
+    }
+   ],
+   "defId": "core-tactical-support",
+   "ally": "mechanicum"
+  },
+  {
+   "uid": "dmxscvjuqlxxllk",
+   "kind": "auxiliary",
+   "name": "Tactical Support (Solar Auxilia)",
+   "slots": [
+    {
+     "uid": "smxscvjuqly4dq0",
+     "role": "Troops",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjuqm2wt8g",
+      "unitId": "solar-auxilia:lasrifle-section",
+      "counts": {
+       "Auxilia Sergeant": 1,
+       "Auxiliary": 19
+      },
+      "options": {},
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjuqlz29jb",
+     "role": "Troops",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjuqm3f0oq",
+      "unitId": "solar-auxilia:lasrifle-section",
+      "counts": {
+       "Auxilia Sergeant": 1,
+       "Auxiliary": 19
+      },
+      "options": {},
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjuqm0foni",
+     "role": "Support",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjuqm44r86",
+      "unitId": "solar-auxilia:rapier-section",
+      "counts": {
+       "Rapier Gunner": 3,
+       "Rapier Carrier": 0
+      },
+      "options": {
+       "rapier-carrier-exchange-gravis-multi-las": {
+        "Laser destroyer": 3
+       }
+      },
+      "primeAdvantage": null
+     }
+    },
+    {
+     "uid": "smxscvjuqm1wtks",
+     "role": "Support",
+     "prime": false,
+     "flexible": false,
+     "exclude": null,
+     "advisor": false,
+     "unit": {
+      "uid": "umxscvjuqm5rl1z",
+      "unitId": "solar-auxilia:rapier-section",
+      "counts": {
+       "Rapier Gunner": 2,
+       "Rapier Carrier": 0
+      },
+      "options": {
+       "rapier-carrier-exchange-gravis-multi-las": {
+        "Laser destroyer": 2
+       }
+      },
+      "primeAdvantage": null
+     }
+    }
+   ],
+   "defId": "core-tactical-support",
+   "ally": "solar-auxilia"
+  }
+ ]
+}

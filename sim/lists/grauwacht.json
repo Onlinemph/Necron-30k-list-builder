@@ -1,0 +1,354 @@
+{
+ "version": 2,
+ "faction": "grauwacht",
+ "name": "The Grey Line",
+ "pointsLimit": 3000,
+ "sequelae": [],
+ "config": {},
+ "detachments": [
+  {
+   "kind": "warlord",
+   "name": "Warlord Detachment",
+   "slots": [
+    {
+     "role": "Warlord",
+     "unit": {
+      "unitId": "lord-warden",
+      "counts": {
+       "Lord-Warden": 1
+      },
+      "arkana": "Eisental"
+     }
+    },
+    {
+     "role": "Retinue",
+     "unit": {
+      "unitId": "oathplate-honour-guard",
+      "counts": {
+       "Honour Guard": 4,
+       "Honour-Knight": 1
+      },
+      "arkana": "Eisental"
+     }
+    },
+    {
+     "role": "Heavy Transport"
+    }
+   ],
+   "defId": "core-warlord"
+  },
+  {
+   "kind": "primary",
+   "name": "Crusade Primary Detachment",
+   "slots": [
+    {
+     "role": "High Command",
+     "unit": {
+      "unitId": "hold-marshal",
+      "counts": {
+       "Hold-Marshal": 1
+      },
+      "arkana": "Glasberg"
+     }
+    },
+    {
+     "role": "Command",
+     "prime": true,
+     "unit": {
+      "unitId": "keeper-of-names",
+      "counts": {
+       "Keeper of Names": 1
+      },
+      "arkana": "Glasberg"
+     }
+    },
+    {
+     "role": "Command",
+     "unit": {
+      "unitId": "line-captain",
+      "counts": {
+       "Line Captain": 1
+      },
+      "arkana": "Glasberg"
+     }
+    },
+    {
+     "role": "Command",
+     "unit": {
+      "unitId": "sealwright",
+      "counts": {
+       "Sealwright": 1
+      },
+      "arkana": "Eisental"
+     }
+    },
+    {
+     "role": "Troops",
+     "prime": true,
+     "unit": {
+      "unitId": "grenadier-squad",
+      "counts": {
+       "Grenadier": 19,
+       "Rottmeister": 1
+      },
+      "options": {
+       "special": {
+        "Rail rifle": 2,
+        "Plasma gun": 2
+       },
+       "colours": "Hold colours"
+      },
+      "arkana": "Glasberg",
+      "primeAdvantage": "Line of Iron"
+     }
+    },
+    {
+     "role": "Troops",
+     "unit": {
+      "unitId": "grenadier-squad",
+      "counts": {
+       "Grenadier": 19,
+       "Rottmeister": 1
+      },
+      "options": {
+       "special": {
+        "Rail rifle": 2,
+        "Plasma gun": 2
+       }
+      },
+      "arkana": "Glasberg"
+     }
+    },
+    {
+     "role": "Troops",
+     "unit": {
+      "unitId": "grenadier-squad",
+      "counts": {
+       "Grenadier": 9,
+       "Rottmeister": 1
+      },
+      "options": {
+       "special": {
+        "Rail rifle": 1,
+        "Plasma gun": 1
+       }
+      },
+      "arkana": "Glasberg"
+     }
+    },
+    {
+     "role": "Troops",
+     "unit": {
+      "unitId": "ash-levy",
+      "counts": {
+       "Levy": 19,
+       "Levy Warden": 1
+      },
+      "arkana": "Aschfeld"
+     }
+    },
+    {
+     "role": "Transport"
+    },
+    {
+     "role": "Transport"
+    },
+    {
+     "role": "Transport"
+    },
+    {
+     "role": "Transport"
+    }
+   ]
+  },
+  {
+   "kind": "auxiliary",
+   "name": "Hardsuit Company",
+   "slots": [
+    {
+     "role": "Heavy Assault",
+     "unit": {
+      "unitId": "hardsuit-lance",
+      "counts": {
+       "Hardsuit": 6,
+       "Lance-Pilot": 0
+      },
+      "options": {
+       "pilot": 1
+      },
+      "arkana": "Eisental"
+     }
+    },
+    {
+     "role": "Heavy Assault",
+     "unit": {
+      "unitId": "hardsuit-lance",
+      "counts": {
+       "Hardsuit": 6,
+       "Lance-Pilot": 0
+      },
+      "options": {
+       "pilot": 1
+      },
+      "arkana": "Eisental"
+     }
+    },
+    {
+     "role": "Support",
+     "unit": {
+      "unitId": "fire-lance",
+      "counts": {
+       "Hardsuit": 4,
+       "Lance-Pilot": 0
+      },
+      "options": {
+       "arm": {
+        "Rail cannon": 4
+       }
+      },
+      "arkana": "Eisental"
+     }
+    },
+    {
+     "role": "Fast Attack",
+     "unit": {
+      "unitId": "vaulter-hardsuits",
+      "counts": {
+       "Vaulter": 3,
+       "Vault-Pilot": 0
+      },
+      "arkana": "Eisental"
+     }
+    },
+    {
+     "role": "War Engine"
+    },
+    {
+     "role": "Heavy Transport",
+     "unit": {
+      "unitId": "iron-crawler",
+      "counts": {
+       "Iron Crawler": 1
+      },
+      "arkana": "Eisental"
+     }
+    }
+   ],
+   "defId": "hardsuit-company"
+  },
+  {
+   "kind": "auxiliary",
+   "name": "Armoured Column",
+   "slots": [
+    {
+     "role": "Armour",
+     "unit": {
+      "unitId": "breaker-assault-gun",
+      "counts": {
+       "Breaker Assault Gun": 1
+      },
+      "arkana": "Eisental"
+     }
+    },
+    {
+     "role": "Armour",
+     "unit": {
+      "unitId": "warden-battle-tank",
+      "counts": {
+       "Warden Battle Tank": 1
+      },
+      "arkana": "Eisental"
+     }
+    },
+    {
+     "role": "Support",
+     "unit": {
+      "unitId": "siege-howitzer",
+      "counts": {
+       "Siege Howitzer": 1
+      },
+      "arkana": "Eisental"
+     }
+    },
+    {
+     "role": "Transport"
+    },
+    {
+     "role": "Heavy Transport"
+    }
+   ],
+   "defId": "armoured-column"
+  },
+  {
+   "kind": "auxiliary",
+   "name": "Grenadier Battalion",
+   "slots": [
+    {
+     "role": "Troops",
+     "unit": {
+      "unitId": "grenadier-squad",
+      "counts": {
+       "Grenadier": 9,
+       "Rottmeister": 1
+      },
+      "options": {
+       "special": {
+        "Rail rifle": 1,
+        "Plasma gun": 1
+       },
+       "rott-melta": "Melta bombs"
+      },
+      "arkana": "Glasberg"
+     }
+    },
+    {
+     "role": "Troops"
+    },
+    {
+     "role": "Troops"
+    },
+    {
+     "role": "Support",
+     "unit": {
+      "unitId": "heavy-weapons-section",
+      "counts": {
+       "Grenadier": 4,
+       "Rottmeister": 1
+      },
+      "options": {
+       "heavy": {
+        "Rail cannon": 4
+       }
+      },
+      "arkana": "Glasberg"
+     }
+    },
+    {
+     "role": "Recon",
+     "unit": {
+      "unitId": "ash-pathfinders",
+      "counts": {
+       "Pathfinder": 4,
+       "Lead Pathfinder": 1
+      },
+      "arkana": "Glasberg"
+     }
+    },
+    {
+     "role": "Transport",
+     "unit": {
+      "unitId": "hold-carrier",
+      "counts": {
+       "Hold Carrier": 1
+      },
+      "arkana": "Glasberg"
+     }
+    },
+    {
+     "role": "Heavy Transport"
+    }
+   ],
+   "defId": "grenadier-battalion"
+  }
+ ]
+}

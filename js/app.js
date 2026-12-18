@@ -29,7 +29,8 @@
     let list = null;
     try { const m = location.hash.match(/#a=(.+)$/); if (m) list = JSON.parse(decodeURIComponent(escape(atob(m[1])))); } catch (e) { /* bad link */ }
     if (!list) try { list = JSON.parse(localStorage.getItem(FACTION === 'necrons' ? 'necron30k.current' : `necron30k.current.${FACTION}`)); } catch (e) { /* no storage */ }
-    const ids = new Set(((list && list.detachments) || []).map((d) => d.ally).filter((id) => id && id !== FACTION && ARMIES[id]));
+    // ...as do the army lists a Rogue Trader's Imperial Warrants name (saved with the list as `warrants`)
+    const ids = new Set([...((list && list.detachments) || []).map((d) => d.ally), ...((list && list.warrants) || [])].filter((id) => id && id !== FACTION && ARMIES[id]));
     return [...ids];
   })();
   Promise.all([loadScript('js/data-common.js'), loadScript(`js/data-${FACTION}.js`), ...ALLIES.map((id) => loadScript(`js/data-${id}.js`))]).then(main, (err) => {
@@ -155,6 +156,13 @@
   function findWeapons(name, depth) {
     const k = aliases.get(wkey(name)) || wkey(name);
     const r = { ranged: weaponIndex.ranged.get(k), melee: weaponIndex.melee.get(k) };
+    // the loose key folds "Lasrifle with Bayonet" onto "Lasrifle": a gun found under its exact name only has a melee
+    // profile under that same name, as in the simulator (a plain lasrifle has no bayonet)
+    const exact = String(name).trim().toLowerCase();
+    if (exactIndex.ranged.has(exact)) {
+      r.ranged = exactIndex.ranged.get(exact);
+      r.melee = exactIndex.melee.get(exact) || null;
+    }
     if (!PAIRED.test(String(name).trim())) {
       const raw = String(name).trim().toLowerCase();
       for (const kind of ['ranged', 'melee']) if (r[kind] && PAIRED.test(r[kind].name) && exactIndex[kind].has(raw)) r[kind] = exactIndex[kind].get(raw);
@@ -198,7 +206,10 @@
 
   // ---------- army state ----------
   function defaultPrimarySlots() {
-    return store.get(STORE_FOC, null) || (DATA.forceorg && DATA.forceorg.primary.slots) || [];
+    const own = DATA.forceorg && DATA.forceorg.primary;
+    // an army with its own Primary Detachment (Rogue Traders, Knight Households) ignores a saved Crusade chart
+    if (own && own.name && own.name !== 'Crusade Primary Detachment') return own.slots;
+    return store.get(STORE_FOC, null) || (own && own.slots) || [];
   }
   function expandSlots(defs) {
     const out = [];
@@ -382,7 +393,8 @@
     for (const d of army.detachments) {
       // with the option on only the unrestricted list shows; with it off, the list shows only if it holds units
       if (army.free ? d.kind !== 'free' : d.kind === 'free' && !d.slots.some((s) => s.unit)) continue;
-      const def = d.defId ? (DATA.detachments || []).find((x) => x.id === d.defId) : null;
+      const def = d.defId ? (DATA.detachments || []).find((x) => x.id === d.defId)
+        : d.kind === 'primary' && DATA.forceorg && DATA.forceorg.primary && DATA.forceorg.primary.restrictions ? DATA.forceorg.primary : null;
       const pts = d.slots.reduce((a, s) => a + (s.unit ? E.unitPoints(s.unit) : 0), 0);
       const el = h(`<div class="det">
         <div class="det-head"><span class="tag">${esc(d.kind)}</span><h3>${esc(d.name)}</h3><span class="pts muted">${pts} pts</span></div>
@@ -397,6 +409,12 @@
           notes.append(ul);
         }
         el.append(notes);
+      }
+      // the Warrants this army's Rogue Traders hold, by army list
+      if (E.isRogueTraderDet(d)) {
+        const names = (army.warrants || []).map((id) => (ARMIES[id] ? ARMIES[id].name : id));
+        el.append(h(`<div class="det-notes"><div>${names.length ? `Imperial Warrants: Command slots also take ${esc(names.join(', '))} Command units.`
+          : 'No Imperial Warrants yet. Give a Rogue Trader Scion or the Primus a Warrant to open the Command slots to other army lists.'}</div></div>`));
       }
       const ul = h('<ul class="slots"></ul>');
       for (const s of d.slots) if (!d.hideEmpty || s.unit || s.uid === active) ul.append(slotRow(d, s));
@@ -546,8 +564,13 @@
       current[s.role].count++;
       if (s.prime) current[s.role].prime++;
     }
+    // an army with its own Primary Detachment (Rogue Traders, Knight Households) leaves the saved Crusade chart alone
+    const own = DATA.forceorg.primary;
+    const crusade = !own.name || own.name === 'Crusade Primary Detachment';
+    const chart = crusade ? 'The Crusade chart is 1 High Command, 3 Command (1 Prime), 4 Troops (1 Prime) and 4 Transport.'
+      : `The ${esc(own.name)} is ${esc(own.slots.map((x) => `${x.count ?? 1} ${x.role}${x.prime ? ` (${x.prime} Prime)` : ''}`).join(', '))}.`;
     const body = h(`<div><h2>Primary Detachment slots</h2>
-      <p class="muted">The Crusade chart is 1 High Command, 3 Command (1 Prime), 4 Troops (1 Prime) and 4 Transport. Only change it if another rule adds or converts slots. Dynastic Advisors and Logistical Benefit slots are added automatically.</p>
+      <p class="muted">${chart} Only change it if another rule adds or converts slots. Dynastic Advisors and Logistical Benefit slots are added automatically.</p>
       <div class="table-wrap"><table class="stats"><thead><tr><th>Role</th><th>Slots</th><th>of which Prime</th></tr></thead><tbody></tbody></table></div></div>`);
     const tb = $('tbody', body);
     for (const role of E.ROLES) {
@@ -555,12 +578,12 @@
       tb.append(h(`<tr><td>${esc(role)}</td><td><input type="number" min="0" max="12" data-role="${esc(role)}" data-k="count" value="${c.count}"></td><td><input type="number" min="0" max="12" data-role="${esc(role)}" data-k="prime" value="${c.prime}"></td></tr>`));
     }
     const apply = (defs) => {
-      store.set(STORE_FOC, defs);
+      if (crusade) store.set(STORE_FOC, defs);
       placeOrphans(rebuildSlots(det, expandSlots(defs)));
       refresh();
     };
     openDialog(body, [
-      ['Reset to Crusade chart', () => { try { localStorage.removeItem(STORE_FOC); } catch (e) { /* ignore */ } placeOrphans(rebuildSlots(det, expandSlots(DATA.forceorg.primary.slots))); refresh(); }],
+      [crusade ? 'Reset to Crusade chart' : 'Reset to the printed chart', () => { if (crusade) try { localStorage.removeItem(STORE_FOC); } catch (e) { /* ignore */ } placeOrphans(rebuildSlots(det, expandSlots(own.slots))); refresh(); }],
       ['Apply', () => {
         const defs = [];
         for (const role of E.ROLES) {
@@ -922,10 +945,17 @@
   function weaponTable(names, unitId) {
     const ranged = [], melee = [], other = [];
     for (const n of names) {
-      const f = weaponsFor(n, unitId);
-      if (f.ranged) ranged.push(f.ranged);
-      if (f.melee) melee.push(f.melee);
-      if (!f.ranged && !f.melee) other.push(n);
+      let found = [weaponsFor(n, unitId)];
+      // a pair with no profile of its own ("Blast pistol and charnabal sabre") shows each half's
+      if (!found[0].ranged && !found[0].melee && / and /i.test(n)) {
+        const parts = n.split(/ and /i).map((x) => weaponsFor(x.trim(), unitId));
+        if (parts.every((f) => f.ranged || f.melee)) found = parts;
+      }
+      for (const f of found) {
+        if (f.ranged && !ranged.includes(f.ranged)) ranged.push(f.ranged);
+        if (f.melee && !melee.includes(f.melee)) melee.push(f.melee);
+      }
+      if (found.every((f) => !f.ranged && !f.melee)) other.push(n);
     }
     // each rule or trait with rules text is a link that opens it
     const link = (n) => (findRule(n) ? `<button type="button" class="wrule" data-rule="${esc(n)}">${esc(n)}</button>` : esc(n));
@@ -1240,7 +1270,7 @@
         html += '<ul class="loadout">';
         for (const r of E.loadout(s.unit)) {
           const chg = r.changes.map((c) => `${c.count > 1 ? c.count + '× ' : ''}${esc(c.name)}${c.replaces ? ' (for ' + esc(c.replaces) + ')' : ''}`);
-          html += `<li><strong>${r.count}× ${esc(r.model)}</strong>: ${esc(r.base.join(', '))}${chg.length ? '; ' + chg.join(', ') : ''}</li>`;
+          html += `<li><strong>${r.count}× ${esc(r.model)}</strong>: ${[r.base.length ? esc(r.base.join(', ')) : '', chg.join(', ')].filter(Boolean).join('; ')}</li>`;
         }
         html += '</ul>';
         const wt = weaponTable(weaponNamesFor(u, s.unit), u.id);
@@ -1268,6 +1298,10 @@
   function refresh() {
     E.setArmy(army);
     for (const x of E.allSelections(army)) clampOptions(x.sel);
+    // a Warrant just picked names an army list that isn't loaded yet: save and reload to bring in its units
+    army.warrants = E.warrantArmies(army);
+    const missing = army.warrants.filter((id) => id !== FACTION && ARMIES[id] && !ALLIES.includes(id));
+    if (missing.length) { save(); location.reload(); return; }
     save();
     renderHeader();
     renderSequelae();
@@ -1318,15 +1352,20 @@
 
   /** Add an allied army: its Allied Detachment goes in now; the page reloads to load its units. */
   function pickAlly() {
-    const body = h('<div><h2>Add allies</h2><p class="muted">An Allied Detachment (2 Command, 1 Prime, and 4 Troops) from another army list. Its Command slots unlock allied Auxiliary Detachments, and allied Lords of War can join too.</p><div class="picker"></div></div>');
+    const body = h('<div><h2>Add allies</h2><p class="muted">An Allied Detachment (2 Command, 1 Prime, and 4 Troops) from another army list. Its Command slots unlock allied Auxiliary Detachments, and allied Lords of War can join too. Rogue Traders join with a Rogue Trader Detachment instead.</p><div class="picker"></div></div>');
     const box = $('.picker', body);
     for (const a of window.ARMY_INDEX || []) {
-      if (a.id === FACTION || a.group === 'Xenos (fan codexes)' || !a.units) continue;
-      const b = h(`<button type="button"><span>${esc(a.name)}</span><span class="muted">${esc(a.group)}</span></button>`);
+      if (a.id === FACTION || /\(fan codexes\)$/.test(a.group) || !a.units) continue;
+      // Rogue Traders join with a Rogue Trader Detachment instead, and not every army takes one
+      const joins = a.joinsAs;
+      if (joins && (joins.notWith || []).includes(FACTION)) continue;
+      const b = h(`<button type="button"><span>${esc(a.name)}</span><span class="muted">${esc(joins ? joins.name : a.group)}</span></button>`);
       b.addEventListener('click', () => {
-        const d = E.makeDetachment('allied', `Allied Detachment (${a.name})`,
-          [{ role: 'Command', prime: true }, { role: 'Command' }, { role: 'Troops' }, { role: 'Troops' }, { role: 'Troops' }, { role: 'Troops' }],
-          { defId: `${a.id}:bs-allied-detachment`, ally: a.id });
+        const d = joins
+          ? E.makeDetachment(joins.type.toLowerCase(), `${joins.name} (${a.name})`, joins.slots, { defId: `${a.id}:${joins.id}`, ally: a.id })
+          : E.makeDetachment('allied', `Allied Detachment (${a.name})`,
+            [{ role: 'Command', prime: true }, { role: 'Command' }, { role: 'Troops' }, { role: 'Troops' }, { role: 'Troops' }, { role: 'Troops' }],
+            { defId: `${a.id}:bs-allied-detachment`, ally: a.id });
         army.detachments.push(d);
         save();
         if (ALLIES.includes(a.id)) { closeDialog(); refresh(); return; }

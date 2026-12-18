@@ -50,6 +50,7 @@
     // Per-unit faction choice: Crypto-Arkana for Necrons, Great Clan for Orks. Ork data marks it
     // with factionChoice / fixedChoice; both map onto the same fields.
     const CHOICE = (data.meta && data.meta.choice) || { label: 'Crypto-Arkana', options: ARKANA };
+    const RT_ARMY = 'rogue-traders';
     for (const u of data.units) {
       if (u.factionChoice) u.cryptoArkana = true;
       if (u.fixedChoice) u.fixedArkana = u.fixedChoice;
@@ -80,7 +81,7 @@
     function setSequelae(list) { activeSeq = new Set(list || []); }
     // ---------- what else is in the army: config choices, units, upgrades, and each unit's detachment ----------
     // BSData imports mark options, units and effects "only with X" (when) or "not with X" (unless).
-    let ctx = { config: new Set(), units: new Set(), upgrades: new Set(), categories: new Set(), detOf: new Map() };
+    let ctx = { config: new Set(), units: new Set(), upgrades: new Set(), categories: new Set(), detOf: new Map(), warrants: new Set() };
     function setArmy(army) {
       houseOn = !!house && Object.values(army.config || {}).flat().includes(house.toggle.name);
       setSequelae(army.sequelae);
@@ -101,7 +102,8 @@
         if (u) for (const m of u.models) for (const w of m.wargear || []) upgrades.add(w);
         if (u) for (const c of u.categories || []) categories.add(c);
       }
-      ctx = { config, units, upgrades, categories, detOf };
+      ctx = { config, units, upgrades, categories, detOf, warrants: new Set() };
+      ctx.warrants = new Set(warrantArmies(army));
     }
     /** A detachment's own name, without an ally suffix ("Planetfall Speartip (Ultramarines)"). */
     function baseName(d) { const def = d.defId && detById.get(d.defId); return def ? def.name : d.name; }
@@ -316,7 +318,8 @@
     }
 
     function optionMax(opt, sel) {
-      let cap = eligible(opt, sel);
+      // a weapon group may let each model take more than one pick ("Options (choose 2)")
+      let cap = eligible(opt, sel) * (opt.kind === 'perModel' && opt.perModelPicks ? opt.perModelPicks : 1);
       const m = opt.max;
       if (m && m.fixed != null) cap = Math.min(cap, m.fixed);
       if (m && m.per) cap = Math.min(cap, Math.floor(totalModels(sel) / m.per) * (m.count || 1));
@@ -574,7 +577,8 @@
         const changed = {};
         let rules = [...(u.specialRules || []), ...(g.model.specialRules || [])];
         const added = [], removed = [];
-        const traits = baseTraits.slice();
+        // a trait one model type has (an Entourage's Mystic is a Psyker)
+        const traits = baseTraits.concat((g.model.traits || []).filter((t) => !baseTraits.includes(t)));
         const addedTraits = [];
         let unitType = g.model.unitType || '';
         const reminders = [];
@@ -674,7 +678,8 @@
         }
         if (o.required && !(o.required.or && isTaken(sel.options[o.required.or])) && !(o.requires && !requirementMet(o, sel))) {
           const counted = o.kind === 'perModel' || (o.kind === 'any' && o.required.count > 1);
-          const need = o.kind === 'perModel' ? (o.required.count === 'all' ? eligible(o, sel) : (o.required.count || 1)) : counted ? o.required.count : 1;
+          // a "choose 2" weapon group is two picks for every model (required.picks)
+          const need = o.kind === 'perModel' ? (o.required.count === 'all' ? eligible(o, sel) * (o.required.picks || 1) : (o.required.count || 1)) : counted ? o.required.count : 1;
           const have = o.kind === 'perModel' ? perModelUsed(val) : o.kind === 'any' ? (Array.isArray(val) ? val.length : 0) : (isTaken(val) ? 1 : 0);
           if (have < need) issues.push({ level: 'error', msg: `${u.name}: must take ${counted ? need + ' from ' : ''}"${short(o.text)}".` });
         }
@@ -699,6 +704,10 @@
         if (o.kind === 'swapModel') {
           const n = Number(val) || 0;
           if (n > optionMax(o, sel)) issues.push({ level: 'error', msg: `${u.name}: too many models swapped for ${o.choices[0].name}.` });
+          // "all models may be upgraded": every model still of that type, or none
+          const src = o.model || u.models[0].name;
+          const left = modelCounts(sel)[src] || 0;
+          if (o.allOrNone && n > 0 && left > 0) issues.push({ level: 'error', msg: `${u.name}: upgrade every ${src} to ${o.choices[0].name}, or none (${left} left).` });
         }
         if (o.kind === 'one' && val && !choicesFor(o, sel).some((c) => c.name === val)) {
           issues.push({ level: 'error', msg: `${u.name}: ${val} isn't available (check the ${CHOICE.label}).` });
@@ -1001,19 +1010,25 @@
       }
       // allies: an Allied Detachment per allied army; its Auxiliary Detachments come from its own Command slots
       const allyIds = [...new Set(dets(army).filter((d) => d.ally).map((d) => d.ally))];
+      const hasRT = dets(army).some(isRogueTraderDet);
       for (const id of allyIds) {
         const mine = dets(army).filter((d) => d.ally === id);
         const name = ((data.allies || []).find((a) => a.id === id) || {}).name || id;
         if (!(data.allies || []).some((a) => a.id === id)) { issues.push({ level: 'warn', msg: `The ${name} allies haven't loaded; reload the page.` }); continue; }
+        // a Rogue Trader Detachment's own detachments, and those of the army lists its Warrants name
+        const viaRT = hasRT && (id === RT_ARMY || ctx.warrants.has(id));
+        if (id === RT_ARMY && hasRT) continue;
         const allied = mine.filter((d) => d.kind === 'allied');
         const lordOfWar = mine.filter((d) => d.kind === 'lord of war');
-        if (!allied.length && !lordOfWar.length) issues.push({ level: 'error', msg: `${name} detachments need an Allied Detachment.` });
+        if (!allied.length && !lordOfWar.length && !viaRT) issues.push({ level: 'error', msg: `${name} detachments need an Allied Detachment.` });
         if (allied.length > 1) issues.push({ level: 'error', msg: `Only one Allied Detachment from ${name}.` });
+        if (viaRT) continue;
         const cmd = allied.reduce((n, d) => n + d.slots.filter((s) => s.role === 'Command' && s.unit).length, 0);
         const aux = mine.filter((d) => d.kind === 'auxiliary').length;
         if (aux > cmd) issues.push({ level: 'error', msg: `${aux} allied ${name} Auxiliary Detachment${aux === 1 ? '' : 's'}, but only ${cmd} unlocked (one per filled Command slot in its Allied Detachment).` });
         if (mine.some((d) => d.kind === 'apex')) issues.push({ level: 'error', msg: `Allies can't take Apex Detachments (${name}).` });
       }
+      rogueTraderIssues(army, issues);
       // army configuration: Rites of War, Cohort Doctrines, Provenances of War…
       for (const g of (data.armyConfig && data.armyConfig.groups) || []) {
         if (g.when && !available(g)) continue;
@@ -1068,6 +1083,10 @@
     /** How many Auxiliary/Apex Detachments the Crusade Primary Detachment unlocks. */
     function unlocks(army) {
       const primary = dets(army).find((d) => d.kind === 'primary');
+      if (primary && isRogueTraderDet(primary)) {
+        const n = (k) => dets(army).filter((d) => d.kind === k && !d.ally).length;
+        return { aux: n('auxiliary'), apex: n('apex'), command: 0, hc: 0, auxAllowed: Infinity, apexAllowed: Infinity, scionApex: 0, rogueTrader: true };
+      }
       const filled = (role) => (primary ? primary.slots.filter((s) => s.role === role && s.unit && !s.logisticOf).length : 0);
       const command = filled('Command');
       const hc = filled('High Command');
@@ -1083,6 +1102,100 @@
     function scionTaken(sel) {
       const u = unit(sel.unitId);
       return optionsOf(sel).some((o) => o.kind === 'upgrade' && /Dynastic Scion/i.test(o.text) && sel.options[o.id]);
+    }
+
+    // ---------- Rogue Traders: Imperial Warrants ----------
+    // A Rogue Trader Detachment is the Rogue Traders army's Primary Detachment, or joins another army as an allied
+    // detachment (ally "rogue-traders"). Its Rogue Traders' Warrants open its Command slots to other army lists,
+    // loaded as allies, and decide which Auxiliary and Apex Detachments the Rogue Traders unlock.
+    function factionOf() { return (data.meta && (data.meta.faction || data.meta.name)) || null; }
+    function allyFaction(id) { const a = (data.allies || []).find((x) => x.id === id); return a ? a.faction || a.name : null; }
+    function isRogueTraderDet(d) {
+      if (!d) return false;
+      if (d.kind === 'primary') return !!(data.forceorg && data.forceorg.primary && data.forceorg.primary.rogueTrader);
+      const def = d.defId && detById.get(d.defId);
+      return !!(def && def.rogueTrader);
+    }
+    /** The Warrants one Rogue Trader brings: [{ name, armies }]. */
+    function warrantsOf(sel) {
+      const out = [];
+      if (!unit(sel.unitId)) return out;
+      for (const o of optionsOf(sel)) {
+        if (!o.warrant) continue;
+        const v = sel.options[o.id];
+        for (const n of Array.isArray(v) ? v : v ? [v] : []) {
+          const c = o.choices.find((x) => x.name === n);
+          if (c) out.push({ name: c.name, armies: c.warrant || [] });
+        }
+      }
+      return out;
+    }
+    /** Every army list the army's Warrants name (their units load as allies). */
+    function warrantArmies(army) {
+      const s = new Set();
+      for (const x of allSelections(army)) for (const w of warrantsOf(x.sel)) for (const a of w.armies) s.add(a);
+      return [...s];
+    }
+    /**
+     * Checks for a Rogue Trader Detachment, and which Auxiliary and Apex Detachments its units unlock. Each filled
+     * Command slot unlocks an Auxiliary Detachment: a warrant unit's holds units of its own army list, a Scion's holds
+     * Rogue Trader units or units from the lists its Warrant names. The Primus (High Command) unlocks one Auxiliary or
+     * Apex Detachment the same way. Allied Detachments of a warrant army still unlock their own Auxiliary Detachments.
+     */
+    function rogueTraderIssues(army, issues) {
+      const rt = dets(army).filter(isRogueTraderDet);
+      if (!rt.length) return;
+      const home = data.meta && data.meta.id === RT_ARMY ? null : RT_ARMY;
+      const asPrimary = rt.some((d) => d.kind === 'primary');
+      if (rt.length > 1) issues.push({ level: 'error', msg: 'Only one Rogue Trader Detachment may be taken.' });
+      if (!asPrimary) {
+        const def = detById.get(rt[0].defId) || {};
+        if ((def.notWith || []).includes(data.meta && data.meta.id)) issues.push({ level: 'error', msg: `A Rogue Trader Detachment can't join a ${data.meta.name} army.` });
+      }
+      const listName = (id) => ((data.allies || []).find((a) => a.id === id) || {}).name || id;
+      const pools = [];
+      for (const d of rt) for (const s of d.slots) {
+        if (!s.unit) continue;
+        const u = unit(s.unit.unitId);
+        if (!u) continue;
+        if (u.ally && u.ally !== RT_ARMY) {
+          if (!ctx.warrants.has(u.ally)) issues.push({ level: 'error', msg: `${u.name} needs a Rogue Trader with an Imperial Warrant for the ${listName(u.ally)} army list.` });
+          else if (!asPrimary && allyFaction(u.ally) === factionOf()) issues.push({ level: 'error', msg: `${u.name}: a Rogue Trader Detachment joining this army can't hold units of the Primary Detachment's Faction (${factionOf()}).` });
+          if (s.role === 'Command') pools.push({ by: u.name, ok: (x) => x.kind === 'auxiliary' && x.ally === u.ally });
+          continue;
+        }
+        const own = new Set(warrantsOf(s.unit).flatMap((w) => w.armies));
+        const fits = (x) => (x.ally || null) === home || own.has(x.ally);
+        if (s.role === 'High Command') pools.push({ by: u.name, ok: (x) => (x.kind === 'auxiliary' || x.kind === 'apex') && fits(x) });
+        else if (s.role === 'Command') pools.push({ by: u.name, ok: (x) => x.kind === 'auxiliary' && fits(x) });
+      }
+      // a warrant army that is also a true ally: its Allied Detachment's Command slots unlock for it too
+      for (const d of dets(army).filter((x) => x.kind === 'allied' && x.ally && ctx.warrants.has(x.ally))) {
+        for (const s of d.slots) if (s.role === 'Command' && s.unit) pools.push({ by: unit(s.unit.unitId)?.name, ok: (x) => x.kind === 'auxiliary' && x.ally === d.ally });
+      }
+      const rtLists = new Set([...ctx.warrants, ...(home ? [home] : [])]);
+      const claim = dets(army).filter((x) => (x.kind === 'auxiliary' || x.kind === 'apex') && (x.ally ? rtLists.has(x.ally) : asPrimary));
+      // match each detachment to a unit that unlocks it (augmenting paths; the lists are short)
+      const owner = pools.map(() => -1);
+      const place = (i, seen) => {
+        for (let p = 0; p < pools.length; p++) {
+          if (seen.has(p) || !pools[p].ok(claim[i])) continue;
+          seen.add(p);
+          if (owner[p] < 0 || place(owner[p], seen)) { owner[p] = i; return true; }
+        }
+        return false;
+      };
+      for (let i = 0; i < claim.length; i++) {
+        if (place(i, new Set())) continue;
+        const d = claim[i];
+        const list = d.ally && d.ally !== home ? listName(d.ally) : null;
+        const msg = d.kind === 'apex'
+          ? `Only the Rogue Trader Primus unlocks an Apex Detachment, one at most${list ? `, and for ${list} units it needs a Warrant for that list` : ''}.`
+          : list
+            ? `Each Auxiliary Detachment of ${list} units needs one of its own: a ${list} Command unit in the Rogue Trader Detachment, or a Rogue Trader there with a Warrant for ${list}.`
+            : 'Each Auxiliary Detachment of Rogue Trader units needs its own Rogue Trader in the Rogue Trader Detachment\'s Command or High Command slots.';
+        issues.push({ level: 'error', msg: `${d.name} isn't unlocked. ${msg}` });
+      }
     }
 
     // ---------- detachments ----------
@@ -1109,6 +1222,11 @@
     function slotAllows(det, slot, u, sel) {
       // "Ignore detachments": the unrestricted list takes any of the army's own units, operatives included
       if (det && det.kind === 'free') return !u.ally;
+      // Imperial Warrant: a Rogue Trader Detachment's Command slots also take Command units from the army lists
+      // its Rogue Traders' Warrants name, though not of the Primary Detachment's own Faction when it joins another army
+      if (u.ally && u.ally !== RT_ARMY && !u.operative && slot && slot.role === 'Command' && u.role === 'Command' && isRogueTraderDet(det) && ctx.warrants.has(u.ally)) {
+        return det.kind === 'primary' || allyFaction(u.ally) !== factionOf();
+      }
       // an allied army's units go only in its allied detachments, and those take nothing else
       if ((u.ally || null) !== ((det && det.ally) || null)) return false;
       if (slot && slot.only && !slot.only.includes(u.id)) return false;
@@ -1191,7 +1309,7 @@
       eligible, optionMax, perModelUsed, optionCost, unitPoints, loadout, unitIssues, armyIssues, armyPoints,
       allSelections, sequelaAllowance, configMax, setArmy, slotAdder, available, condOk, condText, makeDetachment, detachmentFromDef, unitsForSlot, slotAllows, syncAdvisorSlots,
       hasTrait, arkanaOf, uid, setSequelae, effectiveModels, primeAdvantagesFor, requirementMet, unlocks, optionsOf, modelMax, rolesFor, activeEffects, grantedTraits,
-      printedUnit, allUnits, houseOn: () => houseOn, house, primeSlot,
+      printedUnit, allUnits, houseOn: () => houseOn, house, primeSlot, isRogueTraderDet, warrantsOf, warrantArmies,
     };
   }
 
@@ -1200,13 +1318,25 @@
     const pre = (x) => `${id}:${x}`;
     const cond = (c) => (c && c.unit ? Object.assign({}, c, { unit: pre(c.unit) }) : c && c.all ? { all: c.all.map(cond) } : c && c.any ? { any: c.any.map(cond) } : c);
     const conds = (list) => list && list.map(cond);
+    // an ally with wargear lists of its own (Rogue Traders) brings them under "<army>:" ids
+    const ownLists = new Set((A.lists || []).map((l) => l.id));
+    D.lists = (D.lists || []).concat((A.lists || []).map((l) => Object.assign({}, l, { id: pre(l.id) })));
+    const choice = (c) => (c && c.list && ownLists.has(c.list) ? Object.assign({}, c, { list: pre(c.list) }) : c);
     for (const u of A.units) {
       D.units.push(Object.assign({}, u, {
         id: pre(u.id), ally: id, allyName: A.meta.name, when: conds(u.when), unless: conds(u.unless),
         pointsWhen: u.pointsWhen && u.pointsWhen.map((p) => Object.assign({}, p, { when: cond(p.when) })),
-        options: (u.options || []).map((o) => Object.assign({}, o, { when: conds(o.when), unless: conds(o.unless) })),
+        options: (u.options || []).map((o) => Object.assign({}, o, { when: conds(o.when), unless: conds(o.unless), choices: (o.choices || []).map(choice) })),
       }));
     }
+    // and its own weapon profiles, wargear and rules text, for names the army doesn't already have
+    const addNew = (to, from) => { const have = new Set(to.map((x) => x.name)); for (const x of from || []) if (!have.has(x.name)) { to.push(x); have.add(x.name); } };
+    D.weapons = D.weapons || { ranged: [], melee: [] };
+    for (const k of ['ranged', 'melee']) { D.weapons[k] = D.weapons[k] || []; addNew(D.weapons[k], A.weapons && A.weapons[k]); }
+    D.wargear = D.wargear || [];
+    addNew(D.wargear, A.wargear);
+    D.rules = D.rules || {};
+    for (const [k, list] of Object.entries(A.rules || {})) { D.rules[k] = D.rules[k] || []; addNew(D.rules[k], list); }
     for (const g of A.grantedPrimeAdvantages || []) {
       const e = g.eligible || {};
       D.grantedPrimeAdvantages = (D.grantedPrimeAdvantages || []).filter((x) => !(x.name === g.name && x.ally === id));
@@ -1221,7 +1351,7 @@
       if (d.source !== 'army' && !d.allyOnly) continue;
       D.detachments.push(Object.assign({}, d, { id: pre(d.id), allyOf: id, slots: d.slots.map((s) => Object.assign({}, s, s.only ? { only: s.only.map(pre) } : {})) }));
     }
-    D.allies = (D.allies || []).concat({ id, name: A.meta.name });
+    D.allies = (D.allies || []).concat({ id, name: A.meta.name, faction: A.meta.faction || A.meta.name });
   }
 
   const api = { createEngine, mergeAlly, ROLES, ARKANA, norm, wkey };

@@ -1,0 +1,200 @@
+{
+ "lists": [
+  {
+   "id": "rt-weapons",
+   "name": "Rogue Trader Weapons",
+   "page": null,
+   "items": [
+    {
+     "name": "Power sword",
+     "points": 5,
+     "note": "printed as \"Power weapon\""
+    },
+    {
+     "name": "Power axe",
+     "points": 5,
+     "note": "printed as \"Power weapon\""
+    },
+    {
+     "name": "Power maul",
+     "points": 5,
+     "note": "printed as \"Power weapon\""
+    },
+    {
+     "name": "Power lance",
+     "points": 5,
+     "note": "printed as \"Power weapon\""
+    },
+    {
+     "name": "Power fist",
+     "points": 10
+    },
+    {
+     "name": "Lightning claw",
+     "points": 5
+    },
+    {
+     "name": "Chainsword",
+     "points": 0
+    },
+    {
+     "name": "Chainaxe",
+     "points": 0
+    },
+    {
+     "name": "Heavy chainsword",
+     "points": 2
+    },
+    {
+     "name": "Heavy chainaxe",
+     "points": 2
+    },
+    {
+     "name": "Chainfist",
+     "points": 10
+    },
+    {
+     "name": "Thunder hammer",
+     "points": 15
+    },
+    {
+     "name": "Bolt pistol",
+     "points": 5
+    },
+    {
+     "name": "Blast pistol",
+     "points": 3
+    },
+    {
+     "name": "Volkite serpenta",
+     "points": 5
+    },
+    {
+     "name": "Hand flamer",
+     "points": 5
+    },
+    {
+     "name": "Plasma pistol",
+     "points": 5
+    },
+    {
+     "name": "Needle pistol",
+     "points": 5
+    },
+    {
+     "name": "Combat shield",
+     "points": 0
+    },
+    {
+     "name": "Boarding shield",
+     "points": 5
+    }
+   ]
+  },
+  {
+   "id": "rt-rare-weapons",
+   "name": "Rare Rogue Trader Weapons",
+   "page": null,
+   "items": [
+    {
+     "name": "Paragon blade",
+     "points": 15
+    },
+    {
+     "name": "Corposant stave",
+     "points": 10
+    },
+    {
+     "name": "Archaeotech pistol",
+     "points": 15
+    },
+    {
+     "name": "Disintegrator pistol",
+     "points": 15
+    },
+    {
+     "name": "Combi-disintegrator",
+     "points": 15
+    }
+   ]
+  },
+  {
+   "id": "rt-special-weapons",
+   "name": "Special Rogue Trader Weapons",
+   "page": null,
+   "items": [
+    {
+     "name": "Bolter",
+     "points": 5
+    },
+    {
+     "name": "Combi-bolter",
+     "points": 10
+    },
+    {
+     "name": "Combi-flamer",
+     "points": 15
+    },
+    {
+     "name": "Combi-melta",
+     "points": 15
+    },
+    {
+     "name": "Combi-plasma",
+     "points": 15
+    },
+    {
+     "name": "Combi-volkite",
+     "points": 15
+    },
+    {
+     "name": "Combi-grenade",
+     "points": 15
+    },
+    {
+     "name": "Combi-grav",
+     "points": 15
+    },
+    {
+     "name": "Flamer",
+     "points": 10
+    },
+    {
+     "name": "Plasma gun",
+     "points": 15
+    },
+    {
+     "name": "Meltagun",
+     "points": 20
+    }
+   ]
+  },
+  {
+   "id": "rt-wargear",
+   "name": "Rogue Trader Wargear",
+   "page": null,
+   "items": [
+    {
+     "name": "Cortex controller",
+     "points": 10
+    },
+    {
+     "name": "Cyber-familiar",
+     "points": 20
+    },
+    {
+     "name": "Melta bombs",
+     "points": 10
+    },
+    {
+     "name": "Rad grenades",
+     "points": 20
+    },
+    {
+     "name": "Servo-arm",
+     "points": 15
+    }
+   ]
+  }
+ ]
+}

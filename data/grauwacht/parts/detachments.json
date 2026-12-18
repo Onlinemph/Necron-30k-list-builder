@@ -1,0 +1,234 @@
+{
+ "detachments": [
+  {
+   "id": "grenadier-battalion",
+   "name": "Grenadier Battalion",
+   "type": "Auxiliary",
+   "page": null,
+   "unlock": null,
+   "slots": [
+    {
+     "role": "Troops",
+     "prime": false,
+     "flexible": false
+    },
+    {
+     "role": "Troops",
+     "prime": false,
+     "flexible": false
+    },
+    {
+     "role": "Troops",
+     "prime": false,
+     "flexible": false
+    },
+    {
+     "role": "Support",
+     "prime": false,
+     "flexible": false
+    },
+    {
+     "role": "Recon",
+     "prime": false,
+     "flexible": false
+    },
+    {
+     "role": "Transport",
+     "prime": false,
+     "flexible": false
+    },
+    {
+     "role": "Heavy Transport",
+     "prime": false,
+     "flexible": false
+    }
+   ],
+   "restrictions": [
+    "Only Units with the Grauwacht Trait may be selected to fill Slots in this Detachment."
+   ],
+   "rules": [],
+   "slotRules": [
+    {
+     "roles": null,
+     "trait": "Grauwacht"
+    }
+   ],
+   "note": "A full line battalion with its guns and carriers."
+  },
+  {
+   "id": "hardsuit-company",
+   "name": "Hardsuit Company",
+   "type": "Auxiliary",
+   "page": null,
+   "unlock": null,
+   "slots": [
+    {
+     "role": "Heavy Assault",
+     "prime": false,
+     "flexible": false
+    },
+    {
+     "role": "Heavy Assault",
+     "prime": false,
+     "flexible": false
+    },
+    {
+     "role": "Support",
+     "prime": false,
+     "flexible": false
+    },
+    {
+     "role": "Fast Attack",
+     "prime": false,
+     "flexible": false
+    },
+    {
+     "role": "War Engine",
+     "prime": false,
+     "flexible": false
+    },
+    {
+     "role": "Heavy Transport",
+     "prime": false,
+     "flexible": false
+    }
+   ],
+   "restrictions": [
+    "Only Units with the Hardsuit Trait may be selected to fill the Heavy Assault, Support, Fast Attack and War Engine Slots in this Detachment.",
+    "Only Units with the Grauwacht Trait may be selected to fill Slots in this Detachment."
+   ],
+   "rules": [],
+   "slotRules": [
+    {
+     "roles": null,
+     "trait": "Grauwacht"
+    },
+    {
+     "roles": [
+      "Heavy Assault",
+      "Support",
+      "Fast Attack",
+      "War Engine"
+     ],
+     "trait": "Hardsuit"
+    }
+   ],
+   "note": "The hardsuits of a Hold, and the crawler that carries them."
+  },
+  {
+   "id": "armoured-column",
+   "name": "Armoured Column",
+   "type": "Auxiliary",
+   "page": null,
+   "unlock": null,
+   "slots": [
+    {
+     "role": "Armour",
+     "prime": false,
+     "flexible": false
+    },
+    {
+     "role": "Armour",
+     "prime": false,
+     "flexible": false
+    },
+    {
+     "role": "Support",
+     "prime": false,
+     "flexible": false
+    },
+    {
+     "role": "Transport",
+     "prime": false,
+     "flexible": false
+    },
+    {
+     "role": "Heavy Transport",
+     "prime": false,
+     "flexible": false
+    }
+   ],
+   "restrictions": [
+    "Only Units with the Grauwacht Trait may be selected to fill Slots in this Detachment."
+   ],
+   "rules": [],
+   "slotRules": [
+    {
+     "roles": null,
+     "trait": "Grauwacht"
+    }
+   ],
+   "note": "Tanks, guns and carriers on the march."
+  },
+  {
+   "id": "the-oathbound",
+   "name": "The Oathbound",
+   "type": "Apex",
+   "page": null,
+   "unlock": null,
+   "slots": [
+    {
+     "role": "Elites",
+     "prime": true,
+     "flexible": false
+    },
+    {
+     "role": "Elites",
+     "prime": false,
+     "flexible": false
+    },
+    {
+     "role": "Retinue",
+     "prime": false,
+     "flexible": false
+    }
+   ],
+   "restrictions": [
+    "Only Units with the Grauwacht Trait may be selected to fill Slots in this Detachment."
+   ],
+   "rules": [],
+   "slotRules": [
+    {
+     "roles": null,
+     "trait": "Grauwacht"
+    }
+   ],
+   "note": "The heirloom-plate families of the Holds."
+  },
+  {
+   "id": "iron-lance",
+   "name": "Iron Lance",
+   "type": "Apex",
+   "page": null,
+   "unlock": null,
+   "slots": [
+    {
+     "role": "Heavy Assault",
+     "prime": true,
+     "flexible": false
+    },
+    {
+     "role": "Heavy Assault",
+     "prime": false,
+     "flexible": false
+    },
+    {
+     "role": "War Engine",
+     "prime": false,
+     "flexible": false
+    }
+   ],
+   "restrictions": [
+    "Only Units with the Hardsuit Trait may be selected to fill Slots in this Detachment."
+   ],
+   "rules": [],
+   "slotRules": [
+    {
+     "roles": null,
+     "trait": "Hardsuit"
+    }
+   ],
+   "note": "A spearhead of hardsuits."
+  }
+ ]
+}

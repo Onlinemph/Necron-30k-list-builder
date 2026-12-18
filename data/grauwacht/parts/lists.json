@@ -1,0 +1,54 @@
+{
+ "lists": [
+  {
+   "id": "grauwacht-special-weapons",
+   "name": "Grauwacht Special Weapons",
+   "page": null,
+   "items": [
+    {
+     "name": "Mag-repeater",
+     "points": 5
+    },
+    {
+     "name": "Grenade launcher",
+     "points": 5
+    },
+    {
+     "name": "Flamer",
+     "points": 5
+    },
+    {
+     "name": "Rail rifle",
+     "points": 10
+    },
+    {
+     "name": "Plasma gun",
+     "points": 10
+    },
+    {
+     "name": "Meltagun",
+     "points": 10
+    }
+   ]
+  },
+  {
+   "id": "grauwacht-heavy-weapons",
+   "name": "Grauwacht Heavy Weapons",
+   "page": null,
+   "items": [
+    {
+     "name": "Mortar",
+     "points": 5
+    },
+    {
+     "name": "Missile launcher",
+     "points": 10
+    },
+    {
+     "name": "Rail cannon",
+     "points": 10
+    }
+   ]
+  }
+ ]
+}

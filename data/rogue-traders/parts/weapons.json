@@ -1,0 +1,24 @@
+{
+ "ranged": [
+  {
+   "name": "Archaeotech pistol",
+   "page": null,
+   "book": null,
+   "specialRules": [
+    "Pistol",
+    "Breaching (3+)"
+   ],
+   "traits": [
+    "Assault"
+   ],
+   "modes": null,
+   "R": 12,
+   "FP": 1,
+   "RS": 6,
+   "AP": 4,
+   "D": 2,
+   "note": "The BSData profile for the Archeotech pistol."
+  }
+ ],
+ "melee": []
+}
